@@ -7,16 +7,18 @@ import { isLanguage, languageNames } from "../language.ts"
 import type { Language } from "../language.ts"
 import type { Theme } from "../local-storage.ts"
 import type { Translate } from "../translations.ts"
+import type { PwaStatus } from "../../pwa/use-pwa.ts"
 
 const flag = (language: Language) => import.meta.env.BASE_URL + "identity/flag-" + language + ".svg"
 const languages = Object.keys(languageNames).filter(isLanguage)
 
-export function SettingsScreen({ language, theme, t, onLanguage, onTheme }: {
+export function SettingsScreen({ language, theme, t, onLanguage, onTheme, pwa }: {
   language: Language
   theme: Theme
   t: Translate
   onLanguage: (language: Language) => void
   onTheme: (theme: Theme) => void
+  pwa?: PwaStatus
 }) {
   const ThemeIcon = theme === "dark" ? Moon : Sun
   return (
@@ -70,6 +72,20 @@ export function SettingsScreen({ language, theme, t, onLanguage, onTheme }: {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+      {pwa && (
+        <div className="settings-list mt-4 px-4 text-sm">
+          <p role="status">{t(pwa.offline === "ready" ? "offlineReady"
+            : pwa.offline === "preparing" ? "offlinePreparing" : "offlineUnavailable")}</p>
+          {pwa.waiting && <p role="status">{t("updateWaiting")}</p>}
+          {pwa.install && <Button variant="outline" onClick={pwa.install}>{t("installJhl")}</Button>}
+          {pwa.appleHelp && (
+            <details>
+              <summary>{t("installJhl")}</summary>
+              <p>{t("installApple")}</p>
+            </details>
+          )}
+        </div>
+      )}
     </>
   )
 }

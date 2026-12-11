@@ -1,8 +1,9 @@
 {
   "name": "JHL",
   "short_name": "JHL",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f2f1f6",
   "theme_color": "#f2f1f6",

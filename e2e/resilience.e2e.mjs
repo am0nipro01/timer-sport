@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test"
 import { clock, pause, phase, resume, setup, start } from "./helpers.mjs"
 
+test.use({ serviceWorkers: "block" })
+
 test("une erreur IndexedDB laisse démarrer le minuteur", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "indexedDB", {

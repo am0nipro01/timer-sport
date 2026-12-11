@@ -1,0 +1,16 @@
+{
+  "environment": "Windows Android 16 AVD, API 36",
+  "airplaneMode": true,
+  "coldLaunch": true,
+  "nativePreparation": true,
+  "adbTapStarted": true,
+  "platform": "android",
+  "attempts": [],
+  "serviceWorkerRegistrations": 0,
+  "serviceWorkerControlling": false,
+  "webViewRequests": 6,
+  "externalRequests": 0,
+  "typescriptTimerModuleRequests": 0,
+  "wavRequests": 0,
+  "stop": "stopped"
+}

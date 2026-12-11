@@ -1,4 +1,4 @@
-# État courant — 11/12/2026
+# État courant — 12/12/2026
 
 ## Stade et preuves
 
@@ -13,9 +13,14 @@
 
 - **M04 PASS — JHL.** Les trois écrans utilisent `TimerClient`. Le départ prévoit cinq secondes de préparation, le total de référence vaut 31:05 et l’arrêt est confirmé sur la séance observée. La base locale restaure la dernière configuration valide, les programmes, le français, l’anglais ou l’espagnol sélectionné et le thème. L’APK affiche JHL et demande automatiquement la permission de notification au premier départ pertinent. 86 tests Node, 17 parcours Chromium et 59 tests Kotlin réussis. L’APK debug a été installé et parcouru sous Windows, sur Android 36 avec WHPX. [Qualification M04](m04-qualification.md) · [Captures](proofs/m04/screenshots/) · [Mission M04](../missions/M04.md)
 
-- **M04-BIS — refonte livrée pour validation visuelle.** Le porteur a rejeté le rendu M04 et fourni la maquette de référence. JHL comporte désormais quatre écrans, trois destinations en bas, les préférences dans Paramètres, Inter locale et le Duration Picker officiel SmoothUI dans Dialog shadcn/ui. Entraînement affiche la vague à deux couches pilotée par le snapshot. Les chiffres et les lettres sont sans contour, selon la correction du porteur. Le contraste du blanc sur les parties claires de la vague reste inférieur aux seuils WCAG AA. Le contrôle visuel par le porteur est attendu. [Qualification M04-BIS](m04-bis-qualification.md) · [Captures](proofs/m04-bis/screenshots/) · [Mission M04-BIS](../missions/M04-BIS.md)
+- **M04-BIS — refonte livrée pour validation visuelle.** Le porteur a rejeté le rendu M04 et fourni la maquette de référence. JHL comporte désormais quatre écrans, trois destinations en bas, les préférences dans Paramètres, Inter locale et le Duration Picker officiel SmoothUI dans Dialog shadcn/ui. Entraînement affiche la vague à deux couches pilotée par le snapshot. Les chiffres et les lettres sont sans contour, selon la correction du porteur. Le contraste du blanc sur les parties claires de la vague reste inférieur aux seuils WCAG AA. Le porteur a approuvé le rendu dans la mission M05. [Qualification M04-BIS](m04-bis-qualification.md) · [Captures](proofs/m04-bis/screenshots/) · [Mission M04-BIS](../missions/M04-BIS.md)
 
-## Choix techniques du 11/12/2026
+- **M04-BIS-DEVICE PASS WITH RESERVATIONS.** La version JHL de `main` au SHA `0e7e654aaee745612f7ab19db5e03a9cdd8329a4` a été compilée sous WSL2 avec Node 24.24.0, npm 11.21.3, Temurin 21.0.13.1 et Gradle 9.9.4. Signature Android Debug v2 vérifiée. ADB Windows 37.0.1 a mis à jour `org.example.intervaltimer.dev` avec `install -r` sur le Xiaomi 17 physique (Android 17, API 37, HyperOS 3.0.335.0). La date de première installation a été conservée et le SHA-256 du binaire installé correspond à l’APK compilé (`e3d1a11ce88f3cc60a03144a09cac0acdba251b79e39d8a9d956bf928e7c3a99`).
+- **Contrôle sur le Xiaomi 17.** Nom et icône vérifiés dans la fiche Android. Lancement à froid en 324 ms selon `am start -W`, sans crash observé. Configuration, glissement tactile et annulation dans SmoothUI, navigation basse, Programmes et Paramètres vérifiés. Une séance de 10,1 s a montré l’Entraînement immersif, les phases bleue, verte et orange, deux couches animées et le chronomètre sans contour ni ombre. Le départ a réussi via Playwright dans la WebView après deux touchers injectés par ADB sans effet observé. Le geste manuel sur Démarrer reste à vérifier sur ce Xiaomi 17. Le porteur a validé le rendu par la suite dans la mission M05. L’application a été laissée sur Configuration après restauration des valeurs initiales. Les traces et captures sont locales dans `.reports/m04-bis-device/`.
+
+- **M05 — qualification locale réussie sur Chromium.** La PWA prépare 25 ressources, redémarre hors ligne, conserve les programmes et préférences et maintient les séances pendant une mise à jour. Le plan Workers Free et l’accès OAuth Workers du compte attendu ont été vérifiés. La publication autorisée et sa recette sont consignées dans le rapport de déploiement. L’APK debug a démarré en mode avion sur l’émulateur API 36 avec autorité Kotlin. [Mission](../missions/M05.md) · [Qualification](m05-qualification.md) · [Déploiement](m05-deploiement.md)
+
+## Choix techniques
 
 | Choix | Statut et justification |
 | --- | --- |
@@ -25,7 +30,8 @@
 | Prototype Android avec `specialUse`, `elapsedRealtime()`, SoundPool et focus transitoire | Candidats validés pour les conditions observées sur un Xiaomi 17. Lancement par geste en activité visible et cible SDK 37. Le choix du verrou CPU reste ouvert faute de comparaison sur batterie. |
 | Service Android M03 et verrou partiel borné | Service natif, notification, bridge et audio vérifiés sur Xiaomi. Le verrou couvre les phases actives, avec libération en pause et à l’état terminal. Politique provisoire à comparer sur batterie. |
 | IndexedDB v1, dictionnaire typé et Inter locale | La persistance et la synchronisation de la langue native proviennent de M04. Inter remplace Manrope en M04-BIS. Le texte temporel reste dérivé des snapshots. |
+| Précache Web par version et Workers Static Assets | Le cache s’installe par lot vérifié par SHA-256. Les versions attendent la fermeture des fenêtres actives. IndexedDB conserve les données. Le porteur a autorisé Workers Free pour la publication M05. |
 
 ## Prochaine action
 
-Obtenir l’approbation du porteur sur les captures et la vidéo de M04-BIS avant de commencer M05. [Preuves M04-BIS](m04-bis-qualification.md#preuves)
+Publier le build M05 qualifié sur le Worker JHL et achever la recette HTTPS. La recette physique iPhone demeure programmée en M08. [Déploiement](m05-deploiement.md)

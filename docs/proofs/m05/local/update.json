@@ -1,0 +1,12 @@
+{
+  "variantA": "28b6bbaf7df57504a241ffb3e0a36313612a2c5949786ca73371c1c7e3102ebe",
+  "variantB": "16311e3fefa1d4cd1b51d8dac091506f40c3c4744950cc2bb43da633126e248b",
+  "incompleteRejected": true,
+  "activeAndPausedSessionPreserved": true,
+  "oldCacheRetainedWhileWaiting": true,
+  "cleanupAfterClosingTabs": true,
+  "variantBOpenedOffline": true,
+  "indexedDBPreserved": true,
+  "rollbackAWithOriginStopped": true,
+  "workoutStartedWithOriginStopped": true
+}

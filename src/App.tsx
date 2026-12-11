@@ -17,6 +17,7 @@ import type { ProgramEditor } from "./jhl/ui/programs-screen.tsx"
 import { SettingsScreen } from "./jhl/ui/settings-screen.tsx"
 import { WorkoutScreen } from "./jhl/ui/workout-screen.tsx"
 import { workoutPalette } from "./jhl/ui/workout-wave.tsx"
+import { usePwa } from "./pwa/use-pwa.ts"
 
 const colorPreference = "(prefers-color-scheme: dark)"
 const routes: Record<Page, string> = { configuration: "", programs: "#programmes", settings: "#parametres" }
@@ -32,7 +33,7 @@ function systemTheme(): Theme {
   return typeof window !== "undefined" && window.matchMedia(colorPreference).matches ? "dark" : "light"
 }
 
-export function App() {
+export function App({ pwaEnabled = false }: { pwaEnabled?: boolean } = {}) {
   const local = useLocalData()
   const language = local.data.settings.language ?? "fr"
   const t = translator(language)
@@ -55,6 +56,7 @@ export function App() {
   const training = state && (state.snapshot.deadlineMs !== null || status === "paused"
     || (status === "finished" && dismissedSession !== sessionKey))
   const screen = training ? "workout" : page
+  const pwa = usePwa(pwaEnabled, screen === "settings")
   const workoutPhase = training ? state.snapshot.phase?.kind ?? "work" : undefined
   const lastScreen = useRef(screen)
   const draft = editedDraft ?? toDraft(local.data.settings.configuration ?? defaultConfiguration)
@@ -169,7 +171,7 @@ export function App() {
                 }} />
             )}
             {screen === "settings" && (
-              <SettingsScreen language={language} theme={theme} t={t}
+              <SettingsScreen language={language} theme={theme} t={t} pwa={pwa}
                 onLanguage={value => local.saveSetting("language", value)}
                 onTheme={value => local.saveSetting("theme", value)} />
             )}

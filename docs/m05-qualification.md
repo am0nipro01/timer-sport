@@ -1,0 +1,29 @@
+# M05 — Qualification PWA de JHL
+
+## Périmètre
+
+Le porteur a validé le rendu M04-BIS et autorisé la publication Web M05 sur Cloudflare Workers. Configuration, Entraînement, Programmes, navigation basse, Inter 700, shadcn/ui, SmoothUI, Motion, vague et palettes restent conformes à la direction approuvée. Paramètres Web accueille l’état du hors-ligne, l’installation compatible et la notification de mise à jour. [Mission](../missions/M05.md) · [Direction artistique](design-direction.md) · [Publication](m05-deploiement.md)
+
+## Cache et versions
+
+Le build Vite 8.4.2 génère un Service Worker de production à partir de `dist/`. Il inventorie le document, le manifeste, les chunks statiques et dynamiques, les CSS, les sept WAV, Inter, les icônes et les drapeaux. Le moteur, le planificateur, Web Audio, Motion, SmoothUI et les trois dictionnaires se trouvent dans ces chunks. Le cache se nomme `jhl-precache-<sha256>`. L’empreinte de version regroupe les chemins, les contenus du build, la politique HTTP et le code du Service Worker. Chaque téléchargement est vérifié par une empreinte SHA-256. [Génération](../scripts/pwa-build.ts) · [Service Worker](../src/pwa/service-worker.js)
+
+`Cache.addAll()` écrit le lot complet après téléchargement. En cas d’échec, l’installation échoue et le cache actif reste intact. Le Worker actif sert les navigations `/` et `/index.html` depuis son document, avec les fragments de navigation habituels. Chaque autre ressource précachée est servie par son chemin exact. Un rattrapage réseau après éviction vérifie le contenu attendu. La page affiche « Hors ligne prêt » après confirmation de tous les chemins par le contrôleur de la même version. Préparer l’installation avec une première ouverture connectée. [Cache.addAll](https://developer.mozilla.org/en-US/docs/Web/API/Cache/addAll)
+
+La version suivante attend le départ de tous les onglets et de toutes les fenêtres contrôlés par la version active. Le Service Worker ne recharge aucune fenêtre. Quand le navigateur l’active, il retire les anciens caches JHL et prend en charge les clients disponibles. Le moteur TypeScript conserve ses échéances et ne communique aucun état d’entraînement au Worker. Les données métier restent dans IndexedDB, base `jhl` v1. [Cycle de vie du Service Worker](https://developer.chrome.com/docs/workbox/service-worker-lifecycle/)
+
+`vite-plugin-pwa` 2.0.0, MIT, accepte Vite 8 et dépend de Workbox Build et Window ^7.4.1 ainsi que de debug, tinyglobby et pretty-bytes. Workbox Build 7.4.1, MIT, demande Node 20 ou ultérieur. Il fournit génération, stratégie de précache et cycle standard, avec sa chaîne de dépendances de build. La variante retenue s’appuie sur les primitives navigateur, l’inventaire produit par Vite et l’intégrité native pour le lot de ressources fixe. Elle ajoute zéro paquet client ou outil PWA. Wrangler 4.173.1, MIT OR Apache-2.0, requiert Node ≥ 22.19. Il est épinglé en développement. Son runtime local workerd est utilisé dans la recette. [vite-plugin-pwa](https://www.npmjs.com/package/vite-plugin-pwa/v/2.0.0) · [Workbox Build](https://www.npmjs.com/package/workbox-build/v/7.4.1) · [Wrangler](https://www.npmjs.com/package/wrangler/v/4.173.1)
+
+## Installation et premier plan sur iPhone
+
+Ouvrir JHL dans Safari avec une connexion. Dans Partager, choisir **Ajouter à l’écran d’accueil**, puis activer **Ouvrir comme app web** si l’option apparaît. Toucher **Ajouter** et ouvrir JHL depuis l’icône. Dans ce contexte, attendre que Paramètres affiche « Hors ligne prêt » avant de couper le réseau. Les libellés de Safari varient selon la version. L’aide JHL est disponible en français, anglais et espagnol. Dans un Chromium compatible, le bouton JHL apparaît quand le navigateur émet `beforeinstallprompt`. Le menu du navigateur peut également proposer l’installation. [Guide Apple](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27) · [Installation Chromium](https://web.dev/learn/pwa/installation/)
+
+Safari affiche son interface de navigation. Depuis l’icône, le mode autonome dépend de l’option et de la version d’iOS. Vérifier le cache et les données de chaque contexte séparément. Le navigateur peut gérer un espace de stockage distinct et évincer le cache ou les données en cas de pression de stockage, de suppression manuelle ou selon sa politique. L’usage visé est au premier plan. La recette iPhone physique M08 doit établir la veille, les sons audibles, la musique et Bluetooth. Le fonctionnement prolongé en arrière-plan, les alarmes sous écran verrouillé et l’atténuation de la musique restent des limites acceptées. [WebKit et stockage](https://webkit.org/blog/14403/updates-to-storage-policy/)
+
+## Wake Lock et isolation Android
+
+L’adaptateur Web demande le verrou d’écran pendant un snapshot avec échéance active et un document visible. Il libère le verrou à la pause, à la transition terminale, à la disparition de la page et quand le client est détruit. Il réacquiert à la reprise et au retour visible. Une libération système déclenche au plus une nouvelle demande sur cette période active et visible. Une demande devenue obsolète est libérée avant toute acquisition suivante. Les refus laissent la séance démarrer. Sur Capacitor Android, le module Web de séance reste hors du chemin d’instanciation. Le client Kotlin garde l’autorité sur le temps, le son et ses verrous. [Wake Lock](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API) · [Adaptateur](../src/pwa/screen-wake-lock.ts)
+
+## Résultats
+
+Les mesures et preuves synthétiques sont dans [le dossier M05](proofs/m05/). Les mesures de navigateur correspondent à un ordinateur de bureau et le banc audio observe les soumissions au lecteur Web Audio. Les valeurs d’écran et de latence audible physiques restent à mesurer sur les appareils prévus.

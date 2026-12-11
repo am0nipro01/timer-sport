@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-12 — M05, PWA et Cloudflare Workers
+
+- La PWA JHL ajoute un précache de production vérifié par empreinte, l’installation compatible, le statut hors ligne et la mise à jour sans interruption de séance. Le Wake Lock Web suit les états du moteur et la visibilité. Le porteur a approuvé le design M04-BIS et autorisé la publication Web sur Workers Free.
+- 90 tests Node, 25 parcours Chromium, 49 tests JVM Android et 10 historiques réussis localement. Les captures comparées et le scénario A → B → A sont publiables. Le retour arrière suit la procédure Cloudflare et préserve IndexedDB à origine constante. [Qualification](docs/m05-qualification.md) · [Déploiement et retour arrière](docs/m05-deploiement.md)
+
+## 2026-12-12 — M04-BIS-DEVICE, installation de JHL sur Xiaomi 17
+
+- APK JHL debug de `0e7e654aaee745612f7ab19db5e03a9cdd8329a4` compilé, vérifié et installé en mise à jour par ADB Windows sur le Xiaomi 17 physique sous Android 17. Lancement à froid réussi et empreinte de l’APK installé vérifiée.
+- Les quatre écrans, le sélecteur SmoothUI et les trois phases ont été contrôlés sur le téléphone. La séance de 10,1 s a été arrêtée et la configuration initiale restaurée. Les traces de build, d’installation, de lancement et de contrôle sont dans `.reports/m04-bis-device/`. [État courant](docs/current-state.md)
+- Verdict **PASS WITH RESERVATIONS**. Le départ a réussi via la WebView après deux touchers injectés par ADB sans effet observé. Le geste manuel sur Démarrer reste à qualifier sur ce Xiaomi 17. Le porteur a validé le rendu dans la mission M05.
+
 ## 2026-12-11 — M04-BIS, refonte graphique de JHL
 
 - Objectif. Remplacer le rendu graphique M04 rejeté par le porteur en s’appuyant sur la maquette jointe.

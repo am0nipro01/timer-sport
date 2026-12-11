@@ -1,0 +1,12 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "http://127.0.0.1:8790",
+  "api": "native",
+  "acquisitions": 3,
+  "releases": [
+    "pause",
+    "natural finish",
+    "confirmed stop"
+  ],
+  "physicalScreen": "not measured"
+}

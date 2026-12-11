@@ -3,7 +3,7 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import tseslint from "typescript-eslint"
 
 export default defineConfig(
-  globalIgnores(["android/**", "dist/**", ".m00-tools/**", ".reports/**"]),
+  globalIgnores(["android/**", "dist/**", ".m00-tools/**", ".reports/**", ".wrangler/**"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

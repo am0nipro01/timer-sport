@@ -2,6 +2,10 @@
 
 JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programmes et Paramètres sont accessibles depuis la barre inférieure. Le démarrage ouvre une séance immersive dont la vague suit la série en cours. Les programmes, la dernière configuration valide, la langue et le thème restent sur l’appareil. Le français est la langue initiale. L’anglais et l’espagnol se choisissent dans Paramètres. [Spécification](docs/specification.md) · [Qualification M04-BIS](docs/m04-bis-qualification.md) · [Captures](docs/proofs/m04-bis/screenshots/)
 
+## Installer JHL
+
+Ouvrir JHL dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication](docs/m05-deploiement.md)
+
 ## Web local
 
 Environnement de référence sous WSL2 avec Node.js 24.24.0 LTS et npm 11.21.3. Si le binaire du chantier M00 existe, l’activer avec `export PATH="$PWD/.m00-tools/node-v24.24.0-linux-x64/bin:$PATH"`.
@@ -15,10 +19,11 @@ npm run lint
 npm test
 npm run build
 npx playwright install chromium
+npm run cf:check
 npm run test:e2e
 ```
 
-Playwright démarre son propre aperçu local sur le port 4173. Pour explorer le build sans les tests, lancer `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Le moteur TypeScript et les sept WAV locaux sont chargés par l’adaptateur Web.
+Playwright démarre Wrangler et workerd sur le port 4173. Pour explorer le build avec les en-têtes de production, lancer `npm run cf:preview`. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. L’adaptateur Web charge le moteur TypeScript et les sept WAV locaux. Le déploiement est manuel et utilise le build qualifié. [Maintenance et retour arrière](docs/m05-deploiement.md)
 
 ## Android debug sous WSL2
 

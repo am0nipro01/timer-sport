@@ -1,6 +1,6 @@
 # Spécification V1 — référence métier
 
-Les décisions humaines du 11 décembre 2026 et leurs précisions en M04 et M04-BIS constituent la référence de JHL. Les jalons et les propositions de recette figurent dans [le roadmap](roadmap.md). [Mission M04](../missions/M04.md) · [Mission M04-BIS](../missions/M04-BIS.md)
+Les décisions humaines du 11 décembre 2026 et leurs précisions en M04, M04-BIS et M05 constituent la référence de JHL. Les jalons et les propositions de recette figurent dans [le roadmap](roadmap.md). [Mission M04](../missions/M04.md) · [Mission M04-BIS](../missions/M04-BIS.md) · [Mission M05](../missions/M05.md)
 
 ## 1. Produit et plateformes
 Minuteur spécialisé pour musculation, boxe, Muay Thai, HIIT, cardio et entraînement fractionné ; minimaliste, intuitif, moderne, fiable, premium. Android : APK installable directement, fonctionnalités natives, arrière-plan et écran verrouillé, notification persistante, écran maintenu allumé. Web responsive/PWA HTTPS : installation sur écran d'accueil depuis Safari iPhone, expérience proche du natif, hors ligne après installation/cache initial, maintien écran si compatible. Aucune app iOS native V1. Mutualisation maximale dans un projet principal.
@@ -33,7 +33,7 @@ Après lancement, déroulement automatique. Pause, reprise, passage manuel à la
 
 Android : maintien du minuteur et des sons en arrière-plan, écran volontairement éteint/verrouillé, autre app au premier plan et musique simultanée. Notification persistante : temps restant, phase, progression des séries, pause/reprise. Sur Android 13 et ultérieur, le système présente automatiquement la demande au premier démarrage pertinent lorsque l’autorisation manque. JHL mémorise la première demande. Après un refus, la séance et ses commandes restent utilisables au premier plan. La notification reprend la langue choisie dans JHL, y compris si la WebView est fermée. Web/iPhone : arrière-plan et verrouillage non garantis, limitation V1 acceptée ; usage prévu au premier plan.
 
-Maintien de l'écran : Android natif et Screen Wake Lock Web compatible ; acquisition au démarrage, rétablissement au retour visible si nécessaire, libération à la fin/arrêt, aucune conservation inutile hors séance. Compatibilité iPhone physique à vérifier après production.
+Le maintien de l’écran utilise le verrou natif Android et Screen Wake Lock sur le Web compatible. Le Web demande le verrou pendant une séance active et visible, le rétablit après reprise ou retour visible, et le libère à la pause, à la fin, à l’arrêt ou lorsque la page est masquée. La recette iPhone physique suit la publication.
 
 ## 5. Écrans et navigation
 
@@ -53,7 +53,7 @@ La maquette jointe à M04-BIS guide l’interface. Les composants shadcn/ui adap
 Motion anime l’apparition des écrans et dialogues, les commandes, les phases et les séries selon la préférence de mouvement du système. La vague à deux couches, avancée en M04-BIS, indique série actuelle ÷ total, zéro en préparation et la même valeur au repos associé. Elle se fige en pause et s’arrête quand la page est masquée. L’animation de réussite suit l’état terminé du moteur. Le signal de fin et l’état terminé appartiennent au moteur. [Direction artistique](design-direction.md)
 
 ## 7. Hors ligne
-Après cache initial ou installation PWA : config, minuteur, sons, animations, programmes, sauvegarde dernière config, thèmes disponibles intégralement hors réseau. Ressources indispensables embarquées ; aucune ressource distante requise pour une séance. Android APK autonome.
+Après préparation connectée du cache, la PWA doit démarrer hors ligne avec le minuteur, les sons, les animations, les programmes, la dernière configuration, les thèmes et les langues. Une mise à jour conserve les séances et les données locales. L’APK Android demeure autonome. Le porteur a validé le rendu M04-BIS et autorisé la publication M05 sur Cloudflare Workers avec Static Assets et le plan gratuit. Cette autorisation avance la publication Web, tandis que la livraison APK de production suit son propre jalon. [Publication M05](m05-deploiement.md)
 
 ## 8. Validation et livraison
 Tests généraux : calcul, préparation, effort/repos, audio des comptes à rebours, dernière série, fin sans repos, pause/reprise, saut, confirmation arrêt, précision, longues séances, stockage, programmes, hors ligne, animations, tailles d'écran.
@@ -67,4 +67,4 @@ Ordre : 1 précision/fiabilité ; 2 phases/séries ; 3 audio ; 4 Android arrièr
 
 ## 10. Arbitrages ouverts
 
-Approbation visuelle M04-BIS, finition M06, identifiant Android de livraison, hébergement et domaine, versions minimales cibles de publication et conditions de recette iPhone. Les détails de l’écran maintenu, de la continuité selon la plateforme et des performances physiques suivent les recettes M05 à M07.
+Finition M06, identifiant Android de livraison, éventuel domaine personnalisé, versions minimales de publication et conditions de recette iPhone. Les détails de l’écran maintenu, de la continuité selon la plateforme et des performances physiques suivent les recettes M05 à M07.

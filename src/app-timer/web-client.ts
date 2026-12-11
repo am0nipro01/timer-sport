@@ -1,4 +1,5 @@
 import { loadCueBuffers, WebCuePlayer } from "../audio/web-audio.ts"
+import { createScreenWakeLock } from "../pwa/screen-wake-lock.ts"
 import { createPlan } from "../timer/plan.ts"
 import type { SignalType } from "../timer/signals.ts"
 import type { TimerSnapshot } from "../timer/timer.ts"
@@ -17,6 +18,7 @@ class AudioPreparationError extends Error {
 export function createWebClient(): TimerClient {
   const buffers = new Map<SignalType, AudioBuffer>()
   const audio = new WebCuePlayer({ buffers, nowMs: webNowMs })
+  const screen = createScreenWakeLock(document, navigator.wakeLock)
   const listeners = new Set<(state: TimerView) => void>()
   let disposed = false
   let audioAttempt: AbortController | undefined
@@ -27,6 +29,7 @@ export function createWebClient(): TimerClient {
 
   function publish(snapshot: TimerSnapshot) {
     if (state.snapshot === snapshot) return
+    screen.setActive(snapshot.deadlineMs !== null)
     state = { ...state, sequence: state.sequence + 1, snapshot }
     for (const listener of listeners) listener(state)
   }
@@ -100,6 +103,7 @@ export function createWebClient(): TimerClient {
     dispose() {
       disposed = true
       cancelAudioPreparation()
+      screen.dispose()
       scheduler.dispose()
       listeners.clear()
     },

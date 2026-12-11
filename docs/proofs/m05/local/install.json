@@ -1,0 +1,17 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "http://127.0.0.1:8791",
+  "manifestId": "http://127.0.0.1:8791/",
+  "name": "JHL",
+  "icons": [
+    "identity/jhl-192.png",
+    "identity/jhl-512.png",
+    "identity/jhl-maskable-512.png"
+  ],
+  "installabilityErrors": [],
+  "installed": true,
+  "standalone": true,
+  "reopenedOffline": true,
+  "workoutStartedOffline": true,
+  "indexedDBSharedWithTabInSameProfile": true
+}

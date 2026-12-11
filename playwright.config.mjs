@@ -1,10 +1,13 @@
+/* global process */
+
 import { defineConfig } from "@playwright/test"
 
-const baseURL = "http://127.0.0.1:4173"
+const externalOrigin = process.env.JHL_TEST_ORIGIN
+const baseURL = externalOrigin ?? "http://127.0.0.1:4173"
 export default defineConfig({
   testDir: "./e2e",
   testMatch: "**/*.e2e.mjs",
-  outputDir: ".reports/m04/playwright",
+  outputDir: ".reports/m05/playwright",
   fullyParallel: true,
   workers: 2,
   retries: 0,
@@ -17,8 +20,8 @@ export default defineConfig({
     locale: "en-US",
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
+  webServer: externalOrigin ? undefined : {
+    command: "npm run cf:preview -- --port 4173",
     url: baseURL,
     reuseExistingServer: false,
   },

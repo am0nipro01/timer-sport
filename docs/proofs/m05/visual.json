@@ -1,0 +1,244 @@
+{
+  "sha": "0e7e654aaee745612f7ab19db5e03a9cdd8329a4",
+  "engine": "Chromium 159.0.8154.6",
+  "images": {
+    "vague-1000.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "vague-125.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "vague-250.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 392,
+      "bounds": [
+        0,
+        573,
+        390,
+        594
+      ]
+    },
+    "vague-500.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 287,
+      "bounds": [
+        0,
+        373,
+        390,
+        395
+      ]
+    },
+    "vague-625.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "vague-875.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 467,
+      "bounds": [
+        0,
+        85,
+        390,
+        107
+      ]
+    },
+    "web-configuration-bureau.png": {
+      "pixels": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-configuration-clair.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-configuration-comparaison.png": {
+      "pixels": [
+        390,
+        768
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-configuration-en.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-configuration-es.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-configuration-sombre.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-confirmation-arret.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 206,
+      "bounds": [
+        99,
+        446,
+        194,
+        490
+      ]
+    },
+    "web-effort.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-entrainement-320.png": {
+      "pixels": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-entrainement-sombre.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-fin.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-langues.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 3786,
+      "bounds": [
+        20,
+        238,
+        211,
+        258
+      ]
+    },
+    "web-parametres.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 6952,
+      "bounds": [
+        20,
+        238,
+        371,
+        258
+      ]
+    },
+    "web-pause.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-preparation.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-programmes-sombre.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-programmes-vides.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-programmes.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-repos.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    },
+    "web-selecteur-duree.png": {
+      "pixels": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null
+    }
+  }
+}

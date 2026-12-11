@@ -1,0 +1,19 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "http://127.0.0.1:4173",
+  "network": "Playwright offline",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cacheEntries": 25,
+  "setupMs": 186,
+  "preparedMs": 362,
+  "reloadMs": 126,
+  "reopenMs": 155,
+  "requestsToNetworkFromWorkerDuringWorkout": 0,
+  "wavServedByWorker": 7,
+  "expectedSignals": 15,
+  "submittedSignals": 15,
+  "cspViolations": 0
+}

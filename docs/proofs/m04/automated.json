@@ -1,0 +1,52 @@
+{
+  "reference": "2a0c32fb6f360e9ea071ff841d8aac54e6a8de28",
+  "local": {
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "chromium": "159.0.8154.6"
+  },
+  "web": {
+    "nodeTestsPassed": 86,
+    "playwrightPassed": 17,
+    "viewportWidthsCssPx": [
+      320,
+      360,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "contrastPairs": 20,
+    "minContrastRatioRounded": 5.7,
+    "audioSourcesAcceptedOfflineAfterStart": 13,
+    "audioPreparationLimitMs": 3000,
+    "translatedKeysPerLanguage": 85
+  },
+  "kotlin": {
+    "testDebugUnitTest": {
+      "passed": 49,
+      "failed": 0
+    },
+    "testM02UnitTest": {
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "fixture": {
+    "sha256": "fbba7d14bcf8d9739d0226d6a51ebc41514e237228faf9fe4855ba3b3813f911",
+    "sharedScenariosPerEngine": 19
+  },
+  "application": {
+    "name": "JHL",
+    "package": "org.example.intervaltimer.dev",
+    "minSdk": 26,
+    "targetSdk": 37,
+    "debugApkBytes": 5126398,
+    "debugApkSha256": "37cc2c6b3e33716e2e705bd1a5d004789ce8ee523947da5bb0646a911b7784cd"
+  },
+  "identity": {
+    "manropeLatinWoff2Bytes": 24532,
+    "launcherForegroundObservedRadiusDp": 31.28,
+    "launcherSafeCircleRadiusDp": 33
+  }
+}

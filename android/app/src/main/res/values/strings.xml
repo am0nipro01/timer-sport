@@ -1,7 +1,20 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Interval Timer</string>
-    <string name="title_activity_main">Interval Timer</string>
-    <string name="package_name">org.example.intervaltimer.dev</string>
-    <string name="custom_url_scheme">org.example.intervaltimer.dev</string>
+    <string name="app_name" translatable="false">JHL</string>
+    <string name="title_activity_main" translatable="false">JHL</string>
+    <string name="package_name" translatable="false">org.example.intervaltimer.dev</string>
+    <string name="custom_url_scheme" translatable="false">org.example.intervaltimer.dev</string>
+    <string name="timer_channel">Séance JHL</string>
+    <string name="timer_audio">Chargement des sons</string>
+    <string name="timer_prep">Préparation</string>
+    <string name="timer_work">Effort</string>
+    <string name="timer_rest">Repos</string>
+    <string name="timer_series">Série %1$d sur %2$d</string>
+    <string name="timer_paused">En pause</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Reprendre</string>
+    <string name="timer_finish">Séance terminée</string>
+    <string name="timer_command">Commande de minuteur invalide</string>
+    <string name="timer_error">Le minuteur Android a rencontré une erreur</string>
+    <string name="timer_language">Langue de JHL non prise en charge</string>
 </resources>

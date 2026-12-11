@@ -19,7 +19,8 @@ test("Vite sert le point d'entrée et le socle React se rend", async () => {
 
     const { App } = await server.ssrLoadModule("/src/App.tsx")
     const markup = renderToStaticMarkup(createElement(App))
-    assert.match(markup, /<h1[^>]*>Interval Timer<\/h1>/)
+    assert.match(markup, /<h1[^>]*>Configuration<\/h1>/)
+    assert.match(markup, /alt="JHL"/)
     assert.match(markup, /data-slot="card"/)
   } finally {
     await server.close()

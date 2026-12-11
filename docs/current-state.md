@@ -11,16 +11,19 @@
 
 - **M03 PASS WITH RESERVATIONS.** Moteur Kotlin conforme aux 19 fixtures M01 et au banc de 256 configurations et 25 344 opérations. Le service possède les échéances et le son sur Android. React utilise le bridge Capacitor dans l’APK normal. 83 tests Web, 47 JVM M03 et 10 JVM M02 réussis. Web et Android sont verts sur `main` pour le commit d’implémentation. Sur Xiaomi 17, Pause et Reprendre du volet HyperOS, reconnexion après perte de la WebView, refus de notification et force-stop contrôlés. La séance de 13 s se termine avec trois transitions éteintes et verrouillées et 14/14 acceptations SoundPool. Les essais physiques sur batterie, Spotify M03, Bluetooth et le parcours prolongé restent ouverts pour M07. [Qualification M03](m03-qualification.md) · [Contrat du bridge](m03-contrat-bridge.md) · [Preuves M03](proofs/m03/) · [CI Web et Android](https://github.com/am0nipro01/timer-sport/actions/runs/48851783960)
 
+- **M04 — JHL.** Les trois écrans utilisent `TimerClient`. Le départ prévoit cinq secondes de préparation, le total de référence vaut 31:05 et l’arrêt est confirmé sur la séance observée. La base locale restaure la dernière configuration valide, les programmes, le français, l’anglais ou l’espagnol sélectionné et le thème. L’APK affiche JHL et demande automatiquement la permission de notification au premier départ pertinent. 86 tests Node, 17 parcours Chromium et 59 tests Kotlin réussis. L’APK debug a été installé et parcouru sous Windows, sur Android 36 avec WHPX. [Qualification M04](m04-qualification.md) · [Captures](proofs/m04/screenshots/) · [Mission M04](../missions/M04.md)
+
 ## Choix techniques du 11/12/2026
 
 | Choix | Statut et justification |
 | --- | --- |
 | Node 24.24.0 LTS, npm 11.21.3 et stack Web à versions exactes | Retenu pour M00. TypeScript 6.0.3 pour la compatibilité ESLint, Tailwind borné à `src/` après écart entre les deux builds. |
-| Capacitor 9.1.1, Gradle 9.9.4, AGP 9.4.1, KGP intégré 2.2.10, JDK 21 et SDK 37 | Retenu et compilé en M00. Gradle 9.9.4 apporte le correctif de sécurité de sa ligne et reste dans la plage AGP testée. Identifiant, icônes du gabarit et bornes de compatibilité restent provisoires. |
+| Capacitor 9.1.1, Gradle 9.9.4, AGP 9.4.1, KGP intégré 2.2.10, JDK 21 et SDK 37 | Retenu et compilé en M00. Gradle 9.9.4 apporte le correctif de sécurité de sa ligne et reste dans la plage AGP testée. L’identifiant définitif et les bornes de publication restent ouverts. Le logo JHL et les icônes de l’APK de recette ont été intégrés en M04. |
 | Autorité Web TypeScript et fixtures JSON v1 | Implémentées et qualifiées par horloge injectée. La fenêtre de fraîcheur de 250 ms (incluse) est provisoire. Autorité Kotlin et parité des fixtures établies en M03. |
 | Prototype Android avec `specialUse`, `elapsedRealtime()`, SoundPool et focus transitoire | Candidats validés pour les conditions observées sur un Xiaomi 17. Lancement par geste en activité visible et cible SDK 37. Le choix du verrou CPU reste ouvert faute de comparaison sur batterie. |
 | Service Android M03 et verrou partiel borné | Service natif, notification, bridge et audio vérifiés sur Xiaomi. Le verrou couvre les phases actives, avec libération en pause et à l’état terminal. Politique provisoire à comparer sur batterie. |
+| IndexedDB v1, dictionnaire typé et Manrope locale | Retenus en M04. Le texte temporel est dérivé des snapshots, et le service Kotlin lit la préférence de langue native pour ses notifications. |
 
 ## Prochaine action
 
-Mettre en œuvre le parcours et la persistance M04 en s’appuyant sur `TimerClient`. Le critère de reprise est un parcours React fonctionnel et sauvegardé sur les deux autorités qualifiées, avec la confirmation d’arrêt et la reconnexion natives conservées. Garder les réserves physiques dans la recette M07. [Contrat du bridge](m03-contrat-bridge.md) · [Direction artistique](design-direction.md)
+Soumettre la clôture M04 au porteur. Le jalon suivant est M05, avec pour critère une PWA installable et capable de redémarrer hors ligne après préparation du cache, sur les navigateurs de recette. [Critères M05](roadmap.md#jalons-proposés)

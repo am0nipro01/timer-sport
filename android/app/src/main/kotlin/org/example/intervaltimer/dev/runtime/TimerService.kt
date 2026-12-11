@@ -124,6 +124,13 @@ internal class TimerService : Service(), TimerHost.ServicePort {
 
     override fun refresh() { guarded { run?.refresh() } }
 
+    override fun refreshNotification() {
+        if (foreground) {
+            runCatching { notification.update(host.state) }
+                .onFailure { Log.w(TAG, "Notification refresh failed", it) }
+        }
+    }
+
     private fun process(update: TimerUpdate, wake: TimerWake) {
         val snapshot = update.snapshot
         sessionId = snapshot.sessionId

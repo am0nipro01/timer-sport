@@ -62,6 +62,7 @@ internal class TimerHost(private val processId: String, private val scheduling: 
     interface ServicePort {
         fun dispatch(command: TimerCommand, source: String): CommandResult
         fun refresh()
+        fun refreshNotification() = Unit
     }
 
     class Start(
@@ -83,6 +84,8 @@ internal class TimerHost(private val processId: String, private val scheduling: 
 
     fun subscribe(listener: (TimerPublication) -> Unit) { observers += listener }
     fun unsubscribe(listener: (TimerPublication) -> Unit) { observers -= listener }
+
+    fun refreshNotification() { service?.refreshNotification() }
 
     fun synchronize(): TimerPublication {
         service?.refresh()

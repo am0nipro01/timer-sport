@@ -1,16 +1,14 @@
 package org.example.intervaltimer.dev
 
-import android.Manifest
-import android.app.NotificationManager
-import android.os.Build
 import androidx.lifecycle.Lifecycle
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
-import com.getcapacitor.annotation.Permission
-import com.getcapacitor.annotation.PermissionCallback
+import org.example.intervaltimer.dev.runtime.JhlLanguage
+import org.example.intervaltimer.dev.runtime.JhlPreferences
+import org.example.intervaltimer.dev.runtime.jhlStrings
 import org.example.intervaltimer.dev.runtime.NativeTimerFailure
 import org.example.intervaltimer.dev.runtime.TimerPublication
 import org.example.intervaltimer.dev.runtime.TimerRuntime
@@ -19,10 +17,7 @@ import org.example.intervaltimer.dev.runtime.readTimerRequest
 import org.example.intervaltimer.dev.runtime.toJson
 import org.example.intervaltimer.dev.timer.CommandKind
 
-@CapacitorPlugin(
-    name = "IntervalTimer",
-    permissions = [Permission(alias = "notifications", strings = [Manifest.permission.POST_NOTIFICATIONS])],
-)
+@CapacitorPlugin(name = "IntervalTimer")
 class IntervalTimerPlugin : Plugin() {
     private val host get() = TimerRuntime.host
     @Volatile private var destroyed = false
@@ -67,24 +62,34 @@ class IntervalTimerPlugin : Plugin() {
     }
 
     @PluginMethod
-    fun requestNotificationPermission(call: PluginCall) = onMain {
-        val supported = Build.VERSION.SDK_INT >= 33
-        if (!supported || notificationsEnabled()) notificationsResult(call)
-        else requestPermissionForAlias("notifications", call, "notificationsResult")
+    fun setLanguage(call: PluginCall) = onMain {
+        val language = JhlLanguage.fromTag(call.getString("language"))
+        if (language == null) {
+            call.reject(context.jhlStrings().getString(R.string.timer_language), "invalidLanguage")
+        } else {
+            val preferences = JhlPreferences(context)
+            if (preferences.language != language) {
+                preferences.language = language
+                host.refreshNotification()
+            }
+            call.resolve()
+        }
     }
 
-    @PermissionCallback
-    private fun notificationsResult(call: PluginCall) {
-        call.resolve(JSObject().put("enabled", notificationsEnabled()))
+    @PluginMethod
+    fun setTheme(call: PluginCall) = onMain {
+        val dark = call.getBoolean("dark")
+        if (dark == null) call.reject(context.jhlStrings().getString(R.string.timer_error), "invalidTheme")
+        else {
+            (activity as MainActivity).applyTheme(dark)
+            call.resolve()
+        }
     }
-
-    private fun notificationsEnabled(): Boolean =
-        context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
     private fun command(call: PluginCall, kind: CommandKind) {
         val request = readTimerRequest(kind, call.data)
         if (request == null) {
-            call.reject("Commande de minuteur mal formée", "invalidCommand")
+            call.reject(context.jhlStrings().getString(R.string.timer_command), "invalidCommand")
             return
         }
         onMain {
@@ -106,7 +111,7 @@ class IntervalTimerPlugin : Plugin() {
 
     private fun reject(call: PluginCall, error: Throwable) {
         val code = (error as? NativeTimerFailure)?.code ?: "nativeTimerFailed"
-        call.reject("Le minuteur Android a rencontré une erreur", code)
+        call.reject(context.jhlStrings().getString(R.string.timer_error), code)
     }
 
     private fun onMain(action: () -> Unit) {

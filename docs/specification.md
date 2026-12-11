@@ -1,6 +1,6 @@
 # Spécification V1 — référence métier
 
-Source : cahier des charges fourni et déclaré validé par le porteur du projet le 11 décembre 2026. Les exigences ci-dessous sont des décisions humaines, pas des fonctionnalités déjà implémentées. Nom de travail : Interval Timer. Les propositions d'architecture et seuils de recette figurent séparément dans `roadmap.md`.
+Les décisions humaines du 11 décembre 2026 et leurs précisions approuvées en M04 constituent la référence métier de JHL. Les jalons et les propositions de recette figurent dans [le roadmap](roadmap.md). [Mission M04](../missions/M04.md)
 
 ## 1. Produit et plateformes
 Minuteur spécialisé pour musculation, boxe, Muay Thai, HIIT, cardio et entraînement fractionné ; minimaliste, intuitif, moderne, fiable, premium. Android : APK installable directement, fonctionnalités natives, arrière-plan et écran verrouillé, notification persistante, écran maintenu allumé. Web responsive/PWA HTTPS : installation sur écran d'accueil depuis Safari iPhone, expérience proche du natif, hors ligne après installation/cache initial, maintien écran si compatible. Aucune app iOS native V1. Mutualisation maximale dans un projet principal.
@@ -8,9 +8,11 @@ Minuteur spécialisé pour musculation, boxe, Muay Thai, HIIT, cardio et entraî
 Stack validée : React, TypeScript, Vite, shadcn/ui, Tailwind CSS, Motion, Capacitor, Kotlin pour natif Android, IndexedDB pour stockage local, PWA, Service Worker, Screen Wake Lock API. Versions stables maintenues et compatibles à sélectionner au démarrage. Séparer moteur, UI et intégrations. Aucun backend, base distante, compte, authentification, API externe nécessaire, réseau requis pendant l'entraînement. Hébergement Web statique HTTPS ; ressources et sons locaux ; architecture proportionnée.
 
 ## 2. Configuration et durée
-- Nombre total de séries N ; durée d'effort par série E ; durée de repos R ; préparation P (5 s par défaut). Saisie heures/minutes/secondes.
-- Préparation uniquement avant premier effort, jamais de repos après dernier effort. Durée totale prévisionnelle P + N×E + (N−1)×R, recalcul immédiat après modification. Exemple N=8, E=180 s, R=60 s, P=5 s : 1865 s, soit 31 min 05 s.
-- Bornes de saisie, valeurs nulles autorisées et comportement manuel précis à arbitrer. Ne pas figer des valeurs non validées sans les identifier comme propositions.
+
+- Entre 1 et 99 séries. L’effort et le repos se règlent en trois segments de deux chiffres, de 00 à 23 heures, de 00 à 59 minutes et de 00 à 59 secondes. L’effort dure au minimum une seconde et le repos peut durer zéro seconde.
+- JHL applique une préparation fixe de cinq secondes, uniquement avant le premier effort. Le champ de préparation est retiré de la configuration et de la création ou modification d’un programme. À l’ouverture et au chargement d’un programme, la même règle s’applique.
+- La durée prévisionnelle est recalculée immédiatement à partir du plan M01. Elle vaut 5 + N×E + (N−1)×R, au maximum 24 heures. Le dernier effort termine la séance. Avec 8 séries, 180 s d’effort et 60 s de repos, le total est de 31 min 05 s.
+- Les commandes suivent [le contrat temporel M01](m01-contrat-temporel.md), dont le saut jusqu’au prochain effort, le maintien de la pause lors d’un saut et l’indisponibilité du saut au dernier effort.
 
 ## 3. Cycle et audio
 | Phase / événement | Exigence visuelle et sonore |
@@ -28,19 +30,25 @@ Sons prédéfinis, locaux, reconnaissables en environnement sportif ; haut-parle
 ## 4. Exécution et contrôles
 Après lancement, déroulement automatique. Pause, reprise, passage manuel à la série suivante, arrêt définitif uniquement après confirmation systématique. Commandes tactiles grandes/lisibles. Précision prioritaire : références temporelles fiables et échéances calculées ; pas de compteur simplement décrémenté toutes les secondes. Gestion des transitions, pause/reprise, saut, visibilité, retards et séances de plusieurs heures ; animations jamais source de vérité.
 
-Android : maintien du minuteur et des sons en arrière-plan, écran volontairement éteint/verrouillé, autre app au premier plan et musique simultanée. Notification persistante : temps restant, phase, progression des séries, pause/reprise. Mécanismes natifs appropriés. Web/iPhone : arrière-plan et verrouillage non garantis, limitation V1 acceptée ; usage prévu au premier plan.
+Android : maintien du minuteur et des sons en arrière-plan, écran volontairement éteint/verrouillé, autre app au premier plan et musique simultanée. Notification persistante : temps restant, phase, progression des séries, pause/reprise. Sur Android 13 et ultérieur, le système présente automatiquement la demande au premier démarrage pertinent lorsque l’autorisation manque. JHL mémorise la première demande. Après un refus, la séance et ses commandes restent utilisables au premier plan. La notification reprend la langue choisie dans JHL, y compris si la WebView est fermée. Web/iPhone : arrière-plan et verrouillage non garantis, limitation V1 acceptée ; usage prévu au premier plan.
 
 Maintien de l'écran : Android natif et Screen Wake Lock Web compatible ; acquisition au démarrage, rétablissement au retour visible si nécessaire, libération à la fin/arrêt, aucune conservation inutile hors séance. Compatibilité iPhone physique à vérifier après production.
 
 ## 5. Trois écrans principaux
-1. Configuration : nombre de séries, durée effort, durée repos, préparation, total prévu, lancement, sauvegarde programme, restauration automatique des derniers paramètres.
-2. Entraînement : phase, compte à rebours dominant, série actuelle/total, progression, prochaine phase, temps total écoulé et restant, pause/reprise, passage à la série suivante, arrêt. État de fin dans cet écran, sans ajouter un quatrième écran principal.
-3. Programmes : configurations réutilisables enregistrées localement (ex. Boxe, Muay Thai, Musculation, HIIT, Cardio), hors ligne. Fonction secondaire sans complexité excessive. Sauvegarde automatique de la dernière configuration entre ouvertures, sans compte ni synchronisation. Les opérations précises de gestion des programmes restent à définir de façon minimale.
 
-## 6. Design et animations
-Direction premium, sportive, minimaliste, moderne, épurée, immersive et intuitive. Personnaliser shadcn/ui avec Tailwind, identité propre, pas de rendu générique. Bleu préparation, vert effort, orange repos ; contraste, libellés, éléments graphiques indépendants de la couleur. Thèmes clair/sombre cohérents, typographie lisible, très grand chrono, cibles tactiles, adaptation aux tailles d'écran, mobile-first.
+1. **Configuration.** Séries, effort, repos, total prévisionnel, démarrage, sauvegarde et accès aux programmes. La dernière configuration valide est restaurée automatiquement.
+2. **Entraînement.** Phase, compte à rebours dominant, série actuelle/total, progression, prochaine phase, temps actif et restant, pause/reprise, saut et arrêt avec confirmation attachée à la séance. Le temps actif exclut les pauses et les durées sautées. Le restant tient compte des sauts. La réussite est un état de cet écran.
+3. **Programmes.** Chaque programme local contient un identifiant, un nom, des séries et les durées d’effort et de repos. L’utilisateur peut créer, charger, renommer, modifier et supprimer après confirmation.
 
-Motion : transitions d'écran et chromatiques, apparition des composants, progression circulaire, animation des chiffres, pulsations des trois dernières secondes, changement de série, micro-interactions, pause/reprise, fin. Étudier les techniques pertinentes sans surenchère. Fluidité, consommation maîtrisée, réduction des animations selon préférences système, lisibilité permanente, commandes jamais retardées et aucune influence sur le timing.
+IndexedDB conserve les programmes, la dernière configuration valide, la langue et le choix de thème. La reconnexion Android lit le service natif via le bridge. Après un rechargement Web, un force-stop ou un redémarrage, la configuration reste disponible pour un nouveau départ.
+
+## 6. Identité, langues et animations
+
+Le nom commercial est **JHL**. Le logo typographique centré utilise trois lettres noires sur fond blanc dans les deux thèmes. Le titre Web, le nom Android, les notifications et les métadonnées PWA portent le même nom. L’interface JHL propose le français par défaut, l’anglais et l’espagnol même lorsque le téléphone utilise une autre langue. Le sélecteur compact présente les drapeaux locaux de France, du Royaume-Uni et d’Espagne. Les noms de programmes restent ceux saisis par l’utilisateur.
+
+L’interface personnalise shadcn/ui avec Tailwind et utilise des boutons capsules ou circulaires, des cibles tactiles larges et les zones sûres mobiles. Bleu pour la préparation, vert pour l’effort, orange pour le repos, avec des libellés lisibles indépendamment de la couleur. Le thème initial suit la préférence du système, puis le choix explicite prime.
+
+Motion accompagne l’apparition des écrans et dialogues, les commandes, les phases et les séries selon la préférence de mouvement du système. La couche de fond indépendante de l’écran Entraînement reçoit série actuelle ÷ total, zéro en préparation et la même valeur au repos associé. La vague à deux couches et les animations avancées de chiffres et de réussite relèvent de M06. Le signal de fin et l’état terminé appartiennent au moteur. [Direction artistique](design-direction.md)
 
 ## 7. Hors ligne
 Après cache initial ou installation PWA : config, minuteur, sons, animations, programmes, sauvegarde dernière config, thèmes disponibles intégralement hors réseau. Ressources indispensables embarquées ; aucune ressource distante requise pour une séance. Android APK autonome.
@@ -48,7 +56,7 @@ Après cache initial ou installation PWA : config, minuteur, sons, animations, p
 ## 8. Validation et livraison
 Tests généraux : calcul, préparation, effort/repos, audio des comptes à rebours, dernière série, fin sans repos, pause/reprise, saut, confirmation arrêt, précision, longues séances, stockage, programmes, hors ligne, animations, tailles d'écran.
 
-Android physique avant livraison APK : installation, arrière-plan, écran verrouillé, écran maintenu, notification, écouteurs Bluetooth, musique simultanée, atténuation, volume multimédia, stabilité. Web/PWA avant production : navigateurs ciblés, installation, cache, hors ligne, mobile, sons, minuteur, wake lock sur environnements disponibles. iPhone physique après production : installation Safari, wake lock, hors ligne, sons, Bluetooth, musique, ducking éventuel, arrière-plan, précision. Aucun iPhone disponible selon l'utilisateur ; ce manque ne bloque pas production Web, mais toute capacité non qualifiée reste explicitement non garantie.
+M04 utilise un APK debug sur émulateur pour qualifier les parcours fonctionnels. Android physique avant livraison APK : installation, arrière-plan, écran verrouillé, écran maintenu, notification, écouteurs Bluetooth, musique simultanée, atténuation, volume multimédia, stabilité. Web/PWA avant production : navigateurs ciblés, installation, cache, hors ligne, mobile, sons, minuteur, wake lock sur environnements disponibles. iPhone physique après production : installation Safari, wake lock, hors ligne, sons, Bluetooth, musique, ducking éventuel, arrière-plan, précision. Aucun iPhone disponible selon l'utilisateur ; ce manque ne bloque pas production Web, mais toute capacité non qualifiée reste explicitement non garantie.
 
 Livrables finaux : code complet, Web responsive et PWA installable, Android et APK, sons intégrés, UI claire/sombre, documentation technique, compilation/déploiement, tests automatisés, rapport de qualification, Web en production, réserves techniques.
 
@@ -56,4 +64,5 @@ Livrables finaux : code complet, Web responsive et PWA installable, Android et A
 Ordre : 1 précision/fiabilité ; 2 phases/séries ; 3 audio ; 4 Android arrière-plan ; 5 ergonomie ; 6 hors ligne ; 7 design ; 8 animations ; 9 performances/énergie ; 10 qualification multiplateforme. Pas de comptes, auth, backend, cloud, historique, statistiques, social, classement, coaching, IA, personnalisation audio, réglages audio avancés, app iOS native.
 
 ## 10. Arbitrages ouverts
-Nom commercial, logo, identité, palette détaillée, typographie, sons, versions exactes des dépendances, systèmes/navigateurs minimaux, limites de durées/nombre de séries, comportement manuel série suivante, hébergement/domaine, qualification iPhone. À préciser au jalon pertinent, sans bloquer M00. Autres détails nécessaires non exprimés : phases nulles ou très courtes, affichage écoulé en pause/saut, comportement après fermeture forcée ou rechargement, politique wake lock en pause et opérations programmes. Ces questions ne sont pas de nouvelles fonctionnalités. Distinguer une proposition de la décision approuvée ; ne pas promettre survie après force-stop/redémarrage ou récupération de séance non prévue.
+
+Palette et finition M06, identifiant Android de livraison, hébergement et domaine, versions minimales cibles de publication et conditions de recette iPhone. Les règles temporelles et la politique applicative M04 figurent aux sections précédentes. Les détails de l’écran maintenu, de la continuité selon la plateforme et des performances physiques suivent les recettes M05 à M07.

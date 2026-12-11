@@ -1,4 +1,4 @@
-# Interval Timer — instructions de l'agent d'exécution
+# JHL — instructions de l'agent d'exécution
 
 ## Mission et sources
 Construire un minuteur sportif spécialisé, Android APK et Web/PWA iPhone, précis, hors ligne, minimaliste et premium. Ne pas étendre le périmètre à une plateforme fitness. Lire `docs/specification.md` (exigences approuvées), `docs/roadmap.md` (propositions et jalons), `docs/current-state.md` (état constaté), puis la mission transmise. `CHANGELOG.md` indexe les évolutions significatives. Git et les preuves de tests priment sur les affirmations techniques ; les exigences humaines restent autoritatives sur le périmètre. Signaler toute divergence.

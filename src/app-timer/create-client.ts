@@ -14,3 +14,7 @@ export async function createTimerClient(
   if (platform === "web") return (await loadWeb()).createWebClient()
   throw new Error("Plateforme non prise en charge : " + platform)
 }
+
+export async function syncAndroidTheme(dark: boolean): Promise<void> {
+  if (Capacitor.getPlatform() === "android") await nativeTimer.setTheme({ dark })
+}

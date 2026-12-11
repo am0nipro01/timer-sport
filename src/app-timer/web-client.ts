@@ -6,12 +6,20 @@ import { webNowMs } from "../timer/web-clock.ts"
 import { WebTimerScheduler } from "../timer/web-scheduler.ts"
 import type { TimerClient, TimerView } from "./timer-client.ts"
 
+export const WEB_AUDIO_TIMEOUT_MS = 3_000
+
+class AudioPreparationError extends Error {
+  constructor(readonly code: "audioUnavailable" | "audioTimeout" | "audioCanceled", cause?: unknown) {
+    super(code, { cause })
+  }
+}
+
 export function createWebClient(): TimerClient {
   const buffers = new Map<SignalType, AudioBuffer>()
   const audio = new WebCuePlayer({ buffers, nowMs: webNowMs })
   const listeners = new Set<(state: TimerView) => void>()
   let disposed = false
-  let preparing = false
+  let audioAttempt: AbortController | undefined
   let commandId = 0
 
   const scheduler = new WebTimerScheduler({ audio, publish: update => publish(update.snapshot) })
@@ -23,22 +31,37 @@ export function createWebClient(): TimerClient {
     for (const listener of listeners) listener(state)
   }
 
+  function cancelAudioPreparation() {
+    audioAttempt?.abort(new AudioPreparationError("audioCanceled"))
+  }
+
   async function prepareAudio() {
-    // Unlock immediately in the user gesture, including the first start before the buffers arrive.
-    const unlocked = audio.unlock()
+    const attempt = new AbortController()
+    const { signal } = attempt
+    audioAttempt = attempt
+    const canceled = new Promise<never>((_, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true })
+    })
+    const deadline = setTimeout(() => attempt.abort(new AudioPreparationError("audioTimeout")), WEB_AUDIO_TIMEOUT_MS)
+    // WebKit requires this call directly in the user gesture, before waiting for asset reads.
+    const unlocked = audio.unlock().then(ready => {
+      if (!ready) throw new AudioPreparationError("audioUnavailable")
+    })
     try {
-      if (buffers.size === 0) {
-        const [loaded, ready] = await Promise.all([loadCueBuffers(import.meta.env.BASE_URL), unlocked])
-        if (!ready) throw new Error("Audio Web indisponible")
-        for (const [type, buffer] of loaded) buffers.set(type, buffer)
-      } else if (!await unlocked) {
-        throw new Error("Audio Web indisponible")
-      }
+      const loaded = buffers.size === 0
+        ? loadCueBuffers(import.meta.env.BASE_URL, undefined, undefined, signal)
+        : Promise.resolve(undefined)
+      const [cues] = await Promise.race([Promise.all([loaded, unlocked]), canceled])
+      signal.throwIfAborted()
+      if (cues) for (const [type, buffer] of cues) buffers.set(type, buffer)
     } catch (error) {
+      attempt.abort(error)
       audio.dispose()
-      throw error
+      if (error instanceof AudioPreparationError) throw error
+      throw new AudioPreparationError("audioUnavailable", error)
     } finally {
-      if (disposed) audio.dispose()
+      clearTimeout(deadline)
+      audioAttempt = undefined
     }
   }
 
@@ -54,31 +77,29 @@ export function createWebClient(): TimerClient {
       return state
     },
     async dispatch(request) {
+      if (disposed) throw new Error("Timer client disposed")
       const id = ++commandId
       const { snapshot } = state
       if (request.authority !== state.authority) return { commandId: id, result: "wrongSession", state }
-      if (preparing) return { commandId: id, result: "unavailable", state }
+      if (audioAttempt) return { commandId: id, result: "unavailable", state }
       const canStart = snapshot.status === "idle" || snapshot.status === "finished" || snapshot.status === "stopped"
       const shouldUnlock = request.sessionId === snapshot.sessionId && (
         (request.type === "start" && canStart && request.observedRevision === snapshot.revision && createPlan(request.config))
         || (request.type === "resume" && snapshot.status === "paused")
       )
-      if (shouldUnlock) {
-        preparing = true
-        try {
-          await prepareAudio()
-        } finally {
-          preparing = false
-        }
-      }
+      if (shouldUnlock) await prepareAudio()
+      if (disposed) throw new AudioPreparationError("audioCanceled")
+
       const update = scheduler.dispatch({ ...request, commandId: id })
       if (shouldUnlock && update.commandResult !== "applied" && update.snapshot.deadlineMs === null) {
         audio.dispose()
       }
       return { commandId: id, result: update.commandResult!, state }
     },
+    cancelAudioPreparation,
     dispose() {
       disposed = true
+      cancelAudioPreparation()
       scheduler.dispose()
       listeners.clear()
     },

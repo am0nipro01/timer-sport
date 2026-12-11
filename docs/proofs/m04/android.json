@@ -1,0 +1,44 @@
+{
+  "emulator": {
+    "api": 36,
+    "name": "jhl_m04_api36",
+    "webView": "133.0.6943.137"
+  },
+  "permission": {
+    "refused": true,
+    "worksAfterDenial": true,
+    "requestedAgainAfterDenial": false,
+    "accepted": true
+  },
+  "runtime": {
+    "webAudio": 0,
+    "webModules": 0,
+    "preparationMs": 5000,
+    "plannedMs": 145000,
+    "nativePausedAfterRecreation": true,
+    "recoveryRemainingMs": 58144,
+    "pauseResumeSkipStop": true,
+    "forceStopStartsIdle": true,
+    "naturalFinish": true,
+    "nativeCuesAccepted": [
+      "prepCountdown",
+      "prepCountdown",
+      "prepCountdown",
+      "workStarted",
+      "finished"
+    ],
+    "numericKeyboard": true
+  },
+  "localization": {
+    "es": "Esfuerzo · Pausa",
+    "en": "Work · Paused · Resume",
+    "fr": "Préparation · Séance terminée"
+  },
+  "persistence": {
+    "total": "02:25",
+    "theme": "dark",
+    "language": "en",
+    "retainedProgram": true,
+    "programDeletion": true
+  }
+}

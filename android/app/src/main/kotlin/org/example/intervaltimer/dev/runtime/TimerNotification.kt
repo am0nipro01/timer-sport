@@ -22,29 +22,41 @@ import java.util.Locale
 internal class TimerNotification(private val context: Context) : AutoCloseable {
     private val manager = context.getSystemService(NotificationManager::class.java)
     private var action: PendingIntent? = null
+    private var channelName: String? = null
 
-    fun enabled(): Boolean = manager.areNotificationsEnabled()
+    fun enabled(): Boolean = manager.areNotificationsEnabled() &&
+        manager.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
 
     fun setup(): Notification {
+        val strings = context.jhlStrings()
+        ensureChannel(strings.getString(R.string.timer_channel))
+        return builder().setContentText(strings.getString(R.string.timer_audio)).build()
+    }
+
+    private fun ensureChannel(name: String) {
+        if (channelName == name) return
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Séance de minuteur", NotificationManager.IMPORTANCE_LOW).apply {
+            NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_LOW).apply {
                 setSound(null, null)
                 enableVibration(false)
             },
         )
-        return builder().setContentText("Chargement des sons").build()
+        channelName = name
     }
 
     fun update(state: TimerPublication) {
         val ticket = NotificationTicket.from(state) ?: return
         val snapshot = state.snapshot
         val phase = checkNotNull(snapshot.phase)
-        val kind = when (phase.kind) {
-            PhaseKind.PREPARATION -> "Préparation"
-            PhaseKind.WORK -> "Effort"
-            PhaseKind.REST -> "Repos"
-        }
-        val series = "Série ${phase.series}/${checkNotNull(snapshot.plan).series}"
+        val strings = context.jhlStrings()
+        ensureChannel(strings.getString(R.string.timer_channel))
+        val kind = strings.getString(when (phase.kind) {
+            PhaseKind.PREPARATION -> R.string.timer_prep
+            PhaseKind.WORK -> R.string.timer_work
+            PhaseKind.REST -> R.string.timer_rest
+        })
+        val series = strings.getString(R.string.timer_series, phase.series, checkNotNull(snapshot.plan).series)
+        val paused = strings.getString(R.string.timer_paused)
         val builder = builder().setContentTitle(kind)
         val deadline = snapshot.deadlineMs
         if (deadline != null) {
@@ -55,14 +67,15 @@ internal class TimerNotification(private val context: Context) : AutoCloseable {
                 .setUsesChronometer(true)
                 .setChronometerCountDown(true)
         } else {
-            builder.setContentText("En pause · $series · ${formatRemaining(snapshot.phaseRemainingSeconds)}")
+            builder.setContentText("$paused · $series · ${formatRemaining(snapshot.phaseRemainingSeconds)}")
         }
-        val label = if (ticket.kind == CommandKind.PAUSE) "Pause" else "Reprendre"
+        val label = strings.getString(if (ticket.kind == CommandKind.PAUSE) R.string.timer_pause else R.string.timer_resume)
         action?.cancel()
         val pending = PendingIntent.getBroadcast(context, 0, NotificationControl.intent(context, ticket),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_ONE_SHOT)
         action = pending
-        builder.setCustomContentView(compactContent(kind, series, label, deadline, snapshot.phaseRemainingSeconds, pending))
+        val summary = if (deadline == null) "$kind · $paused" else kind
+        builder.setCustomContentView(compactContent(summary, series, label, deadline, snapshot.phaseRemainingSeconds, pending))
         builder.setStyle(Notification.DecoratedCustomViewStyle())
         builder.addAction(Notification.Action.Builder(null, label, pending).build())
         manager.notify(ID, builder.build())
@@ -71,7 +84,7 @@ internal class TimerNotification(private val context: Context) : AutoCloseable {
     private fun compactContent(
         phase: String, series: String, label: String, deadline: Long?, seconds: Long, control: PendingIntent,
     ) = RemoteViews(context.packageName, R.layout.notification_timer).apply {
-        setTextViewText(R.id.timer_notification_phase, if (deadline == null) "$phase · Pause" else phase)
+        setTextViewText(R.id.timer_notification_phase, phase)
         setTextViewText(R.id.timer_notification_series, series)
         setTextViewText(R.id.timer_notification_control, label)
         setOnClickPendingIntent(R.id.timer_notification_control, control)
@@ -87,7 +100,7 @@ internal class TimerNotification(private val context: Context) : AutoCloseable {
 
     fun finish() {
         close()
-        manager.notify(ID, builder().setContentText("Séance terminée").build())
+        manager.notify(ID, builder().setContentText(context.jhlStrings().getString(R.string.timer_finish)).build())
     }
 
     override fun close() {
@@ -96,8 +109,8 @@ internal class TimerNotification(private val context: Context) : AutoCloseable {
     }
 
     private fun builder(): Notification.Builder = Notification.Builder(context, CHANNEL)
-        .setContentTitle("Interval Timer")
-        .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+        .setContentTitle(context.getString(R.string.app_name))
+        .setSmallIcon(R.drawable.ic_jhl_notification)
         .setOngoing(true)
         .setOnlyAlertOnce(true)
         .setShowWhen(false)

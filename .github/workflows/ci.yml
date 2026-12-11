@@ -12,7 +12,7 @@ permissions:
 jobs:
   web:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,6 +35,10 @@ jobs:
         run: npm test
       - name: Build Web
         run: npm run build
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Test Web journeys
+        run: npm run test:e2e
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

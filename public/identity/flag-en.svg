@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">
+  <defs>
+    <clipPath id="frame"><path d="M0 0h60v40H0z"/></clipPath>
+    <clipPath id="halves"><path d="M30 20H0V0h30v20h30v20H30z M30 20V0h30v20H30v20H0V20z"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0h60v40H0z" fill="#012169"/>
+    <path d="m0 0 60 40m0-40L0 40" stroke="#fff" stroke-width="8"/>
+    <path d="m0 2 60 40m-60 0L60 2" stroke="#c8102e" stroke-width="2.8" clip-path="url(#halves)"/>
+    <path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/>
+    <path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/>
+  </g>
+</svg>

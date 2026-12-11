@@ -1,3 +1,4 @@
+import type { Language } from "../jhl/language.ts"
 import type { PluginListenerHandle } from "@capacitor/core"
 import type { TimerClient, TimerReply, TimerRequest, TimerView } from "./timer-client.ts"
 
@@ -9,7 +10,8 @@ export interface AndroidTimerPlugin {
   confirmStop(request: TimerRequest): Promise<TimerReply>
   getSnapshot(): Promise<TimerView>
   addListener(event: "snapshot", listener: (state: TimerView) => void): Promise<PluginListenerHandle>
-  requestNotificationPermission(): Promise<{ enabled: boolean }>
+  setTheme(options: { dark: boolean }): Promise<void>
+  setLanguage(options: { language: Language }): Promise<void>
 }
 
 export function createAndroidClient(plugin: AndroidTimerPlugin): TimerClient {
@@ -62,7 +64,7 @@ export function createAndroidClient(plugin: AndroidTimerPlugin): TimerClient {
       accept(reply.state)
       return reply
     },
-    requestNotificationPermission: () => plugin.requestNotificationPermission(),
+    setLanguage: language => plugin.setLanguage({ language }),
     dispose() {
       if (disposed) return
       disposed = true

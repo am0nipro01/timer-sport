@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_channel">JHL workout</string>
+    <string name="timer_audio">Loading sounds</string>
+    <string name="timer_prep">Get ready</string>
+    <string name="timer_work">Work</string>
+    <string name="timer_rest">Rest</string>
+    <string name="timer_series">Set %1$d of %2$d</string>
+    <string name="timer_paused">Paused</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_resume">Resume</string>
+    <string name="timer_finish">Workout complete</string>
+    <string name="timer_command">Invalid timer command</string>
+    <string name="timer_error">The Android timer encountered an error</string>
+    <string name="timer_language">Unsupported JHL language</string>
+</resources>

@@ -1,6 +1,6 @@
-# Interval Timer
+# JHL
 
-Interval Timer est un minuteur sportif en développement. M03 intègre le moteur temporel Kotlin et le service Android dans l’application Capacitor. Le build normal ouvre une interface React de qualification pour les commandes, les snapshots et la reconnexion. [État courant](docs/current-state.md) · [Qualification M03](docs/m03-qualification.md) · [Contrat du bridge](docs/m03-contrat-bridge.md)
+JHL est un minuteur d’intervalles pour les entraînements. L’application propose trois écrans, Configuration, Entraînement et Programmes. Elle conserve localement la dernière configuration valide, les programmes, la langue et le thème. Le français est la langue initiale. L’anglais et l’espagnol sont disponibles dans le sélecteur. [Spécification](docs/specification.md) · [Qualification M04](docs/m04-qualification.md) · [Captures](docs/proofs/m04/screenshots/)
 
 ## Web local
 
@@ -14,10 +14,11 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
-npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Ouvrir l’adresse locale annoncée. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Le moteur TypeScript, son planificateur et les sept WAV locaux sont chargés par l’adaptateur Web.
+Playwright démarre son propre aperçu local sur le port 4173. Pour explorer le build sans les tests, lancer `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Le moteur TypeScript et les sept WAV locaux sont chargés par l’adaptateur Web.
 
 ## Android debug sous WSL2
 
@@ -31,18 +32,18 @@ npm run android:sync
 (cd android && ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain)
 ```
 
-La synchronisation reconstruit `dist/`, copie les assets et génère les réglages Capacitor. L’APK debug se trouve dans `android/app/build/outputs/apk/debug/app-debug.apk`. Installer sur l’appareil de recette via ADB puis ouvrir Interval Timer. Package provisoire `org.example.intervaltimer.dev`, activité de lancement `.MainActivity`.
+La synchronisation reconstruit `dist/`, copie les assets et génère les réglages Capacitor. L’APK debug se trouve dans `android/app/build/outputs/apk/debug/app-debug.apk`. Ouvrir JHL après installation. Le package de développement est `org.example.intervaltimer.dev`.
 
 ```bash
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n org.example.intervaltimer.dev/.MainActivity
 ```
 
-Le parcours court et les commandes de notification figurent dans la recette M03. La CI exécute deux jobs, Web et Android. [Recette M03](docs/m03-qualification.md#recette-sur-xiaomi) · [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
+Sur Android, Kotlin gère les échéances et les signaux. Au premier démarrage pertinent, Android 13 ou ultérieur peut demander l’autorisation d’afficher les notifications. La séance reste utilisable après un refus. La recette M04 utilise l’émulateur Windows Android 36. La CI exécute les parcours Web Chromium et la construction et les tests JVM Android. [Recette M04](docs/m04-qualification.md) · [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
 
 ## Diagnostic historique M02
 
-Le build applicatif standard exclut le diagnostic Web et le diagnostic Kotlin. Construire expressément son APK depuis la variante `m02` et l’aperçu Web depuis le mode Vite `m02`.
+Construire l’APK de diagnostic dans la variante `m02` et l’aperçu Web dans le mode Vite `m02`.
 
 ```bash
 (cd android && ./gradlew :app:assembleM02)
@@ -50,9 +51,9 @@ Le build applicatif standard exclut le diagnostic Web et le diagnostic Kotlin. C
 npm run build -- --mode m02
 ```
 
-L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk` et garde le package `org.example.intervaltimer.dev.m02`. Le mode Web dédié rend disponible `/diagnostic-m02.html` dans l’aperçu. Faire `npm run android:sync` pour retrouver les assets applicatifs standards après des essais historiques. [Recette historique](docs/m02-recette.md) · [Preuves M02](docs/proofs/m02/)
+L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk` et garde le package `org.example.intervaltimer.dev.m02`. Le mode Web dédié rend disponible `/diagnostic-m02.html` dans l’aperçu. Faire `npm run android:sync` pour retrouver les assets applicatifs standards après les essais historiques. [Recette historique](docs/m02-recette.md) · [Preuves M02](docs/proofs/m02/)
 
 ## Références
 
-- [Spécification V1](docs/specification.md), [jalons et recette](docs/roadmap.md), [mission M03](missions/M03.md) et [journal](CHANGELOG.md).
-- [Contrat temporel v1](docs/m01-contrat-temporel.md), [direction artistique](docs/design-direction.md) et [règles d’exécution](AGENTS.md).
+- [État courant](docs/current-state.md), [jalons](docs/roadmap.md), [mission M04](missions/M04.md) et [journal](CHANGELOG.md).
+- [Contrat temporel v1](docs/m01-contrat-temporel.md), [contrat du bridge](docs/m03-contrat-bridge.md) et [direction artistique](docs/design-direction.md).

@@ -1,3 +1,4 @@
+import type { Language } from "../jhl/language.ts"
 import type { CommandResult, TimerSnapshot } from "../timer/timer.ts"
 import type { TimerConfig } from "../timer/plan.ts"
 
@@ -23,6 +24,7 @@ export interface TimerClient {
   subscribe(listener: (state: TimerView) => void): () => void
   synchronize(): Promise<TimerView>
   dispatch(request: TimerRequest): Promise<TimerReply>
-  requestNotificationPermission?(): Promise<{ enabled: boolean }>
+  setLanguage?(language: Language): Promise<void>
+  cancelAudioPreparation?(): void
   dispose(): void
 }

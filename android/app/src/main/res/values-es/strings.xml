@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_channel">Entrenamiento JHL</string>
+    <string name="timer_audio">Cargando sonidos</string>
+    <string name="timer_prep">Preparación</string>
+    <string name="timer_work">Esfuerzo</string>
+    <string name="timer_rest">Descanso</string>
+    <string name="timer_series">Serie %1$d de %2$d</string>
+    <string name="timer_paused">En pausa</string>
+    <string name="timer_pause">Pausa</string>
+    <string name="timer_resume">Reanudar</string>
+    <string name="timer_finish">Entrenamiento completado</string>
+    <string name="timer_command">Comando de temporizador no válido</string>
+    <string name="timer_error">El temporizador de Android encontró un error</string>
+    <string name="timer_language">Idioma de JHL no compatible</string>
+</resources>

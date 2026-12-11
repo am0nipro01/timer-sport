@@ -16,14 +16,17 @@ export async function loadCueBuffers(
   baseUrl: string,
   fetchAsset: typeof fetch = globalThis.fetch,
   decoder: Pick<BaseAudioContext, "decodeAudioData"> = new OfflineAudioContext(1, 1, 48_000),
+  signal?: AbortSignal,
 ): Promise<ReadonlyMap<SignalType, AudioBuffer>> {
   const types = Object.keys(CUE_FILES) as SignalType[]
   const entries = await Promise.all(types.map(async type => {
     const file = CUE_FILES[type]
-    const response = await fetchAsset(baseUrl + "sounds/" + file)
+    const response = await fetchAsset(baseUrl + "sounds/" + file, signal ? { signal } : undefined)
     if (!response.ok) throw new Error(file + " · HTTP " + response.status)
     try {
-      return [type, await decoder.decodeAudioData(await response.arrayBuffer())] as const
+      const encoded = await response.arrayBuffer()
+      signal?.throwIfAborted()
+      return [type, await decoder.decodeAudioData(encoded)] as const
     } catch (error) {
       throw new Error(file + " · décodage impossible", { cause: error })
     }
@@ -85,7 +88,8 @@ export class WebCuePlayer {
   }
 
   updateSnapshot(snapshot: TimerSnapshot): void {
-    if (snapshot.sessionId !== this.#snapshot?.sessionId) this.#seen.clear()
+    const previous = this.#snapshot
+    if (snapshot.sessionId !== previous?.sessionId) this.#seen.clear()
     this.#snapshot = snapshot
     const signal = this.#active?.signal
     const phaseIndex = snapshot.status === "finished" ? (snapshot.plan?.phases.length ?? 0) - 1 : snapshot.phase?.index
@@ -93,7 +97,10 @@ export class WebCuePlayer {
       || signal.phaseIndex !== phaseIndex || (snapshot.status === "finished" && signal.type !== "finished"))) {
       this.#stopActive()
     }
-    if (snapshot.status === "paused" || snapshot.status === "stopped") this.#closeContext()
+    if ((snapshot.status === "paused" || snapshot.status === "stopped")
+      && (snapshot.status !== previous?.status || snapshot.signalEpoch !== previous.signalEpoch)) {
+      this.#closeContext()
+    }
   }
 
   play(signal: TimerSignal): void {

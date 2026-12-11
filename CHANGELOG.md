@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — M04, interface et identité JHL
+
+- Objectif. Livrer les trois écrans JHL et la persistance locale.
+- Configuration des séries et des durées segmentées, préparation automatique de cinq secondes, entraînement avec confirmation d’arrêt, programmes et préférences dans IndexedDB. Logo, Manrope locale, thèmes et traductions FR/EN/ES. Android demande la permission de notification lors du premier départ pertinent et affiche la langue de JHL dans le volet. [Spécification](docs/specification.md) · [Direction artistique](docs/design-direction.md)
+- Preuves. 86 tests Node, 17 parcours Chromium, 59 tests Kotlin et 19 scénarios communs préservés. APK debug exécuté sur Windows WHPX et Android 36. Les parcours, les corrections et les mesures sont consignés dans la qualification. [Qualification](docs/m04-qualification.md) · [Captures](docs/proofs/m04/screenshots/)
+- Verdict **PASS M04** pour le parcours Web et émulateur. Le cache PWA, la vague et la recette physique relèvent des jalons suivants.
+- Retour arrière par revert du commit d’intégration de M04. La référence M03 est `2a0c32fb6f360e9ea071ff841d8aac54e6a8de28`.
+
 ## 2026-12-11 — M03, moteur Android et bridge Capacitor
 
 - Objectif. Porter le contrat temporel M01, intégrer l’autorité Android et rendre le bridge disponible pour M04.

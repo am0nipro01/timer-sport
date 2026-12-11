@@ -2,6 +2,8 @@
 
 Proposition issue de M00, à arbitrer avant l’implémentation. Les règles acquises figurent dans la [spécification V1](specification.md).
 
+La [mission M01](../missions/M01.md) a adopté les règles métier. Le [contrat v1](m01-contrat-temporel.md) décrit leur implémentation et les paramètres encore provisoires. Les pistes M02 ci-dessous restent celles établies en M00.
+
 ## Entrées et plan
 
 - Proposer `N` entier de 1 à 99, heures de 0 à 23 par champ de durée, minutes et secondes de 0 à 59. Effort minimal d’une seconde. Préparation et repos peuvent valoir zéro et sont alors omis. Les 5 s de préparation par défaut sont validées dans la V1.

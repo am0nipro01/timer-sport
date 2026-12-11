@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — M01, contrat temporel et moteur Web
+
+- Objectif. Qualifier les transitions et signaux du minuteur Web et fournir des scénarios réutilisables par Kotlin.
+- Moteur TypeScript à horloge monotone injectée, plan immuable, progression et commandes arbitrées par séance, phase et échéance. Signaux sémantiques ordonnés et rejet des signaux expirés. Fixtures JSON v1, tests déterministes et CI Web. [Contrat](docs/m01-contrat-temporel.md)
+- Preuves locales. 58/58 tests, aucun écart sur 206 échéances virtuelles, 53/53 signaux nominaux, build Web identique à M00 et APK debug reconstruit. [Qualification](docs/m01-qualification.md)
+- Recette locale réussie. Verdict M01 après contrôle de la CI distante.
+- Retour arrière. Revert du commit M01 si nécessaire. Le socle comparé est `f16eedf8f58e97176b0b31582753ea5a6103918b`.
+
 ## 2026-12-11 — M00, socle local
 
 - Objectif de M00. Obtenir un socle Web et Android compilable et préparer les arbitrages du contrat temporel.

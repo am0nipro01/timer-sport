@@ -1,6 +1,6 @@
 # Interval Timer
 
-Nom de travail. Le socle M00 affiche une page de démarrage React et embarque cette page dans un APK debug Capacitor. Le code métier commence en M01, après validation du contrat proposé.
+Interval Timer est un minuteur sportif en développement. M01 fournit le moteur temporel TypeScript et son contrat multiplateforme. La page React du socle M00 reste le point d'entrée de l'aperçu Web et de l'APK debug Capacitor.
 
 ## Web local
 
@@ -9,12 +9,14 @@ Environnement vérifié sous WSL2, avec Node.js 24.24.0 LTS et npm 11.21.3. Ce d
 ```bash
 node --version
 npm --version
-npm ci --strict-peer-deps --no-fund --registry=https://registry.npmjs.org
+npm ci
 npm run typecheck
 npm run lint
 npm test
 npm run build
 ```
+
+`npm test` exécute le démarrage M00, les fixtures JSON partagées et les tests du moteur. Les mêmes contrôles Web s'exécutent sur [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml) pour `main`.
 
 Le build écrit dans `dist/`. Pour développer ou ouvrir le build, démarrer l’un des deux serveurs ci-dessous et ouvrir son adresse locale.
 
@@ -39,6 +41,6 @@ La synchronisation reconstruit `dist/` puis génère les assets et réglages Cap
 
 ## Références
 
-- [État courant](docs/current-state.md), [preuves et versions M00](docs/m00-qualification.md) et [journal](CHANGELOG.md).
-- [Spécification V1](docs/specification.md), [jalons et recette](docs/roadmap.md), [mission M00](missions/M00.md) et [contrat proposé pour M01](docs/m01-contrat-propose.md).
+- [État courant](docs/current-state.md), [qualification M01](docs/m01-qualification.md), [preuves et versions M00](docs/m00-qualification.md) et [journal](CHANGELOG.md).
+- [Spécification V1](docs/specification.md), [jalons et recette](docs/roadmap.md), [mission M00](missions/M00.md), [mission M01](missions/M01.md) et [contrat temporel v1](docs/m01-contrat-temporel.md).
 - [Règles d’exécution](AGENTS.md) et [instructions du projet ChatGPT de suivi](CHATGPT-INSTRUCTIONS.md).

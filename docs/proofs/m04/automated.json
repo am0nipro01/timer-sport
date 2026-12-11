@@ -20,7 +20,8 @@
     "minContrastRatioRounded": 5.7,
     "audioSourcesAcceptedOfflineAfterStart": 13,
     "audioPreparationLimitMs": 3000,
-    "translatedKeysPerLanguage": 85
+    "translatedKeysPerLanguage": 85,
+    "programReloadRepeatedPasses": 10
   },
   "kotlin": {
     "testDebugUnitTest": {

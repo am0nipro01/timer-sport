@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Diagnostic Web M02</title>
+  </head>
+  <body>
+    <main>
+      <h1>Diagnostic Web M02</h1>
+      <p id="audio-state" role="status">Chargement des sons locaux…</p>
+      <label for="scenario">Scénario</label>
+      <select id="scenario">
+        <option value="short">Phases de 1 s · 2 min 02 s</option>
+        <option value="long">Séance longue · 60 min 35 s</option>
+      </select>
+      <div>
+        <button id="start" type="button" disabled>Démarrer</button>
+        <button id="pause" type="button" disabled>Pause</button>
+        <button id="resume" type="button" disabled>Reprendre</button>
+        <button id="skip" type="button" disabled>Série suivante</button>
+        <button id="stop" type="button" disabled>Arrêter</button>
+        <button id="sound" type="button" disabled>Réactiver le son</button>
+      </div>
+      <dl>
+        <dt>Phase</dt><dd id="phase">idle</dd>
+        <dt>Échéance monotone (ms)</dt><dd id="deadline">—</dd>
+        <dt>Dernier signal</dt><dd id="signal">—</dd>
+      </dl>
+    </main>
+    <script type="module" src="/src/diagnostic/web-m02.ts"></script>
+  </body>
+</html>

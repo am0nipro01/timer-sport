@@ -1,0 +1,6 @@
+Interval Timer — signaux sonores M02
+
+Les sept fichiers WAV de ce dossier sont des synthèses originales générées avec
+scripts/generate-cues.py. Ils ne contiennent aucun échantillon de tiers. Ils sont
+mis à disposition sous CC0 1.0 Universel.
+https://creativecommons.org/publicdomain/zero/1.0/

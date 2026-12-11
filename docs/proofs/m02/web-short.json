@@ -1,0 +1,141 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "headful": false,
+  "results": [
+    {
+      "scenario": "short",
+      "repeat": 1,
+      "elapsedMs": 122000,
+      "transitionCallbackMs": {
+        "n": 120,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "transitionPublishedMs": {
+        "n": 120,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "allTimeoutsMs": {
+        "n": 122,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "signalDeliveryMs": {
+        "n": 123,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 2
+      },
+      "sourceStartCallMs": {
+        "n": 123,
+        "min": 0,
+        "median": 1,
+        "p95": 1,
+        "max": 2
+      },
+      "signalFromDeliveryToStartCallMs": {
+        "n": 123,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "maxModelDriftMs": 0,
+      "finalModelDriftMs": 0,
+      "signals": {
+        "expected": 123,
+        "emitted": 123,
+        "submitted": 123,
+        "ended": 123,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "expired": 0,
+        "otherPlayerDrops": 0
+      },
+      "visibility": [
+        "visible"
+      ],
+      "externalRequestsInSession": 0,
+      "allRequestsInSession": 0,
+      "offlineInSession": true,
+      "contextClosed": true
+    },
+    {
+      "scenario": "short",
+      "repeat": 2,
+      "elapsedMs": 122000,
+      "transitionCallbackMs": {
+        "n": 120,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "transitionPublishedMs": {
+        "n": 120,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "allTimeoutsMs": {
+        "n": 122,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "signalDeliveryMs": {
+        "n": 123,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "sourceStartCallMs": {
+        "n": 123,
+        "min": 0,
+        "median": 1,
+        "p95": 1,
+        "max": 2
+      },
+      "signalFromDeliveryToStartCallMs": {
+        "n": 123,
+        "min": 0,
+        "median": 0,
+        "p95": 1,
+        "max": 1
+      },
+      "maxModelDriftMs": 0,
+      "finalModelDriftMs": 0,
+      "signals": {
+        "expected": 123,
+        "emitted": 123,
+        "submitted": 123,
+        "ended": 123,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "expired": 0,
+        "otherPlayerDrops": 0
+      },
+      "visibility": [
+        "visible"
+      ],
+      "externalRequestsInSession": 0,
+      "allRequestsInSession": 0,
+      "offlineInSession": true,
+      "contextClosed": true
+    }
+  ],
+  "javascriptExceptions": 0
+}

@@ -1,6 +1,6 @@
 # Interval Timer
 
-Interval Timer est un minuteur sportif en développement. M01 fournit le moteur temporel TypeScript et son contrat multiplateforme. La page React du socle M00 reste le point d'entrée de l'aperçu Web et de l'APK debug Capacitor.
+Interval Timer est un minuteur sportif en développement. M01 fournit le moteur temporel TypeScript et son contrat multiplateforme. M02 ajoute des signaux locaux, un diagnostic Web à l’adresse `/diagnostic-m02.html` et un APK debug de qualification native.
 
 ## Web local
 
@@ -16,7 +16,7 @@ npm test
 npm run build
 ```
 
-`npm test` exécute le démarrage M00, les fixtures JSON partagées et les tests du moteur. Les mêmes contrôles Web s'exécutent sur [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml) pour `main`.
+`npm test` vérifie le démarrage M00, les fixtures JSON partagées, le moteur, le planificateur et l’audio Web. Les mêmes contrôles Web s’exécutent pour `main`. [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
 
 Le build écrit dans `dist/`. Pour développer ou ouvrir le build, démarrer l’un des deux serveurs ci-dessous et ouvrir son adresse locale.
 
@@ -34,13 +34,13 @@ export JAVA_HOME="$HOME/.local/jdk21"
 export ANDROID_HOME="$HOME/Android/Sdk"
 "$JAVA_HOME/bin/java" -version
 npm run android:sync
-(cd android && ./gradlew :app:assembleDebug --console=plain --no-daemon)
+(cd android && ./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain --no-daemon)
 ```
 
-La synchronisation reconstruit `dist/` puis génère les assets et réglages Capacitor. Le wrapper Gradle sélectionne et vérifie sa distribution. APK debug généré dans `android/app/build/outputs/apk/debug/app-debug.apk`. `org.example.intervaltimer.dev` est réservé au développement et devra être remplacé avant la première publication.
+La synchronisation reconstruit `dist/` puis génère les assets et réglages Capacitor. Le wrapper Gradle sélectionne et vérifie sa distribution. L’APK debug se trouve dans `android/app/build/outputs/apk/debug/app-debug.apk`. Le diagnostic `org.example.intervaltimer.dev.m02` ouvre directement l’activité Kotlin sur le téléphone. [Installation et recette M02](docs/m02-recette.md)
 
 ## Références
 
-- [État courant](docs/current-state.md), [qualification M01](docs/m01-qualification.md), [preuves et versions M00](docs/m00-qualification.md) et [journal](CHANGELOG.md).
-- [Spécification V1](docs/specification.md), [jalons et recette](docs/roadmap.md), [mission M00](missions/M00.md), [mission M01](missions/M01.md) et [contrat temporel v1](docs/m01-contrat-temporel.md).
+- [État courant](docs/current-state.md), [qualification M02](docs/m02-qualification.md), [qualification M01](docs/m01-qualification.md), [preuves et versions M00](docs/m00-qualification.md) et [journal](CHANGELOG.md).
+- [Spécification V1](docs/specification.md), [jalons et recette](docs/roadmap.md), [mission M00](missions/M00.md), [mission M01](missions/M01.md), [mission M02](missions/M02.md) et [contrat temporel v1](docs/m01-contrat-temporel.md).
 - [Règles d’exécution](AGENTS.md) et [instructions du projet ChatGPT de suivi](CHATGPT-INSTRUCTIONS.md).

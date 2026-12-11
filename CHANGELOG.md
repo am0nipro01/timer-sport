@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — M02, audio et prototype natif
+
+- Objectif. Vérifier la faisabilité des signaux locaux, du service Android et de la planification Web en conditions observables.
+- Sept WAV originaux CC0, adaptateurs Web Audio et de planification, diagnostic Kotlin isolé dans l’APK debug. Le service démarre en activité visible, utilise l’API audio multimédia et permet la comparaison du verrou CPU. [Implémentation](https://github.com/am0nipro01/timer-sport/commit/2fa593b697aad8801a903360528c943380172bf8) · [Recette](docs/m02-recette.md)
+- Preuves. 76/76 tests Web et 10/10 tests JVM. Une série courte complète sur Xiaomi 17 produit 123/123 acceptations SoundPool, sans dérive du modèle. Bips et atténuation musicale audibles. Les essais Web courts ne montrent ni manque ni doublon. [Mesures](docs/proofs/m02)
+- Verdict **PARTIAL M02**. Séances longues interrompues à la demande du porteur. Bluetooth reporté, énergie sur batterie et commandes du volet HyperOS à qualifier. La fenêtre provisoire du contrat reste 250 ms incluses. [Qualification](docs/m02-qualification.md)
+- Retour arrière par revert des commits M02. La référence M01 est `ed7dcb2a17e11b82c94131766abe0e21fcbddf03`.
+
 ## 2026-12-11 — M01, contrat temporel et moteur Web
 
 - Objectif. Qualifier les transitions et signaux du minuteur Web et fournir des scénarios réutilisables par Kotlin.

@@ -1,0 +1,114 @@
+{
+  "condition": "autre_application_avec_musique",
+  "preset": "SHORT",
+  "target_api": 37,
+  "device_api": 37,
+  "notification_permission": true,
+  "cpu_lock_option": false,
+  "natural_finish": false,
+  "run_observed_ms": 66760,
+  "last_observed_plan_elapsed_ms": 66000,
+  "planned_duration_ms": 122000,
+  "terminal_cleanup_observed": true,
+  "cleanup_message": "Arrêté",
+  "cpu_lock_reported_held_ms": 0,
+  "transition_count": 64,
+  "transition_callback_ms": {
+    "n": 64,
+    "min": 0,
+    "median": 1.0,
+    "p95": 1,
+    "max": 5
+  },
+  "transition_publication_ms": {
+    "n": 64,
+    "min": 0,
+    "median": 1.0,
+    "p95": 2,
+    "max": 6
+  },
+  "timeout_callback_ms": {
+    "n": 67,
+    "min": -1,
+    "median": 1,
+    "p95": 1,
+    "max": 5
+  },
+  "elapsed_minus_uptime_change_ms": 0,
+  "locked_screen_samples": 0,
+  "interactive_screen_samples": 66,
+  "idle_screen_samples": 0,
+  "locked_transition_callback_ms": null,
+  "max_model_drift_ms": 0,
+  "final_model_drift_ms": null,
+  "delivery_ms": {
+    "n": 67,
+    "min": 0,
+    "median": 1,
+    "p95": 3,
+    "max": 6
+  },
+  "soundpool_call_ms": {
+    "n": 67,
+    "min": 2,
+    "median": 4,
+    "p95": 6,
+    "max": 7
+  },
+  "soundpool_accept_ms": {
+    "n": 67,
+    "min": 2,
+    "median": 4,
+    "p95": 6,
+    "max": 8
+  },
+  "delivery_to_soundpool_ms": {
+    "n": 67,
+    "min": 1,
+    "median": 2,
+    "p95": 3,
+    "max": 6
+  },
+  "signals": {
+    "expected_without_controls": 123,
+    "expected_through_last_observed_event": 67,
+    "emitted": 67,
+    "soundpool_accepted": 67,
+    "missing_deliveries": 0,
+    "missing_from_soundpool": 0,
+    "duplicate_deliveries": 0,
+    "duplicate_submissions": 0,
+    "expired": 0,
+    "other_reasons": {}
+  },
+  "focus": {
+    "granted": 67,
+    "refused": 0,
+    "released": 67,
+    "losses": 0
+  },
+  "audio_resources_released": true,
+  "controls": [
+    "stop"
+  ],
+  "battery": [
+    {
+      "stage": "foreground",
+      "level": "53",
+      "scale": "100",
+      "plugged": "2",
+      "temperature_tenths": "257",
+      "charge_uah": "3282000",
+      "saver": "false"
+    },
+    {
+      "stage": "release",
+      "level": "53",
+      "scale": "100",
+      "plugged": "2",
+      "temperature_tenths": "267",
+      "charge_uah": "3280000",
+      "saver": "false"
+    }
+  ]
+}

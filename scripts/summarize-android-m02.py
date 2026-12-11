@@ -70,10 +70,10 @@ def describe(rows):
     deadlines = [row for row in all_transitions if row["reason"] == "deadline"]
     begin = next((row for row in all_transitions if row["reason"] == "start"), None)
     natural = bool(deadlines and deadlines[-1]["state"] == "FINISHED")
-    no_control = not any(row["reason"] in ("pause", "resume", "stop") for row in all_transitions)
+    unshifted_timeline = not any(row["reason"] in ("pause", "resume") for row in all_transitions)
     expected_times, expected_cues = (
         expected_timeline(start["preset"], int(begin["planned"]))
-        if begin and start.get("preset") in ("LONG", "SHORT") and no_control else ([], {})
+        if begin and start.get("preset") in ("LONG", "SHORT") and unshifted_timeline else ([], {})
     )
     delivered = by_type.get("cue_delivered", [])
     submitted = by_type.get("source_submitted", [])
@@ -85,6 +85,14 @@ def describe(rows):
     wakeups = by_type.get("callback", [])
     timestamps = [int(row["planned"]) for row in deadlines]
     drift = [actual - expected for actual, expected in zip(timestamps, expected_times)]
+    last_observed = max(
+        (int(row["planned"]) for row in deadlines + delivered + discarded),
+        default=None,
+    )
+    expected_prefix = {
+        cue_id for cue_id, planned_ms in expected_cues.items()
+        if natural or (last_observed is not None and planned_ms <= last_observed)
+    }
     reasons = Counter(row["reason"] for row in discarded + rejected)
     locked_rows = [row for row in attachments if row["device_locked"] == "true" and row["interactive"] == "false"]
     locked_deadlines, pending_deadlines = [], []
@@ -107,6 +115,7 @@ def describe(rows):
         "cpu_lock_option": start.get("cpu_option") == "true" if start else None,
         "natural_finish": natural,
         "run_observed_ms": duration_ms,
+        "last_observed_plan_elapsed_ms": last_observed - int(begin["planned"]) if begin and last_observed else None,
         "planned_duration_ms": expected_times[-1] - int(begin["planned"]) if expected_times else None,
         "terminal_cleanup_observed": bool(resources),
         "cleanup_message": resources.get("message") if resources else None,
@@ -134,10 +143,11 @@ def describe(rows):
             for row in submitted if row["id"] in delivered_ids),
         "signals": {
             "expected_without_controls": len(expected_cues) or None,
+            "expected_through_last_observed_event": len(expected_prefix) if expected_cues else None,
             "emitted": len(delivered),
             "soundpool_accepted": len(submitted),
-            "missing_deliveries": len(expected_cues.keys() - delivered_ids.keys()) if expected_cues else None,
-            "missing_from_soundpool": len(expected_cues.keys() - submitted_ids) if expected_cues else None,
+            "missing_deliveries": len(expected_prefix - delivered_ids.keys()) if expected_cues else None,
+            "missing_from_soundpool": len(expected_prefix - submitted_ids) if expected_cues else None,
             "duplicate_deliveries": len(delivered) - len(delivered_ids),
             "duplicate_submissions": len(submitted) - len(submitted_ids),
             "expired": reasons.get("expired", 0),

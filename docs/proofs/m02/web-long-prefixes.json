@@ -1,0 +1,102 @@
+[
+  {
+    "browser": "Chrome/159.0.8154.6",
+    "final_build": false,
+    "planned_ms": 3635000,
+    "observed_ms": 2914645,
+    "visibility": [
+      "visible"
+    ],
+    "offline_at_observation": true,
+    "confirmed_stop_after_snapshot": true,
+    "transition_callback_ms": {
+      "n": 97,
+      "min": 0,
+      "median": 0,
+      "p95": 1,
+      "max": 1
+    },
+    "transition_publication_ms": {
+      "n": 97,
+      "min": 0,
+      "median": 0,
+      "p95": 1,
+      "max": 1
+    },
+    "signal_delivery_ms": {
+      "n": 391,
+      "min": 0,
+      "median": 1,
+      "p95": 1,
+      "max": 2
+    },
+    "source_start_call_ms": {
+      "n": 391,
+      "min": 0,
+      "median": 1,
+      "p95": 2,
+      "max": 2
+    },
+    "max_model_drift_ms": 0,
+    "signals": {
+      "expected_total": 488,
+      "expected_in_observed_prefix": 391,
+      "emitted": 391,
+      "submitted": 391,
+      "ended": 391,
+      "missing": 0,
+      "duplicate": 0,
+      "expired": 0
+    }
+  },
+  {
+    "browser": "Chrome/159.0.8154.6",
+    "final_build": true,
+    "planned_ms": 3635000,
+    "observed_ms": 1356344,
+    "visibility": [
+      "visible"
+    ],
+    "offline_at_observation": true,
+    "confirmed_stop_after_snapshot": true,
+    "transition_callback_ms": {
+      "n": 46,
+      "min": 0,
+      "median": 0.0,
+      "p95": 1,
+      "max": 2
+    },
+    "transition_publication_ms": {
+      "n": 46,
+      "min": 0,
+      "median": 0.0,
+      "p95": 1,
+      "max": 2
+    },
+    "signal_delivery_ms": {
+      "n": 184,
+      "min": 0,
+      "median": 1.0,
+      "p95": 1,
+      "max": 2
+    },
+    "source_start_call_ms": {
+      "n": 184,
+      "min": 0,
+      "median": 1.0,
+      "p95": 1,
+      "max": 3
+    },
+    "max_model_drift_ms": 0,
+    "signals": {
+      "expected_total": 488,
+      "expected_in_observed_prefix": 184,
+      "emitted": 184,
+      "submitted": 184,
+      "ended": 184,
+      "missing": 0,
+      "duplicate": 0,
+      "expired": 0
+    }
+  }
+]

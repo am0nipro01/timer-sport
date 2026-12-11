@@ -1,0 +1,30 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "headful": true,
+  "results": {
+    "controls": {
+      "pausedSkipSilent": true,
+      "resumedWithWorkStarted": true,
+      "stopConfirmation": true,
+      "noWakeAfterStop": true,
+      "contextClosed": true
+    },
+    "stall": {
+      "callbackLatenessMs": 353,
+      "publicationLatenessMs": 353,
+      "emitted": 2,
+      "missedAndExpiredOnFirstRefresh": 3,
+      "duplicate": 0
+    },
+    "visibility": {
+      "states": [
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "refreshed": true,
+      "duplicate": 0
+    }
+  },
+  "javascriptExceptions": 0
+}

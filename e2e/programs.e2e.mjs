@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { capture, configure, phase, segment, setup, start, total } from "./helpers.mjs"
+import { applyDuration, capture, configure, duration, phase, segment, setup, start, total } from "./helpers.mjs"
 
 const programLink = page => page.getByRole("button", { name: "Programmes", exact: true })
 const nameField = page => page.getByRole("textbox", { name: "Nom du programme" })
@@ -16,7 +16,7 @@ test("programmes, dernière configuration valide et rechargement sans reprendre 
   await programLink(page).click()
   await expect(page.getByText("Aucun programme")).toBeVisible()
   await capture(page, "web-programmes-vides")
-  await page.getByRole("button", { name: "Configuration" }).click()
+  await page.getByRole("button", { name: "Minuteur" }).click()
   await configure(page, { series: 3, work: [0, 0, 40], rest: [0, 0, 20] })
   await saveProgram(page).click()
   await expect(nameField(page)).toBeFocused()
@@ -52,8 +52,9 @@ test("programmes, dernière configuration valide et rechargement sans reprendre 
   await page.reload()
   await expect(start(page)).toBeEnabled()
   await expect(total(page)).toHaveText("03:50")
+  await duration(page, "Effort").click()
   await segment(page, "Effort", "Secondes").fill("")
-  await expect(start(page)).toBeDisabled()
+  await expect(applyDuration(page)).toBeDisabled()
   await page.reload()
   await expect(total(page)).toHaveText("03:50")
 
@@ -119,7 +120,7 @@ test("données corrompues isolées et anciennes valeurs de préparation ignorée
   await expect(page.getByText(/données locales invalides/)).toBeVisible()
   await programLink(page).click()
   await expect(page.getByText("Aucun programme")).toBeVisible()
-  await page.getByRole("button", { name: "Configuration" }).click()
+  await page.getByRole("button", { name: "Minuteur" }).click()
   await start(page).click()
   await expect(page.getByRole("timer")).toHaveText("00:05")
 })

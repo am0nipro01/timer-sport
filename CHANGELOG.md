@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — M04-BIS, refonte graphique de JHL
+
+- Objectif. Remplacer le rendu graphique M04 rejeté par le porteur en s’appuyant sur la maquette jointe.
+- Configuration en deux blocs, Programmes compact, Paramètres dédié aux langues et thèmes et Entraînement plein écran. Inter est embarquée avec sa licence. Le sélecteur SmoothUI vient du registre officiel et utilise un Dialog shadcn/ui. La vague Motion adopte les aplats de phase validés et suit la série courante. Les chiffres et lettres restent blancs sans contour sur l’écran de séance. [Direction artistique](docs/design-direction.md) · [Inventaire](docs/m04-bis-component-inventory.md)
+- Preuves. 86 tests Node, 21 parcours Chromium, 49 tests JVM Android, 10 tests historiques et 19 scénarios communs préservés. APK debug exécuté sur l’AVD Android 16 avec WHPX. [Rapport](docs/m04-bis-qualification.md) · [Captures](docs/proofs/m04-bis/screenshots/)
+- Verdict **PASS WITH RESERVATIONS**. Le contraste sur les aplats clairs de la vague reste sous les seuils WCAG AA pour le texte blanc. L’approbation graphique du porteur est attendue avant M05.
+- Retour arrière par revert du commit d’intégration de M04-BIS. Référence antérieure `97903b91d8979ecdd76eec04261b1885cd2bb81d`.
+
 ## 2026-12-11 — M04, interface et identité JHL
 
 - Objectif. Livrer les trois écrans JHL et la persistance locale.

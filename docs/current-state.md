@@ -13,6 +13,8 @@
 
 - **M04 PASS — JHL.** Les trois écrans utilisent `TimerClient`. Le départ prévoit cinq secondes de préparation, le total de référence vaut 31:05 et l’arrêt est confirmé sur la séance observée. La base locale restaure la dernière configuration valide, les programmes, le français, l’anglais ou l’espagnol sélectionné et le thème. L’APK affiche JHL et demande automatiquement la permission de notification au premier départ pertinent. 86 tests Node, 17 parcours Chromium et 59 tests Kotlin réussis. L’APK debug a été installé et parcouru sous Windows, sur Android 36 avec WHPX. [Qualification M04](m04-qualification.md) · [Captures](proofs/m04/screenshots/) · [Mission M04](../missions/M04.md)
 
+- **M04-BIS — refonte livrée pour validation visuelle.** Le porteur a rejeté le rendu M04 et fourni la maquette de référence. JHL comporte désormais quatre écrans, trois destinations en bas, les préférences dans Paramètres, Inter locale et le Duration Picker officiel SmoothUI dans Dialog shadcn/ui. Entraînement affiche la vague à deux couches pilotée par le snapshot. Les chiffres et les lettres sont sans contour, selon la correction du porteur. Le contraste du blanc sur les parties claires de la vague reste inférieur aux seuils WCAG AA. Le contrôle visuel par le porteur est attendu. [Qualification M04-BIS](m04-bis-qualification.md) · [Captures](proofs/m04-bis/screenshots/) · [Mission M04-BIS](../missions/M04-BIS.md)
+
 ## Choix techniques du 11/12/2026
 
 | Choix | Statut et justification |
@@ -22,8 +24,8 @@
 | Autorité Web TypeScript et fixtures JSON v1 | Implémentées et qualifiées par horloge injectée. La fenêtre de fraîcheur de 250 ms (incluse) est provisoire. Autorité Kotlin et parité des fixtures établies en M03. |
 | Prototype Android avec `specialUse`, `elapsedRealtime()`, SoundPool et focus transitoire | Candidats validés pour les conditions observées sur un Xiaomi 17. Lancement par geste en activité visible et cible SDK 37. Le choix du verrou CPU reste ouvert faute de comparaison sur batterie. |
 | Service Android M03 et verrou partiel borné | Service natif, notification, bridge et audio vérifiés sur Xiaomi. Le verrou couvre les phases actives, avec libération en pause et à l’état terminal. Politique provisoire à comparer sur batterie. |
-| IndexedDB v1, dictionnaire typé et Manrope locale | Retenus en M04. Le texte temporel est dérivé des snapshots, et le service Kotlin lit la préférence de langue native pour ses notifications. |
+| IndexedDB v1, dictionnaire typé et Inter locale | La persistance et la synchronisation de la langue native proviennent de M04. Inter remplace Manrope en M04-BIS. Le texte temporel reste dérivé des snapshots. |
 
 ## Prochaine action
 
-Soumettre la clôture M04 au porteur. Le jalon suivant est M05, avec pour critère une PWA installable et capable de redémarrer hors ligne après préparation du cache, sur les navigateurs de recette. [Critères M05](roadmap.md#jalons-proposés)
+Obtenir l’approbation du porteur sur les captures et la vidéo de M04-BIS avant de commencer M05. [Preuves M04-BIS](m04-bis-qualification.md#preuves)

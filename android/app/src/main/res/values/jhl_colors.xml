@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="jhl_background_light">#F2F5F8</color>
-    <color name="jhl_background_dark">#101620</color>
+    <color name="jhl_background_light">#F2F1F6</color>
+    <color name="jhl_background_dark">#161618</color>
 </resources>

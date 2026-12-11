@@ -1,0 +1,8 @@
+- dialog "Effort":
+  - heading "Effort" [level=2]
+  - group "Effort":
+    - spinbutton "Effort, Heures": "00"
+    - spinbutton "Effort, Minutes": "03"
+    - spinbutton "Effort, Secondes": "00"
+  - button "Annuler"
+  - button "Valider"

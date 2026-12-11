@@ -6,7 +6,9 @@ export const start = page => page.getByRole("button", { name: "Démarrer", exact
 export const phase = page => page.locator(".workout-stage[data-phase]")
 export const clock = page => page.getByRole("timer")
 export const total = page => page.getByTestId("planned-total")
-export const segment = (page, group, unit) => page.getByRole("textbox", { name: group + ", " + unit, exact: true })
+export const segment = (page, group, unit) => page.getByRole("spinbutton", { name: group + ", " + unit, exact: true })
+export const duration = (page, group) => page.getByRole("button", { name: "Régler la durée · " + group, exact: true })
+export const applyDuration = page => page.getByRole("button", { name: "Valider", exact: true })
 export const pause = page => page.getByRole("button", { name: "Pause", exact: true })
 export const resume = page => page.getByRole("button", { name: "Reprendre", exact: true })
 export const stop = page => page.getByRole("button", { name: "Arrêter", exact: true })
@@ -20,9 +22,15 @@ export async function configure(page, { series, work, rest }) {
   if (series !== undefined) await page.getByLabel("Séries", { exact: true }).fill(String(series))
   for (const [label, duration] of [["Effort", work], ["Repos", rest]]) {
     if (!duration) continue
-    for (const [index, unit] of ["Heures", "Minutes", "Secondes"].entries()) {
-      await segment(page, label, unit).fill(String(duration[index]).padStart(2, "0"))
-    }
+    await editDuration(page, label, duration)
+    await applyDuration(page).click()
+  }
+}
+
+export async function editDuration(page, label, value) {
+  await duration(page, label).click()
+  for (const [index, unit] of ["Heures", "Minutes", "Secondes"].entries()) {
+    await segment(page, label, unit).fill(String(value[index]).padStart(2, "0"))
   }
 }
 

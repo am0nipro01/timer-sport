@@ -1,0 +1,30 @@
+[
+  {
+    "event": "Préparation",
+    "seconds": 1.13
+  },
+  {
+    "event": "Effort 1/3",
+    "seconds": 6.48
+  },
+  {
+    "event": "Repos 1/3",
+    "seconds": 10.31
+  },
+  {
+    "event": "Effort 2/3",
+    "seconds": 13.13
+  },
+  {
+    "event": "Pause",
+    "seconds": 14.1
+  },
+  {
+    "event": "Reprise",
+    "seconds": 15.94
+  },
+  {
+    "event": "Fin",
+    "seconds": 26.32
+  }
+]

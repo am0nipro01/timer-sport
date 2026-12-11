@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebView
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -62,6 +63,22 @@ class MainActivity : BridgeActivity() {
         super.onCreate(savedInstanceState)
         bridge?.addWebViewListener(renderer)
         enableEdgeToEdge()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val webView = bridge?.webView
+                if (TimerRuntime.host.state.snapshot.phase == null && webView?.canGoBack() == true) {
+                    webView.goBack()
+                    return
+                }
+                // At the root and during a session, let Android handle Back.
+                isEnabled = false
+                try {
+                    onBackPressedDispatcher.onBackPressed()
+                } finally {
+                    isEnabled = true
+                }
+            }
+        })
         volumeControlStream = AudioManager.STREAM_MUSIC
     }
 

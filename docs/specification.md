@@ -1,6 +1,6 @@
 # Spécification V1 — référence métier
 
-Les décisions humaines du 11 décembre 2026 et leurs précisions approuvées en M04 constituent la référence métier de JHL. Les jalons et les propositions de recette figurent dans [le roadmap](roadmap.md). [Mission M04](../missions/M04.md)
+Les décisions humaines du 11 décembre 2026 et leurs précisions en M04 et M04-BIS constituent la référence de JHL. Les jalons et les propositions de recette figurent dans [le roadmap](roadmap.md). [Mission M04](../missions/M04.md) · [Mission M04-BIS](../missions/M04-BIS.md)
 
 ## 1. Produit et plateformes
 Minuteur spécialisé pour musculation, boxe, Muay Thai, HIIT, cardio et entraînement fractionné ; minimaliste, intuitif, moderne, fiable, premium. Android : APK installable directement, fonctionnalités natives, arrière-plan et écran verrouillé, notification persistante, écran maintenu allumé. Web responsive/PWA HTTPS : installation sur écran d'accueil depuis Safari iPhone, expérience proche du natif, hors ligne après installation/cache initial, maintien écran si compatible. Aucune app iOS native V1. Mutualisation maximale dans un projet principal.
@@ -10,6 +10,7 @@ Stack validée : React, TypeScript, Vite, shadcn/ui, Tailwind CSS, Motion, Capac
 ## 2. Configuration et durée
 
 - Entre 1 et 99 séries. L’effort et le repos se règlent en trois segments de deux chiffres, de 00 à 23 heures, de 00 à 59 minutes et de 00 à 59 secondes. L’effort dure au minimum une seconde et le repos peut durer zéro seconde.
+- Configuration affiche les durées sur une surface blanche commune et propose un ajustement rapide à la seconde. Toucher une durée ouvre le Duration Picker officiel SmoothUI dans un Dialog shadcn/ui. Les segments permettent la saisie directe, le glissement horizontal, la navigation au clavier, la validation et l’annulation.
 - JHL applique une préparation fixe de cinq secondes, uniquement avant le premier effort. Le champ de préparation est retiré de la configuration et de la création ou modification d’un programme. À l’ouverture et au chargement d’un programme, la même règle s’applique.
 - La durée prévisionnelle est recalculée immédiatement à partir du plan M01. Elle vaut 5 + N×E + (N−1)×R, au maximum 24 heures. Le dernier effort termine la séance. Avec 8 séries, 180 s d’effort et 60 s de repos, le total est de 31 min 05 s.
 - Les commandes suivent [le contrat temporel M01](m01-contrat-temporel.md), dont le saut jusqu’au prochain effort, le maintien de la pause lors d’un saut et l’indisponibilité du saut au dernier effort.
@@ -34,21 +35,22 @@ Android : maintien du minuteur et des sons en arrière-plan, écran volontaireme
 
 Maintien de l'écran : Android natif et Screen Wake Lock Web compatible ; acquisition au démarrage, rétablissement au retour visible si nécessaire, libération à la fin/arrêt, aucune conservation inutile hors séance. Compatibilité iPhone physique à vérifier après production.
 
-## 5. Trois écrans principaux
+## 5. Écrans et navigation
 
-1. **Configuration.** Séries, effort, repos, total prévisionnel, démarrage, sauvegarde et accès aux programmes. La dernière configuration valide est restaurée automatiquement.
+1. **Configuration.** Séries, effort, repos et sauvegarde. Le bouton Démarrer intègre le total prévisionnel. La dernière configuration valide est restaurée automatiquement.
 2. **Entraînement.** Phase, compte à rebours dominant, série actuelle/total, progression, prochaine phase, temps actif et restant, pause/reprise, saut et arrêt avec confirmation attachée à la séance. Le temps actif exclut les pauses et les durées sautées. Le restant tient compte des sauts. La réussite est un état de cet écran.
 3. **Programmes.** Chaque programme local contient un identifiant, un nom, des séries et les durées d’effort et de repos. L’utilisateur peut créer, charger, renommer, modifier et supprimer après confirmation.
+4. **Paramètres.** Langue et apparence. La navigation inférieure présente Minuteur, Programmes et Paramètres. L’entraînement s’ouvre au départ de la séance et occupe toute la fenêtre.
 
 IndexedDB conserve les programmes, la dernière configuration valide, la langue et le choix de thème. La reconnexion Android lit le service natif via le bridge. Après un rechargement Web, un force-stop ou un redémarrage, la configuration reste disponible pour un nouveau départ.
 
 ## 6. Identité, langues et animations
 
-Le nom commercial est **JHL**. Le logo typographique centré utilise trois lettres noires sur fond blanc dans les deux thèmes. Le titre Web, le nom Android, les notifications et les métadonnées PWA portent le même nom. L’interface JHL propose le français par défaut, l’anglais et l’espagnol même lorsque le téléphone utilise une autre langue. Le sélecteur compact présente les drapeaux locaux de France, du Royaume-Uni et d’Espagne. Les noms de programmes restent ceux saisis par l’utilisateur.
+Le nom commercial est **JHL**. Le logo typographique centré utilise trois lettres noires sur fond blanc dans les deux thèmes. Le titre Web, le nom Android, les notifications et les métadonnées PWA portent le même nom. L’interface JHL propose le français par défaut, l’anglais et l’espagnol même lorsque le téléphone utilise une autre langue. Paramètres présente les drapeaux locaux de France, du Royaume-Uni et d’Espagne. Les noms de programmes restent ceux saisis par l’utilisateur.
 
-L’interface personnalise shadcn/ui avec Tailwind et utilise des boutons capsules ou circulaires, des cibles tactiles larges et les zones sûres mobiles. Bleu pour la préparation, vert pour l’effort, orange pour le repos, avec des libellés lisibles indépendamment de la couleur. Le thème initial suit la préférence du système, puis le choix explicite prime.
+La maquette jointe à M04-BIS guide l’interface. Les composants shadcn/ui adaptés avec Tailwind sont prioritaires. SmoothUI est autorisé pour un besoin identifié et sous réserve de licence et de compatibilité. Inter est embarquée localement. Les cibles tactiles larges et les zones sûres mobiles sont conservées. Les phases associent un libellé et une palette, bleue en préparation, verte en effort et orange en repos. Les verts validés sont `#4C953F` et `#63C050`. Le thème initial suit la préférence du système, puis le choix explicite prime. [Inventaire](m04-bis-component-inventory.md)
 
-Motion accompagne l’apparition des écrans et dialogues, les commandes, les phases et les séries selon la préférence de mouvement du système. La couche de fond indépendante de l’écran Entraînement reçoit série actuelle ÷ total, zéro en préparation et la même valeur au repos associé. La vague à deux couches et les animations avancées de chiffres et de réussite relèvent de M06. Le signal de fin et l’état terminé appartiennent au moteur. [Direction artistique](design-direction.md)
+Motion anime l’apparition des écrans et dialogues, les commandes, les phases et les séries selon la préférence de mouvement du système. La vague à deux couches, avancée en M04-BIS, indique série actuelle ÷ total, zéro en préparation et la même valeur au repos associé. Elle se fige en pause et s’arrête quand la page est masquée. L’animation de réussite suit l’état terminé du moteur. Le signal de fin et l’état terminé appartiennent au moteur. [Direction artistique](design-direction.md)
 
 ## 7. Hors ligne
 Après cache initial ou installation PWA : config, minuteur, sons, animations, programmes, sauvegarde dernière config, thèmes disponibles intégralement hors réseau. Ressources indispensables embarquées ; aucune ressource distante requise pour une séance. Android APK autonome.
@@ -56,7 +58,7 @@ Après cache initial ou installation PWA : config, minuteur, sons, animations, p
 ## 8. Validation et livraison
 Tests généraux : calcul, préparation, effort/repos, audio des comptes à rebours, dernière série, fin sans repos, pause/reprise, saut, confirmation arrêt, précision, longues séances, stockage, programmes, hors ligne, animations, tailles d'écran.
 
-M04 utilise un APK debug sur émulateur pour qualifier les parcours fonctionnels. Android physique avant livraison APK : installation, arrière-plan, écran verrouillé, écran maintenu, notification, écouteurs Bluetooth, musique simultanée, atténuation, volume multimédia, stabilité. Web/PWA avant production : navigateurs ciblés, installation, cache, hors ligne, mobile, sons, minuteur, wake lock sur environnements disponibles. iPhone physique après production : installation Safari, wake lock, hors ligne, sons, Bluetooth, musique, ducking éventuel, arrière-plan, précision. Aucun iPhone disponible selon l'utilisateur ; ce manque ne bloque pas production Web, mais toute capacité non qualifiée reste explicitement non garantie.
+M04 et M04-BIS utilisent un APK debug sur émulateur pour qualifier les parcours. M04-BIS soumet les captures comparées et l’animation réelle au porteur pour approbation visuelle. Android physique avant livraison APK : installation, arrière-plan, écran verrouillé, écran maintenu, notification, écouteurs Bluetooth, musique simultanée, atténuation, volume multimédia, stabilité. Web/PWA avant production : navigateurs ciblés, installation, cache, hors ligne, mobile, sons, minuteur, wake lock sur environnements disponibles. iPhone physique après production : installation Safari, wake lock, hors ligne, sons, Bluetooth, musique, ducking éventuel, arrière-plan, précision. Aucun iPhone disponible selon l'utilisateur ; ce manque ne bloque pas production Web, mais toute capacité non qualifiée reste explicitement non garantie.
 
 Livrables finaux : code complet, Web responsive et PWA installable, Android et APK, sons intégrés, UI claire/sombre, documentation technique, compilation/déploiement, tests automatisés, rapport de qualification, Web en production, réserves techniques.
 
@@ -65,4 +67,4 @@ Ordre : 1 précision/fiabilité ; 2 phases/séries ; 3 audio ; 4 Android arrièr
 
 ## 10. Arbitrages ouverts
 
-Palette et finition M06, identifiant Android de livraison, hébergement et domaine, versions minimales cibles de publication et conditions de recette iPhone. Les règles temporelles et la politique applicative M04 figurent aux sections précédentes. Les détails de l’écran maintenu, de la continuité selon la plateforme et des performances physiques suivent les recettes M05 à M07.
+Approbation visuelle M04-BIS, finition M06, identifiant Android de livraison, hébergement et domaine, versions minimales cibles de publication et conditions de recette iPhone. Les détails de l’écran maintenu, de la continuité selon la plateforme et des performances physiques suivent les recettes M05 à M07.

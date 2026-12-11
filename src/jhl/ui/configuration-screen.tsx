@@ -1,7 +1,6 @@
 import { useId } from "react"
-import { Bookmark, Play, Timer } from "lucide-react"
+import { Bookmark, Play } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
-import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { clockText, validateDraft } from "../configuration.ts"
 import type { Configuration, ConfigurationDraft } from "../configuration.ts"
@@ -29,8 +28,14 @@ export function ConfigurationScreen({ draft, onChange, onStart, onSave, programs
   const total = validation.plan ? validation.plan.plannedMs / 1000 : undefined
   return (
     <>
-      <h1 className="screen-title" tabIndex={-1}>{t("configuration")}</h1>
-      <form className="configuration-grid" noValidate onSubmit={event => {
+      <header className="screen-heading">
+        <h1 className="screen-title" tabIndex={-1}>{t("configuration")}</h1>
+        <Button className="heading-action" variant="ghost" size="icon" aria-label={t("saveProgram")}
+          disabled={!config || !programsReady || pending} onClick={() => { if (config) onSave(config) }}>
+          <Bookmark size={23} strokeWidth={2} aria-hidden="true" />
+        </Button>
+      </header>
+      <form className="configuration-form" noValidate onSubmit={event => {
         event.preventDefault()
         if (config && !pending) onStart(config)
       }}>
@@ -38,23 +43,17 @@ export function ConfigurationScreen({ draft, onChange, onStart, onSave, programs
           <ConfigurationFields value={draft} onChange={onChange} t={t} error={validation.error} errorId={id} />
           {validation.error && <p className="field-error" id={id} role="alert">{t(validation.error)}</p>}
         </div>
-        <div className="summary-stack">
-          <Card className="session-summary">
-            <div className="summary-label"><Timer size={19} aria-hidden="true" />{t("total")}</div>
-            <output className="summary-value numbers" aria-live="off" data-testid="planned-total"
-              aria-label={total === undefined ? t("total") : t("total") + " · " + spokenDuration(total, language)}>
-              {total === undefined ? "—" : clockText(total)}
-            </output>
-            <MotionButton type="submit" className="start-button" size="large" disabled={!config || pending}
-              whileTap={reduced ? undefined : { scale: 0.98 }}>
-              <Play size={18} fill="currentColor" aria-hidden="true" />{t("start")}
-            </MotionButton>
-          </Card>
-          <Button className="save-button" variant="outline" type="button" disabled={!config || !programsReady || pending}
-            onClick={() => { if (config) onSave(config) }}>
-            <Bookmark size={18} aria-hidden="true" />{t("saveProgram")}
-          </Button>
-        </div>
+        <MotionButton type="submit" size="large" className="start-button" disabled={!config || pending}
+          aria-label={t("start")} aria-describedby={id + "-total"} whileTap={reduced ? undefined : { scale: 0.985 }}>
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+          {t("start")}
+          <span id={id + "-total"} className="sr-only">
+            {total === undefined ? t("total") : t("total") + " · " + spokenDuration(total, language)}
+          </span>
+          <span className="start-total numbers" data-testid="planned-total" aria-hidden="true">
+            {total === undefined ? "—" : clockText(total)}
+          </span>
+        </MotionButton>
       </form>
     </>
   )

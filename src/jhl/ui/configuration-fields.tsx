@@ -1,70 +1,91 @@
-import { useId, useRef } from "react"
-import type { KeyboardEvent } from "react"
-import { Layers3, Minus, Plus, TimerReset, Zap } from "lucide-react"
+import { useId, useRef, useState } from "react"
+import { Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { durationLimits, durationUnits, padDigits } from "../configuration.ts"
+import DurationPicker from "@/components/smoothui/duration-picker"
+import type { DurationUnit } from "@/components/smoothui/duration-picker"
+import { clockText, durationSeconds, padDigits, splitSeconds, validateDraft } from "../configuration.ts"
 import type { ConfigurationDraft, ConfigurationError, DurationDraft } from "../configuration.ts"
 import type { Translate } from "../translations.ts"
 
-const short = { hours: "hoursShort", minutes: "minutesShort", seconds: "secondsShort" } as const
+const durationMax = 86_399
 
-function DurationFields({ phase, labelId, value, onChange, t, errors }: {
+function toDurationDraft(seconds: number): DurationDraft {
+  const duration = splitSeconds(seconds)
+  return { hours: padDigits(duration.hours), minutes: padDigits(duration.minutes), seconds: padDigits(duration.seconds) }
+}
+
+function DurationRow({ phase, value, onChange, t, errorId }: {
   phase: "work" | "rest"
-  labelId: string
-  value: DurationDraft
-  onChange: (value: DurationDraft) => void
+  value: ConfigurationDraft
+  onChange: (value: ConfigurationDraft) => void
   t: Translate
-  errors: { error?: ConfigurationError; id: string }
+  errorId?: string
 }) {
-  const fields = useRef<(HTMLInputElement | null)[]>([])
+  const current = value[phase]
+  const seconds = durationSeconds({ hours: Number(current.hours), minutes: Number(current.minutes), seconds: Number(current.seconds) })
+  const minimum = phase === "work" ? 1 : 0
+  const [open, setOpen] = useState(false)
+  const [picked, setPicked] = useState(seconds)
+  const [invalidSegment, setInvalidSegment] = useState<DurationUnit>()
+  const title = useRef<HTMLHeadingElement>(null)
+  const dialogErrorId = useId()
+  const label = t(phase)
+  const next = { ...value, [phase]: toDurationDraft(picked) }
+  const validation = validateDraft(next)
+  const error = invalidSegment ? "durationError"
+    : picked < minimum ? "workError"
+    : validation.error === "totalError" ? validation.error : undefined
 
-  function onKey(event: KeyboardEvent<HTMLInputElement>, index: number) {
-    const unit = durationUnits[index]
-    const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
-    const next = fields.current[index + direction]
-    if (direction && next && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-      const field = event.currentTarget
-      const atEdge = direction === 1 ? field.selectionEnd === field.value.length : field.selectionStart === 0
-      if (atEdge) {
-        event.preventDefault()
-        next.focus()
-      }
-    } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-      event.preventDefault()
-      const delta = event.key === "ArrowUp" ? 1 : -1
-      const adjusted = Math.min(durationLimits[unit], Math.max(0, Number(value[unit]) + delta))
-      onChange({ ...value, [unit]: padDigits(adjusted) })
+  function setDialogOpen(nextOpen: boolean) {
+    if (nextOpen) {
+      setPicked(seconds)
+      setInvalidSegment(undefined)
     }
+    setOpen(nextOpen)
   }
 
   return (
-    <div role="group" aria-labelledby={labelId} className="duration-fields">
-      {durationUnits.map((unit, index) => {
-        const invalid = (errors.error === "durationError" && (!value[unit] || Number(value[unit]) > durationLimits[unit]))
-          || (errors.error === "workError" && phase === "work")
-        return (
-          <div className="duration-segment" key={unit}>
-            {index > 0 && <span className="duration-colon" aria-hidden="true">:</span>}
-            <Input ref={node => { fields.current[index] = node }}
-              name={phase + "-" + unit} className="duration-input numbers"
-              type="text" inputMode="numeric" autoComplete="off" maxLength={2}
-              aria-label={t("duration", { phase: t(phase), unit: t(unit) })}
-              aria-invalid={invalid || undefined} aria-describedby={invalid ? errors.id : undefined}
-              value={value[unit]} onFocus={event => event.currentTarget.select()}
-              onBlur={() => {
-                if (value[unit].length === 1) onChange({ ...value, [unit]: padDigits(Number(value[unit])) })
-              }}
-              onKeyDown={event => onKey(event, index)}
-              onChange={event => {
-                const text = event.currentTarget.value
-                if (/^\d{0,2}$/.test(text)) onChange({ ...value, [unit]: text })
-              }} />
-            <span className="duration-unit" aria-hidden="true">{t(short[unit])}</span>
-          </div>
-        )
-      })}
+    <div className="stepper-row" data-duration={phase}>
+      <span className="stepper-label">{label}</span>
+      <Button variant="ghost" size="icon" className="stepper-minus" aria-label={t("durationLess", { phase: label })}
+        disabled={seconds <= minimum} onClick={() => onChange({ ...value, [phase]: toDurationDraft(seconds - 1) })}>
+        <Minus size={25} strokeWidth={2.25} aria-hidden="true" />
+      </Button>
+      <Dialog open={open} onOpenChange={setDialogOpen}>
+        <DialogTrigger asChild>
+          <Button variant="ghost" className="stepper-value numbers" aria-label={t("editDuration", { phase: label })}
+            aria-describedby={errorId ? dialogErrorId + "-summary " + errorId : dialogErrorId + "-summary"}>
+            <span id={dialogErrorId + "-summary"}>{clockText(seconds)}</span>
+          </Button>
+        </DialogTrigger>
+        <DialogContent aria-describedby={error ? dialogErrorId : undefined}
+          onOpenAutoFocus={event => { event.preventDefault(); title.current?.focus({ preventScroll: true }) }}>
+          <DialogTitle ref={title} tabIndex={-1}>{label}</DialogTitle>
+          <form className="duration-form" onSubmit={event => {
+            event.preventDefault()
+            event.stopPropagation()
+            if (error) return
+            onChange(next)
+            setOpen(false)
+          }}>
+            <DurationPicker className="duration-picker" value={picked} max={durationMax} groupLabel={label}
+              unitLabel={unit => t(unit)} segmentLabel={unit => t("duration", { phase: label, unit: t(unit) })}
+              invalidSegment={invalidSegment} onInvalidSegment={setInvalidSegment}
+              onValueChange={seconds => { setPicked(seconds); setInvalidSegment(undefined) }} />
+            {error && <p className="field-error" id={dialogErrorId} role="alert">{t(error)}</p>}
+            <div className="dialog-actions">
+              <DialogClose asChild><Button variant="outline">{t("cancel")}</Button></DialogClose>
+              <Button type="submit" disabled={Boolean(error)}>{t("applyDuration")}</Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+      <Button variant="ghost" size="icon" className="stepper-plus" aria-label={t("durationMore", { phase: label })}
+        disabled={seconds >= durationMax} onClick={() => onChange({ ...value, [phase]: toDurationDraft(seconds + 1) })}>
+        <Plus size={25} strokeWidth={2.25} aria-hidden="true" />
+      </Button>
     </div>
   )
 }
@@ -78,49 +99,35 @@ export function ConfigurationFields({ value, onChange, t, error, errorId }: {
 }) {
   const fieldId = useId()
   const seriesInvalid = error === "seriesError"
+  const series = Number(value.series)
   function setSeries(series: string) { onChange({ ...value, series }) }
   return (
     <div className="config-fields">
-      <Card className="config-row series-row">
-        <div className="field-label">
-          <div className="field-icon series-icon"><Layers3 size={19} aria-hidden="true" /></div>
-          <div>
-            <label htmlFor={fieldId} className="field-title">{t("series")}</label>
-            <div className="field-help">{t("seriesRange")}</div>
-          </div>
-        </div>
-        <div className="series-stepper">
-          <Button variant="outline" size="icon" aria-label={t("seriesLess")}
-            disabled={Number(value.series) <= 1} onClick={() => setSeries(padDigits(Math.max(1, Number(value.series) - 1)))}>
-            <Minus size={17} aria-hidden="true" />
+      <div className="stepper-block">
+        <div className="stepper-row">
+          <label htmlFor={fieldId} className="stepper-label">{t("series")}</label>
+          <Button variant="ghost" size="icon" className="stepper-minus" aria-label={t("seriesLess")}
+            disabled={series <= 1} onClick={() => setSeries(String(series - 1))}>
+            <Minus size={25} strokeWidth={2.25} aria-hidden="true" />
           </Button>
-          <Input id={fieldId} name="series" className="series-input numbers" inputMode="numeric"
-            type="text" maxLength={2} autoComplete="off" value={value.series}
+          <Input id={fieldId} name="series" className="stepper-value series-input numbers" inputMode="numeric"
+            type="text" maxLength={2} autoComplete="off" value={value.series === "" ? "" : series}
             aria-invalid={seriesInvalid || undefined} aria-describedby={seriesInvalid ? errorId : undefined}
             onFocus={event => event.currentTarget.select()}
-            onBlur={() => { if (value.series.length === 1) setSeries(padDigits(Number(value.series))) }}
             onChange={event => {
               if (/^\d{0,2}$/.test(event.currentTarget.value)) setSeries(event.currentTarget.value)
             }} />
-          <Button variant="outline" size="icon" aria-label={t("seriesMore")}
-            disabled={Number(value.series) >= 99} onClick={() => setSeries(padDigits(Math.min(99, Number(value.series) + 1)))}>
-            <Plus size={17} aria-hidden="true" />
+          <Button variant="ghost" size="icon" className="stepper-plus" aria-label={t("seriesMore")}
+            disabled={series >= 99} onClick={() => setSeries(String(series + 1))}>
+            <Plus size={25} strokeWidth={2.25} aria-hidden="true" />
           </Button>
         </div>
-      </Card>
-      {(["work", "rest"] as const).map(phase => (
-        <Card className="config-row" key={phase}>
-          <div className="field-label">
-            <div className={"field-icon " + phase + "-icon"}>
-              {phase === "work" ? <Zap size={19} aria-hidden="true" /> : <TimerReset size={19} aria-hidden="true" />}
-            </div>
-            <span id={fieldId + phase} className="field-title">{t(phase)}</span>
-          </div>
-          <DurationFields phase={phase} labelId={fieldId + phase}
-            value={value[phase]} onChange={duration => onChange({ ...value, [phase]: duration })}
-            t={t} errors={{ error, id: errorId }} />
-        </Card>
-      ))}
+      </div>
+      <div className="stepper-block">
+        <DurationRow phase="work" value={value} onChange={onChange} t={t} errorId={error && !seriesInvalid ? errorId : undefined} />
+        <DurationRow phase="rest" value={value} onChange={onChange} t={t}
+          errorId={error === "totalError" || error === "durationError" ? errorId : undefined} />
+      </div>
     </div>
   )
 }

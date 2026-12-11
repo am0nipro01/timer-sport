@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react"
 
 export const Dialog = DialogPrimitive.Root
 export const DialogClose = DialogPrimitive.Close
+export const DialogTrigger = DialogPrimitive.Trigger
 
 export function DialogBody({ children }: { children: ReactNode }) {
   const reduceMotion = useReducedMotion()

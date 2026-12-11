@@ -1,6 +1,6 @@
 # JHL
 
-JHL est un minuteur d’intervalles pour les entraînements. L’application propose trois écrans, Configuration, Entraînement et Programmes. Elle conserve localement la dernière configuration valide, les programmes, la langue et le thème. Le français est la langue initiale. L’anglais et l’espagnol sont disponibles dans le sélecteur. [Spécification](docs/specification.md) · [Qualification M04](docs/m04-qualification.md) · [Captures](docs/proofs/m04/screenshots/)
+JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programmes et Paramètres sont accessibles depuis la barre inférieure. Le démarrage ouvre une séance immersive dont la vague suit la série en cours. Les programmes, la dernière configuration valide, la langue et le thème restent sur l’appareil. Le français est la langue initiale. L’anglais et l’espagnol se choisissent dans Paramètres. [Spécification](docs/specification.md) · [Qualification M04-BIS](docs/m04-bis-qualification.md) · [Captures](docs/proofs/m04-bis/screenshots/)
 
 ## Web local
 
@@ -39,7 +39,7 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n org.example.intervaltimer.dev/.MainActivity
 ```
 
-Sur Android, Kotlin gère les échéances et les signaux. Au premier démarrage pertinent, Android 13 ou ultérieur peut demander l’autorisation d’afficher les notifications. La séance reste utilisable après un refus. La recette M04 utilise l’émulateur Windows Android 36. La CI exécute les parcours Web Chromium et la construction et les tests JVM Android. [Recette M04](docs/m04-qualification.md) · [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
+Sur Android, Kotlin gère les échéances et les signaux. Au premier démarrage pertinent, Android 13 ou ultérieur peut demander l’autorisation d’afficher les notifications. La séance reste utilisable après un refus. La recette M04-BIS utilise l’émulateur Windows Android 16, API 36. La CI exécute les parcours Web Chromium, la construction et les tests JVM Android. [Recette M04-BIS](docs/m04-bis-qualification.md) · [GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
 
 ## Diagnostic historique M02
 
@@ -55,5 +55,5 @@ L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk
 
 ## Références
 
-- [État courant](docs/current-state.md), [jalons](docs/roadmap.md), [mission M04](missions/M04.md) et [journal](CHANGELOG.md).
+- [État courant](docs/current-state.md), [jalons](docs/roadmap.md), [mission M04-BIS](missions/M04-BIS.md) et [journal](CHANGELOG.md).
 - [Contrat temporel v1](docs/m01-contrat-temporel.md), [contrat du bridge](docs/m03-contrat-bridge.md) et [direction artistique](docs/design-direction.md).

@@ -1,0 +1,49 @@
+{
+  "emulator": {
+    "avd": "jhl_m04_api36",
+    "android": "16",
+    "api": 36,
+    "dimensions": "1080x2400",
+    "dpi": 420,
+    "webView": "133.0.6943.137"
+  },
+  "screens": [
+    "Paramètres",
+    "Configuration",
+    "Programmes",
+    "Entraînement"
+  ],
+  "languages": [
+    "fr",
+    "en",
+    "es"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "phases": [
+    "preparation",
+    "work",
+    "rest"
+  ],
+  "backNavigates": true,
+  "durationPicker": {
+    "horizontalScrub": true,
+    "verticalUnchanged": true,
+    "numericKeyboard": true,
+    "imeBackKeepsDialog": true
+  },
+  "notification": {
+    "grantedAtStart": false,
+    "automaticPrompt": true,
+    "spanish": true
+  },
+  "hiddenAndResumed": true,
+  "pauseResumeSkipStop": true,
+  "naturalFinish": true,
+  "noWebAudioOnAndroid": {
+    "webAudio": 0,
+    "webModules": 0
+  }
+}

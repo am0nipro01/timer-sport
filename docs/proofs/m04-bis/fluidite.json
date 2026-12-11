@@ -1,0 +1,13 @@
+{
+  "chromium": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 768
+  },
+  "samples": 120,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "maxMs": 16.8,
+  "over33Ms": 0,
+  "waveformMoved": true
+}

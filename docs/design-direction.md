@@ -1,63 +1,38 @@
 # Direction artistique de JHL
 
-JHL utilise un logo typographique original à lettres noires sur fond blanc. Le dessin du J, du H et du L est tracé en courbes vectorielles. Les déclinaisons conservent le monogramme centré. La variante favicon agrandit optiquement le mot-symbole pour 16 et 32 px. L’icône adaptative conserve ses tracés à l’intérieur du cercle sûr de 66 dp sur un calque de 108 dp. [Logo SVG](../public/identity/jhl.svg) · [Planche de contrôle](proofs/m04/screenshots/identite.png) · [Documentation Android](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)
+## Référence M04-BIS
 
-## Références étudiées
+Le porteur a validé la référence visuelle jointe à M04-BIS après avoir rejeté le rendu M04. Le téléphone de gauche guide Configuration et celui de droite guide Entraînement. La copie de travail et les comparaisons côte à côte sont conservées dans `.reports/m04-bis/reference/`. Les captures JHL sont publiables. L’illustration d’origine reste locale, ses droits de redistribution n’ayant pas été établis. La planche M04 reste disponible dans le rapport historique. [Mission M04-BIS](../missions/M04-BIS.md) · [Qualification M04](m04-qualification.md)
 
-- **Seconds Pro, Runloop.** Le grand compte à rebours et la couleur rendent l’intervalle identifiable de loin. JHL place le temps actif, le restant et la prochaine phase ensemble sous le chronomètre. [Présentation Seconds Pro](https://apps.apple.com/us/app/seconds-pro-interval-timer/id363978811) · [Visuels Runloop](https://www.runloop.com/seconds-interval-timer/press-kit/)
-- **SmartWOD.** Les captures mettent le chrono et le numéro de série au premier niveau, y compris sur un écran distant. JHL donne la priorité à ces deux informations dans sa zone Entraînement. [SmartWOD Box Timer](https://smartwod.app/box-timer)
-- **Chronomètre Apple Watch.** Le mode numérique conserve une lecture nette sur un petit cadran. Les libellés et les chiffres de JHL restent distincts sur les fenêtres étroites. [Guide Apple Watch](https://support.apple.com/en-ph/guide/watch/-apd0d5883fca/watchos)
+Le logo JHL, noir sur blanc, reste présent dans le lanceur et dans les icônes de l’application. La configuration reprend le fond `#F2F1F6`, les surfaces `#FFFFFF`, le titre noir et le démarrage bas avec la durée à droite. Les séries occupent une surface blanche et les durées deux rangées contiguës. Les libellés de phase restent vert et orange. Minuteur, Programmes et Paramètres utilisent la barre inférieure. L’entraînement occupe toute la fenêtre et la barre disparaît. [Logo JHL](../public/identity/jhl.svg) · [Captures Configuration et Entraînement](proofs/m04-bis/screenshots/)
 
-## Comparatif typographique
-
-Même specimen Chromium pour chaque famille Google Fonts, avec `00:09`, `02:45`, `01:23:59`, les chiffres isolés 0, 6, 8 et 9, et des accents français et espagnols. Chiffres à 58 px et graisse 600. Chaque extrait WOFF2 Latin couvre **400 à 700**, contient les accents vérifiés et relève de la licence **SIL Open Font License 1.1**. Le tableau mesure les fichiers effectivement comparés et la largeur des dix chiffres avec `tabular-nums`. [Planche de comparaison](proofs/m04/screenshots/typographie.png)
-
-| Police | WOFF2 Latin | Chiffres à 58 px | Observation sur la planche |
-| --- | ---: | --- | --- |
-| [Manrope](https://fonts.google.com/specimen/Manrope) | 24 532 octets | 36 px constants | Zéro ovale, courbes ouvertes sur 6 et 9, boucles du 8 distinctes. Les chiffres gardent de l’espace en graisse moyenne. |
-| [Sora](https://fonts.google.com/specimen/Sora) | 25 284 octets | 39 px constants | Chiffres plus larges et plus denses, ponctuation carrée. |
-| [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | 27 348 octets | 35 px constants | Ensemble compact et rond, chiffre 1 marqué et boucles plus rapprochées. |
-| [Urbanist](https://fonts.google.com/specimen/Urbanist) | 27 752 octets | 18 à 35 px | Zéro très géométrique. Les changements de chiffres déplacent la composition. |
-| [Inter](https://fonts.google.com/specimen/Inter) | 48 368 octets | 38 px constants | Chiffres ouverts et lisibles, ponctuation plus neutre. |
-
-**Manrope** sert à la fois au chronomètre et aux libellés. La graisse 560 du chrono préserve les ouvertures et la largeur tabulaire stabilise les changements de chiffre. Le fichier Latin est le plus léger de l’échantillon et contient notamment É, À, œ, ñ, ü, ¿ et ¡. La lisibilité a été contrôlée en navigateur et sur l’AVD. Une lecture pendant un effort physique relève de la recette matérielle. [WOFF2](../public/fonts/manrope-latin.woff2) · [Licence embarquée](../public/fonts/OFL-Manrope.txt)
-
-## Composants et interaction
-
-- Primitives issues du registre officiel shadcn/ui **New York V4** et adaptées aux tokens JHL. Button, Input, Card, Dialog, Alert Dialog et Dropdown Menu, dont les options radio du sélecteur de langue. Radix gère modalité, navigation des menus et focus. Les icônes de commande utilisent Lucide. [Composants](https://ui.shadcn.com/docs/components) · [MCP shadcn](https://ui.shadcn.com/docs/mcp) · [Registre](https://ui.shadcn.com/docs/registry) · [Licences embarquées](../public/licenses/)
-- Le MCP shadcn était absent des outils de la session. Le catalogue et le registre ont été consultés directement. Drawer et Tooltip ont été étudiés. Le dialogue modal et les libellés accessibles des commandes couvrent les interactions retenues.
-- SmoothUI Duration Picker est sous licence MIT et utilise React, Motion et Tailwind. Le code étudié applique `touch-action: none` aux segments, active le glissement horizontal et simule la saisie par évènements clavier sur des `div`. Les champs texte segmentés de JHL ouvrent le clavier numérique mobile et laissent défiler la page. Les limites et les libellés sont propres à chaque segment, avant validation du plan global M01. [Documentation SmoothUI](https://smoothui.dev/docs/components/duration-picker) · [Code du registre](https://smoothui.dev/r/duration-picker.json) · [Licence MIT](https://github.com/educlopez/smoothui/blob/main/LICENSE)
-- Le sélecteur utilise trois SVG locaux. Les boutons visibles sont des capsules ou des cercles. La configuration et les actions principales restent au premier plan avec le mouvement réduit.
-- Les tokens clairs et sombres vivent dans [la feuille de style](../src/index.css). La zone Entraînement possède une couche de fond indépendante, un chrono centré, le numéro de série et une indication statique. [Contrat M01](m01-contrat-temporel.md)
-
-| Phase | Dégradé de la démonstration M06 |
+| Mesure dans la référence | Observation |
 | --- | --- |
-| Préparation | `#24599C` et `#4C98ED` |
-| Effort | `#32713D` et `#65BE4D` |
-| Repos | `#A64C1C` et `#F39840` |
+| Image jointe | 1 242 × 840 px. Les contenus recadrés hors barre système mesurent environ 290 × 572 px à gauche et 292 × 572 px à droite. |
+| Configuration | Les blocs font environ 261 px de large, soit 90 % de l’écran utile. Le titre commence vers le premier vingtième de la hauteur. Démarrer commence vers 80 %. |
+| Entraînement | Les pixels blancs de `00:07` occupent environ 212 px de largeur et 53 px de hauteur. L’axe du chronomètre est proche de la moitié de la hauteur utile. La commande principale commence vers 84 %. |
+| Aplats échantillonnés | Fond `#F2F1F6` en (175, 170), blanc `#FFFFFF` en (170, 300), vert supérieur `#4C953F` en (1030, 270) et vert inférieur `#63C050` en (1000, 540). Coordonnées dans l’image d’origine. |
 
-## Vague validée
+## Typographie
 
-Reproduire la démonstration interactive validée par le porteur. Deux couches ondulantes se superposent avec une ondulation douce et continue. Le remplissage monte du bas vers le haut. Un dégradé vertical identifie la phase et la couleur évolue progressivement. Le chronomètre domine au centre et la série en cours apparaît dessous. Suspendre l’animation de progression en pause et jouer l’animation de réussite uniquement en état `finished`.
+Inter remplace Manrope. Le zéro d’Inter est plus large à hauteur comparable, et ses contreformes restent distinctes avec le poids fort vu dans la référence. L’espace autour du deux-points peut être réduit tout en gardant `00:07` lisible. Le poids 700 sert au chronomètre et aux chiffres de configuration, 400 à 650 aux textes secondaires. Les valeurs utilisent les chiffres tabulaires. La famille exacte de la référence reste inconnue. [Inter sur Google Fonts](https://fonts.google.com/specimen/Inter) · [WOFF2 local](../public/fonts/inter-latin.woff2) · [SIL OFL 1.1](../public/fonts/OFL-Inter.txt)
 
-La hauteur cible vaut `série actuelle / nombre total de séries`. Pour huit séries, la deuxième donne 25 %, la cinquième 62,5 % et la huitième 100 %. Le repos conserve le niveau de la série associée. La préparation fixe le niveau à 0 %. La dernière série peut remplir 100 % pendant la phase active.
+La planche comparative utilise les mêmes textes et règles typographiques pour les trois familles. Les mesures de largeur tabulaire à 58 px en poids 600 reprises du banc Chromium M04 sont de 38 px pour Inter, 36 px pour Manrope et 35 px pour Plus Jakarta Sans. Manrope donne un zéro plus ovale, Plus Jakarta Sans produit un groupe plus compact. Le WOFF2 Latin d’Inter pèse 48 368 octets et couvre les graisses 400 à 700 et les accents FR/EN/ES utilisés. [Planche M04-BIS](proofs/m04-bis/screenshots/typographie.png) · [Mesures historiques](proofs/m04/screenshots/typographie.png)
 
-## Paramètres de la démonstration
+## Entraînement et mouvement
 
-Le Canvas de référence trace deux courbes sinusoïdales et un dégradé vertical.
+| Phase | Supérieur | Inférieur |
+| --- | --- | --- |
+| Préparation | `#24599C` | `#4C98ED` |
+| Effort | `#4C953F` | `#63C050` |
+| Repos | `#A64C1C` | `#F39840` |
 
-```js
-level += (target - level) * 0.065
+Deux chemins SVG animés en sinus partagent un pas de 32 échantillons, des opacités 0,45 et 0,88 et un déphasage de 1,7 radian. Sous le creux de l’onde, le même aplat inférieur continue jusqu’au bas de l’écran. L’amplitude est `11 × min(1, niveau × 10, (1 − niveau) × 10)` en pixels CSS. Le haut de la vague se trouve à `hauteur × (1 − niveau)`. Le coefficient 0,065 par image de la démonstration devient `1 − 0,935^(delta / (1000 / 60))` pour préserver la même vitesse à 60 et 120 Hz. Le SVG suit la taille réelle, sans surface bitmap à dimensionner selon le DPR. Motion interpole les couleurs sur 260 ms et transmet les valeurs aux chemins sans rendu React à chaque image. [Code de la vague](../src/jhl/ui/workout-wave.tsx) · [Motion Values](https://motion.dev/docs/react-motion-value) · [useAnimationFrame](https://motion.dev/docs/react-use-animation-frame)
 
-const y = height * (1 - level)
-const amp = 11 * Math.min(1, level * 10, (1 - level) * 10)
+Le snapshot fixe le niveau à zéro pendant la préparation, puis à la série courante divisée par le total. Le repos garde le niveau associé. La pause arrête le mouvement. Un saut demandé en pause affiche immédiatement la nouvelle série avec un niveau immobile. Au retour visible, la vague rejoint le snapshot courant. Le mouvement réduit montre une ligne immobile et les couleurs de la phase. La réussite est animée à réception de l’état `finished`. [Scénarios Web](../e2e/design.e2e.mjs) · [Mouvement réduit dans Motion](https://motion.dev/docs/react-use-reduced-motion)
 
-const waveY =
-  y + amp * Math.sin(
-    x / width * Math.PI * 2 +
-    time / 1300 +
-    layer * 1.7
-  )
-```
+Le chronomètre, le restant en haut et les deux indications discrètes en bas sont composés en blanc directement sur les aplats de phase, sans contour ni ombre autour des caractères, selon la correction du porteur. JHL conserve une seule commande d’avance, un bouton Pause plus large et un en-tête asymétrique avec l’arrêt à gauche. [Contrastes et comparaison](m04-bis-qualification.md)
 
-Les opacités valent 0,45 et 0,88. Le DPR du Canvas est borné à 2. Le dégradé relie les deux couleurs de la phase. L’amplitude diminue près de 0 % et 100 %. En M06, ajuster l’implémentation à la fréquence de rafraîchissement, aux tailles réelles, à la consommation et à `prefers-reduced-motion` en préservant le rendu validé. Le premier rendu de la vague relève de M06.
+## Composants
+
+shadcn/ui fournit les boutons, dialogues, menus et champ de saisie du projet. SmoothUI fournit le Duration Picker sous licence MIT, présenté dans un Dialog shadcn/ui. Motion est l’unique bibliothèque d’animation. Les glyphes d’action sont issus de Lucide et les drapeaux sont locaux. [Inventaire et provenance](m04-bis-component-inventory.md)

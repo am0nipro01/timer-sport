@@ -1,7 +1,6 @@
 import { useId, useRef, useState } from "react"
-import { ArrowUpRight, Bookmark, Ellipsis, Pencil, Plus, SlidersHorizontal, Trash2 } from "lucide-react"
+import { Ellipsis, Pencil, Plus, SlidersHorizontal, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog"
@@ -38,49 +37,40 @@ export function ProgramsScreen({ programs, ready, language, t, onNew, onLoad, on
   const sorted = [...programs].sort((a, b) => a.name.localeCompare(b.name, language))
   return (
     <>
-      <div className="programs-heading">
+      <header className="screen-heading">
         <h1 className="screen-title" tabIndex={-1}>{t("programs")}</h1>
-        {programs.length > 0 && <Button onClick={onNew} disabled={!ready}>
-          <Plus size={18} aria-hidden="true" />{t("createProgram")}
+        {programs.length > 0 && <Button variant="ghost" size="icon" aria-label={t("createProgram")} onClick={onNew} disabled={!ready}>
+          <Plus size={23} aria-hidden="true" />
         </Button>}
-      </div>
-      {ready && !programs.length && <Card className="empty-programs">
-        <div className="empty-icon"><Bookmark size={27} aria-hidden="true" /></div>
-        <h2>{t("emptyTitle")}</h2>
-        <p>{t("emptyDescription")}</p>
-        <Button size="large" onClick={onNew}><Plus size={18} aria-hidden="true" />{t("createProgram")}</Button>
-      </Card>}
+      </header>
+      {ready && !programs.length && <div className="empty-programs">
+        <p>{t("emptyTitle")}</p>
+        <Button onClick={onNew}><Plus size={18} aria-hidden="true" />{t("createProgram")}</Button>
+      </div>}
       {programs.length > 0 && <ul className="programs-list">
         {sorted.map(program => {
           const parts = summaryParts(program, t)
           return (
-            <li key={program.id}>
-              <Card className="program-card">
-                <div className="program-info">
-                  <div className="program-icon"><Bookmark size={19} aria-hidden="true" /></div>
-                  <div className="min-w-0">
-                    <h2>{program.name}</h2>
-                    <p className="numbers">{t("programSummary", parts)}</p>
-                  </div>
-                </div>
-                <div className="program-actions">
-                  <Button variant="outline" aria-label={t("loadNamed", { name: program.name })} onClick={() => onLoad(program)}>
-                    {t("load")}<ArrowUpRight size={16} aria-hidden="true" />
+            <li key={program.id} className="program-row">
+              <div className="program-info">
+                <h2>{program.name}</h2>
+                <p className="numbers">{t("programSummary", parts)}</p>
+              </div>
+              <Button variant="ghost" className="program-load" aria-label={t("loadNamed", { name: program.name })} onClick={() => onLoad(program)}>
+                {t("load")}
+              </Button>
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" aria-label={t("programActions", { name: program.name })}>
+                    <Ellipsis size={21} aria-hidden="true" />
                   </Button>
-                  <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label={t("programActions", { name: program.name })}>
-                        <Ellipsis size={21} aria-hidden="true" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onSelect={() => onEdit("rename", program)}><Pencil size={16} aria-hidden="true" />{t("rename")}</DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => onEdit("edit", program)}><SlidersHorizontal size={16} aria-hidden="true" />{t("edit")}</DropdownMenuItem>
-                      <DropdownMenuItem className="text-error" onSelect={() => onDelete(program)}><Trash2 size={16} aria-hidden="true" />{t("delete")}</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </Card>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onSelect={() => onEdit("rename", program)}><Pencil size={16} aria-hidden="true" />{t("rename")}</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => onEdit("edit", program)}><SlidersHorizontal size={16} aria-hidden="true" />{t("edit")}</DropdownMenuItem>
+                  <DropdownMenuItem className="text-error" onSelect={() => onDelete(program)}><Trash2 size={16} aria-hidden="true" />{t("delete")}</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </li>
           )
         })}

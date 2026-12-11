@@ -1,0 +1,23 @@
+{
+  "referencePx": [
+    212,
+    53
+  ],
+  "jhlPx": [
+    272,
+    81
+  ],
+  "jhlColorSamples": {
+    "top": [
+      76,
+      149,
+      63
+    ],
+    "bottom": [
+      99,
+      192,
+      80
+    ]
+  },
+  "screenshots": 41
+}

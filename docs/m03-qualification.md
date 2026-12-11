@@ -57,6 +57,8 @@ Les résultats M02 sur Xiaomi sous USB fournissent un ordre de grandeur. Les dur
 
 Le service garde un seul réveil d’échéance, recalculé avec `elapsedRealtime()`. Android `Handler` attend sur l’uptime. Le verrou partiel est donc acquis pendant les phases actives pour limiter le risque de suspension entre les échéances. Son acquisition est bornée par le restant à cet instant plus une seconde. Pause, fin, arrêt et erreurs libèrent le verrou. La séance verrouillée a cumulé 13 003 ms de verrou avec 24 % de charge affichée, 29,8 °C et compteur stable à 1 468 000 µAh sous USB, économiseur désactivé. Rendement énergétique sur batterie non mesuré. [Handler Android](https://developer.android.com/reference/android/os/Handler#postDelayed(java.lang.Runnable,%20long)) · [Mesure verrouillée](proofs/m03/xiaomi-locked.json)
 
+Les deux valeurs du drapeau CPU debug ont été vérifiées dans le code généré par Gradle.
+
 Le volet reçoit le restant absolu à chaque changement de phase ou d’état. Un chronomètre natif en compte à rebours l’affiche à partir de l’échéance, et le texte reste fixe en pause. Le contenu compact HyperOS utilise `RemoteViews` et le même PendingIntent à usage unique que l’action standard. Le traitement valide l’autorité, la séance, l’époque d’invalidation, la phase et l’action affichée. [Notification.Builder](https://developer.android.com/reference/android/app/Notification.Builder) · [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews)
 
 ### Réserves M02 et suite
@@ -78,6 +80,10 @@ M04 peut utiliser l’interface `TimerClient`. Les parcours React de M04 s’app
 - La première exécution Kotlin rendait `unavailable` au lieu de `staleStart` quand un démarrage arrivait au dernier instant. L’arbitrage lit l’état interne tout juste actualisé et conserve la révision déjà observée pour le contrôle. Le résultat passe de 18/19 à 19/19 sans modification des attentes. Le retour à l’ancien contrôle réintroduirait la divergence. [Moteur](../android/app/src/main/kotlin/org/example/intervaltimer/dev/timer/TimerEngine.kt)
 - Le volet HyperOS affichait la notification standard sans son action compacte. Le contenu compact expose le bouton et utilise un chronomètre Android. Les deux actions ont ensuite été déclenchées dans le volet sur la même séance. Le rollback au modèle standard rend de nouveau l’action inaccessible dans l’affichage compact observé. [Notification](../android/app/src/main/kotlin/org/example/intervaltimer/dev/runtime/TimerNotification.kt)
 - Le test de recréation a d’abord retrouvé la cible DevTools du rendu arrêté. L’activité détruit explicitement la WebView et le test attend la nouvelle cible avant de lire l’état. Le restant figé est identique après reconnexion. La durée de recréation reste non mesurée. [Activité](../android/app/src/main/kotlin/org/example/intervaltimer/dev/MainActivity.kt)
+
+## CI GitHub Actions
+
+Le commit d’implémentation `b108508cc0835b26798469bde8cc5e908c22720f` a été intégré par fast-forward sur `main`. Les deux jobs du run 48851783960 ont réussi le 11 décembre 2026 à 19 h 53, heure de Paris. Le job Android sur Ubuntu 24.04 a vérifié la plateforme `android-37.0` et les Build Tools 36.0.0, installé Temurin 21.0.13.1, synchronisé Capacitor, exécuté les tests JVM M03 et M02 et construit l’APK debug. Le job Web a vérifié les versions du verrou, le typecheck, le lint, les tests et le build. [Commit d’implémentation](https://github.com/am0nipro01/timer-sport/commit/b108508cc0835b26798469bde8cc5e908c22720f) · [CI Web](https://github.com/am0nipro01/timer-sport/actions/runs/48851783960/job/150218860238) · [CI Android](https://github.com/am0nipro01/timer-sport/actions/runs/48851783960/job/150218859872)
 
 ## Recette sur Xiaomi
 

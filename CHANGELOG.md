@@ -4,7 +4,7 @@
 
 - Objectif. Porter le contrat temporel M01, intégrer l’autorité Android et rendre le bridge disponible pour M04.
 - Le service Kotlin utilise les échéances absolues, les sept WAV locaux, le focus transitoire et la notification interactive. Le build normal ouvre l’interface de recette React par `MainActivity`. Le diagnostic M02 suit une variante dédiée. [Contrat du bridge](docs/m03-contrat-bridge.md) · [Direction artistique](docs/design-direction.md)
-- Preuves. 83 tests Web, 47 tests JVM M03 et 10 tests historiques. Parité sur les 19 fixtures communes. Sur Xiaomi 17, les actions du volet, la reconnexion, l’écran verrouillé et la fin naturelle ont été vérifiés. [Qualification](docs/m03-qualification.md) · [Synthèses](docs/proofs/m03/)
+- Preuves. 83 tests Web, 47 tests JVM M03 et 10 tests historiques. Parité sur les 19 fixtures communes. Sur Xiaomi 17, les actions du volet, la reconnexion, l’écran verrouillé et la fin naturelle ont été vérifiés. [Qualification](docs/m03-qualification.md) · [Synthèses](docs/proofs/m03/) · [CI Web et Android](https://github.com/am0nipro01/timer-sport/actions/runs/48851783960)
 - Verdict **PASS WITH RESERVATIONS**. Le comparatif CPU sur batterie, le maintien d’écran hors USB et les essais audio physiques complémentaires restent en recette M07.
 - Retour arrière par revert des changements M03. La référence antérieure est `e1929531d4c70f5eca7e7b781bd24a5fdedd0e0a`.
 

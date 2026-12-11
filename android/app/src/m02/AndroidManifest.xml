@@ -10,7 +10,8 @@
 
     <application android:label="@string/m02_label" tools:replace="android:label">
         <activity android:name=".MainActivity" tools:node="remove" />
-        <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+        <service android:name=".runtime.TimerService" tools:node="remove" />
+        <receiver android:name=".runtime.NotificationControl" tools:node="remove" />
 
         <activity
             android:name=".diagnostic.DiagnosticActivity"

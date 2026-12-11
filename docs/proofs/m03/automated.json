@@ -1,0 +1,73 @@
+{
+  "web_tests_passed": 83,
+  "kotlin_m03_tests_passed": 47,
+  "kotlin_m02_tests_passed": 10,
+  "fixtures_passed": 19,
+  "fixture_operations": 128,
+  "fixture_signals_compared": 88,
+  "invariants": {
+    "seed": "0x4d3031",
+    "configurations": 256,
+    "operations_after_start": 25344
+  },
+  "virtual_deadlines": {
+    "n": 206,
+    "min_ms": 0,
+    "median_ms": 0,
+    "p95_ms": 0,
+    "max_ms": 0
+  },
+  "apk": {
+    "debug": {
+      "package": "org.example.intervaltimer.dev",
+      "launcher": "org.example.intervaltimer.dev.MainActivity",
+      "android_permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.WAKE_LOCK",
+        "org.example.intervaltimer.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "exported_components": 1,
+      "diagnostic_kotlin": false,
+      "diagnostic_web": false,
+      "wav_identical_and_uncompressed": 7,
+      "identical_web_files": 12,
+      "size_bytes": 5226949,
+      "debug_signature_v2_verified": true
+    },
+    "release": {
+      "package": "org.example.intervaltimer.dev",
+      "launcher": "org.example.intervaltimer.dev.MainActivity",
+      "android_permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.WAKE_LOCK",
+        "org.example.intervaltimer.dev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "exported_components": 1,
+      "diagnostic_kotlin": false,
+      "diagnostic_web": false,
+      "wav_identical_and_uncompressed": 7,
+      "identical_web_files": 12
+    },
+    "m02": {
+      "package": "org.example.intervaltimer.dev.m02",
+      "launcher": "org.example.intervaltimer.dev.diagnostic.DiagnosticActivity",
+      "android_permissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.WAKE_LOCK",
+        "org.example.intervaltimer.dev.m02.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "exported_components": 1,
+      "diagnostic_kotlin": true,
+      "diagnostic_web": false,
+      "wav_identical_and_uncompressed": 7,
+      "identical_web_files": 12
+    }
+  },
+  "fixture_matches_m01": true
+}

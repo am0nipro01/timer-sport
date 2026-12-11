@@ -1,0 +1,10 @@
+{
+  "config": { "series": 60, "preparation_s": 3, "work_s": 1, "rest_s": 1 },
+  "capture": "Instantané analysé avant l’arrêt confirmé du parcours. Les lignes du début ont ensuite disparu du tampon Logcat.",
+  "conditions": "Xiaomi 17 au premier plan, sur USB, écran interactif, verrou CPU actif",
+  "natural_finish": false,
+  "transition_callback_ms": { "n": 31, "min": 0, "median": 0, "p95": 2, "max": 2 },
+  "transition_publication_ms": { "n": 31, "min": 1, "median": 1, "p95": 3, "max": 3 },
+  "max_model_drift_ms": 0,
+  "signals_missing_or_duplicate_in_this_prefix": null
+}

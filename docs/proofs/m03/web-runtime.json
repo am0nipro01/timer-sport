@@ -1,0 +1,17 @@
+{
+  "browser": "Chrome/159.0.8154.6",
+  "controls": [
+    "start",
+    "pause",
+    "skipPaused",
+    "resume",
+    "skip",
+    "stopCancel",
+    "confirmStop",
+    "finished"
+  ],
+  "offlineAfterPreload": true,
+  "audioSourceStartsDuringFinalScenario": 2,
+  "audioContextCloses": 3,
+  "exceptions": 0
+}

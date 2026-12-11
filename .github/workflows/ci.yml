@@ -1,4 +1,4 @@
-name: Web CI
+name: Web and Android CI
 
 on:
   push:
@@ -35,3 +35,33 @@ jobs:
         run: npm test
       - name: Build Web
         run: npm run build
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Verify Android SDK and Java
+        run: |
+          java -version
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/aapt2"
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build Web and sync Capacitor
+        run: npm run android:sync
+      - name: Test Kotlin and build the debug APK
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
+      - name: Run the preserved M02 prototype tests
+        working-directory: android
+        run: ./gradlew :app:testM02UnitTest --tests '*PrototypeTimelineTest' --console=plain

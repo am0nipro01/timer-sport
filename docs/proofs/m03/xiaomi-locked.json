@@ -1,0 +1,90 @@
+{
+  "config": {
+    "series": 2,
+    "preparation_s": 2,
+    "work_s": 4,
+    "rest_s": 3
+  },
+  "natural_finish": true,
+  "elapsed_at_confirmed_stop_ms": null,
+  "cpu_lock_option": true,
+  "notifications_enabled": true,
+  "transitions_expected": 4,
+  "transition_callback_ms": {
+    "n": 4,
+    "min": 0,
+    "median": 1.5,
+    "p95": 2,
+    "max": 2
+  },
+  "transition_publication_ms": {
+    "n": 4,
+    "min": 1,
+    "median": 2.5,
+    "p95": 5,
+    "max": 5
+  },
+  "locked_transition_publication_ms": {
+    "n": 3,
+    "min": 2,
+    "median": 3,
+    "p95": 5,
+    "max": 5
+  },
+  "max_model_drift_ms": 0,
+  "elapsed_minus_uptime_change_ms": 0,
+  "signal_delivery_ms": {
+    "n": 14,
+    "min": 0,
+    "median": 3.5,
+    "p95": 19,
+    "max": 19
+  },
+  "soundpool_call_ms": {
+    "n": 14,
+    "min": 1,
+    "median": 4.5,
+    "p95": 19,
+    "max": 19
+  },
+  "signals": {
+    "expected": 14,
+    "expected_through_observation": 14,
+    "delivered": 14,
+    "soundpool_accepted": 14,
+    "missing_deliveries": 0,
+    "missing_submissions": 0,
+    "unexpected_deliveries": 0,
+    "duplicate_deliveries": 0,
+    "duplicate_submissions": 0,
+    "expired": 0,
+    "other_discards": {}
+  },
+  "focus": {
+    "granted": 14,
+    "released": 14,
+    "lost": 0,
+    "refused": 0
+  },
+  "cpu_lock_ms": 13003,
+  "resources_released": true,
+  "audio_released": true,
+  "battery": [
+    {
+      "stage": "start",
+      "level_percent": 24,
+      "plugged": 2,
+      "temperature_c": 29.8,
+      "charge_uah": 1468000,
+      "power_saver": false
+    },
+    {
+      "stage": "release",
+      "level_percent": 24,
+      "plugged": 2,
+      "temperature_c": 29.8,
+      "charge_uah": 1468000,
+      "power_saver": false
+    }
+  ]
+}

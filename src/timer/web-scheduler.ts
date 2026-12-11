@@ -5,7 +5,7 @@ import type { MonotonicClock, TimerCommand, TimerUpdate } from "./timer.ts"
 import { webNowMs } from "./web-clock.ts"
 
 export type WebTimerObservation = Readonly<{
-  trigger: "command" | "timeout" | "visible"
+  trigger: "command" | "timeout" | "visible" | "snapshot"
   wakeAtMs: number | null
   callbackAtMs: number
   publishedAtMs: number
@@ -47,6 +47,11 @@ export class WebTimerScheduler {
 
   getSnapshot() {
     return this.#engine.getSnapshot()
+  }
+
+  refresh(): TimerUpdate {
+    if (this.#disposed) throw new Error("Planificateur fermé")
+    return this.#run("snapshot", null, () => this.#engine.refresh())
   }
 
   dispatch(command: TimerCommand): TimerUpdate {

@@ -14,6 +14,13 @@ android {
         targetSdk = rootProject.ext.targetSdkVersion
         versionCode = 1
         versionName = "0.0.0"
+        buildConfigField 'boolean', 'TIMER_CPU_LOCK', 'true'
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    sourceSets {
+        test.resources.srcDir rootProject.file('../test/fixtures')
     }
     androidResources {
         // Exclusions d'assets reprises du gabarit Web Capacitor.
@@ -21,12 +28,24 @@ android {
     }
     buildTypes {
         debug {
+            buildConfigField 'boolean', 'TIMER_CPU_LOCK', providers.gradleProperty('m03CpuLock')
+                .map { it.toBoolean().toString() }.getOrElse('true')
+        }
+        m02 {
+            initWith debug
             applicationIdSuffix = '.m02'
+            matchingFallbacks = ['debug']
         }
         release {
             minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().withBuildType('m02')) { variant ->
+        variant.enableUnitTest = true
     }
 }
 
@@ -36,6 +55,7 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:${rootProject.ext.junitVersion}"
+    testImplementation "org.json:json:20260814"
 }
 
 apply from: 'capacitor.build.gradle'

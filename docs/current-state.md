@@ -3,9 +3,9 @@
 ## Stade et preuves
 
 - **M00 PASS, M00-GIT PASS.** Socle React/Vite et activité Kotlin Capacitor compilés sur Ubuntu WSL2. `main` suit `origin/main` sur le dépôt GitHub public. Le commit de référence M00 est `f16eedf8f58e97176b0b31582753ea5a6103918b`. [Dépôt GitHub](https://github.com/am0nipro01/timer-sport) · [Qualification M00](m00-qualification.md)
-- **M01 vérifié localement.** Contrat temporel v1, moteur TypeScript et horloge Web, fixtures Kotlin/TypeScript et workflow de CI. Exécution distante à vérifier sur `main` avant le verdict. [Contrat M01](m01-contrat-temporel.md) · [Preuves de qualification](m01-qualification.md)
+- **M01 PASS.** Contrat temporel v1, moteur TypeScript et horloge Web, fixtures JSON communes et workflow de CI. Le commit du moteur `984669e0c537335a0d7bb58b25af0be6ba56acfa` a passé Web CI sur `main`. [Contrat M01](m01-contrat-temporel.md) · [Qualification](m01-qualification.md) · [Résultat GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/runs/48698176848)
 - **Web.** Installation depuis le lockfile, typecheck, lint, 58/58 tests, build et exécution Chromium réussis. Les 7 fichiers de `dist/` correspondent octet pour octet à ceux du commit M00 reconstruit.
-- **Android.** Capacitor sync et `:app:assembleDebug` réussis. APK debug signé v2, `org.example.intervaltimer.dev`, API minimale 26, cible 37, assets Web vérifiés. Démarrage Android non vérifié. ADB sans appareil et AVD logiciel arrêté pendant le démarrage. La recette physique Android doit être planifiée pour M02 et reste obligatoire avant livraison définitive.
+- **Android.** Capacitor sync et `:app:assembleDebug` réussis à nouveau. APK debug signé v2, `org.example.intervaltimer.dev`, API minimale 26, cible 37, assets Web vérifiés. Lors de M00, aucun appareil ADB n'était disponible et l'AVD logiciel s'est arrêté pendant le démarrage. La recette physique Android doit être planifiée pour M02 et reste obligatoire avant livraison définitive.
 - **Mesures M01.** 19 scénarios JSON, 128 opérations, 256 séquences d'invariants. Écart de modèle nul sur 206 échéances virtuelles et 53/53 signaux sémantiques nominaux sans manque ni doublon. Un essai Chromium headless de 4 s relève un maximum de 2 ms sur quatre callbacks. Latence audible, précision Android, consommation, veille, Bluetooth et recette PWA/iPhone restent à qualifier. [Qualification M01](m01-qualification.md)
 
 ## Choix techniques du 11/12/2026
@@ -18,4 +18,4 @@
 
 ## Prochaine action
 
-Vérifier la fin de Web CI sur le commit livré de `main`. Le critère de clôture est une exécution distante réussie et un HEAD identique localement et sur GitHub.
+En M02, qualifier le prototype audio et le comportement Android au premier plan, en arrière-plan et écran verrouillé. Le point de sortie est un relevé des événements, des latences et des effets du focus et de l'énergie dans les conditions d'essai documentées, avec les limites d'appareil explicites. [Recette M02](roadmap.md)

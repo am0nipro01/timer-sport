@@ -1,6 +1,6 @@
 # Qualification M01 — 11 décembre 2026
 
-Branche de référence `main`, M00 `f16eedf8f58e97176b0b31582753ea5a6103918b`. La recette locale M01 est réussie. La clôture dépend de l'exécution distante décrite plus bas.
+Verdict **PASS M01** sur `main`. Référence M00 `f16eedf8f58e97176b0b31582753ea5a6103918b`. La mission M01 tranche les bornes, le saut et les phases courtes que la spécification initiale laissait ouverts. [Mission](../missions/M01.md) · [Contrat v1](m01-contrat-temporel.md)
 
 ## Environnement et contrôles
 
@@ -51,4 +51,4 @@ Les résultats Chromium décrivent un seul cycle. La suspension de page, Safari/
 
 L'installation et les contrôles Web sont définis par le [workflow Web CI](../.github/workflows/ci.yml) pour `push` et `pull_request` sur `main`. Il vérifie Node et npm, puis lance `npm ci`, typecheck, lint, tests et build avec la permission `contents: read`. Les deux actions officielles sont verrouillées à leur SHA de publication. [Checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) · [Setup Node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0)
 
-L'exécution distante sera contrôlée sur `main` après publication. [Exécutions Web CI](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml)
+Le push de `984669e0c537335a0d7bb58b25af0be6ba56acfa` sur `main` a déclenché Web CI le 11 décembre 2026 à 03 h 26 (Europe/Paris). GitHub rapporte `completed/success` pour le run 48698176848 et le job `web`. Les étapes de vérification des versions, d'installation, de typecheck, de lint, de tests et de build ont toutes réussi. Le HEAD publié a été contrôlé par `git ls-remote`. [Commit du moteur](https://github.com/am0nipro01/timer-sport/commit/984669e0c537335a0d7bb58b25af0be6ba56acfa) · [Résultat GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/runs/48698176848)

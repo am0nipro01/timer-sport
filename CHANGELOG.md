@@ -5,8 +5,8 @@
 - Objectif. Qualifier les transitions et signaux du minuteur Web et fournir des scénarios réutilisables par Kotlin.
 - Moteur TypeScript à horloge monotone injectée, plan immuable, progression et commandes arbitrées par séance, phase et échéance. Signaux sémantiques ordonnés et rejet des signaux expirés. Fixtures JSON v1, tests déterministes et CI Web. [Contrat](docs/m01-contrat-temporel.md)
 - Preuves locales. 58/58 tests, aucun écart sur 206 échéances virtuelles, 53/53 signaux nominaux, build Web identique à M00 et APK debug reconstruit. [Qualification](docs/m01-qualification.md)
-- Recette locale réussie. Verdict M01 après contrôle de la CI distante.
-- Retour arrière. Revert du commit M01 si nécessaire. Le socle comparé est `f16eedf8f58e97176b0b31582753ea5a6103918b`.
+- Verdict **PASS M01**. Web CI a terminé avec succès sur `main` pour le commit `984669e0c537335a0d7bb58b25af0be6ba56acfa`. [Exécution GitHub Actions](https://github.com/am0nipro01/timer-sport/actions/runs/48698176848)
+- Retour arrière par revert des commits M01 si nécessaire. Le socle comparé est `f16eedf8f58e97176b0b31582753ea5a6103918b`.
 
 ## 2026-12-11 — M00, socle local
 

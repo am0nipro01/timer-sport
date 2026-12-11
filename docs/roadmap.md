@@ -1,6 +1,6 @@
 # Architecture proposée, jalons et qualification
 
-Ce document contient des recommandations GUIDE, non des décisions humaines supplémentaires. M00 doit vérifier leur faisabilité et inscrire les décisions réversibles retenues dans `current-state.md`. Aucun jalon exécuté à ce jour.
+Ce document contient des recommandations GUIDE, non des décisions humaines supplémentaires. Le suivi des jalons exécutés et les choix techniques constatés figurent dans [l’état courant](current-state.md).
 
 ## Architecture cible
 Projet Vite React/TS unique, UI/stockage/préférences partagés. Isoler modules de domaine (configuration, plan des phases, états et événements), adaptateurs minuteur, audio, persistance, wake lock et interface. Une autorité par séance : moteur TS sur Web, moteur Kotlin dans un service Android natif, piloté via plugin Capacitor. Le WebView reflète les snapshots natifs et envoie les commandes ; il ne joue pas les sons et ne lance pas un second moteur sur Android. Partager des fixtures de conformité JSON ou équivalent entre moteurs, pas une couche d'abstraction générique inutile. Prévoir identifiant de séance, séquence/version d'état, commandes idempotentes, lecture d'un snapshot au retour, rejet des événements périmés et transitions atomiques. Pas de framework multi-agent ou de monorepo complexe.
@@ -54,4 +54,4 @@ Garde-fous : zéro dépendance réseau indispensable, absence de ressources acti
 - MDN Wake Lock : https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API — perte et réacquisition liées à visibilité/plateforme.
 - MDN autoplay : https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay — restrictions audio navigateur.
 
-M00 doit vérifier sources officielles pour versions, compatibilités et permissions ciblées ; aucune version exacte ni garantie matérielle n'est établie ici.
+Les versions retenues, les vérifications M00 et leurs limites figurent dans [l’état courant](current-state.md).

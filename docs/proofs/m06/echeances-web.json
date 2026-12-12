@@ -1,0 +1,626 @@
+{
+  "before": [
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "hidden",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.4,
+        "median": 2.05,
+        "p95": 2.5,
+        "max": 2.5
+      },
+      "lastTransitionErrorMs": 2.1,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.4,
+          "median": 0.9,
+          "p95": 1.4,
+          "max": 1.4
+        }
+      },
+      "visibility": [
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "commits": 174,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "load",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 2,
+        "median": 2.35,
+        "p95": 2.4,
+        "max": 2.4
+      },
+      "lastTransitionErrorMs": 2.4,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.2,
+          "median": 0.8,
+          "p95": 1.3,
+          "max": 1.3
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 232,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "long",
+      "repeat": 1,
+      "plan": {
+        "series": 8,
+        "work": 180,
+        "rest": 60
+      },
+      "totalMs": 1865000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 16,
+      "transitionMs": {
+        "n": 16,
+        "min": 1.3,
+        "median": 2.35,
+        "p95": 3.7,
+        "max": 3.7
+      },
+      "lastTransitionErrorMs": 2.5,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 1865000,
+      "audio": {
+        "expected": 64,
+        "submitted": 64,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 64,
+          "min": 0.3,
+          "median": 0.9,
+          "p95": 1.4,
+          "max": 2.1
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 18725,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.4,
+        "median": 1.85,
+        "p95": 2.8,
+        "max": 2.8
+      },
+      "lastTransitionErrorMs": 2.8,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.4,
+          "median": 0.8,
+          "p95": 1.5,
+          "max": 1.5
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 232,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 2,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.6,
+        "median": 2.1,
+        "p95": 4,
+        "max": 4
+      },
+      "lastTransitionErrorMs": 3.6,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.5,
+          "median": 1,
+          "p95": 1.9,
+          "max": 1.9
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 224,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 3,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.6,
+        "median": 2.35,
+        "p95": 2.7,
+        "max": 2.7
+      },
+      "lastTransitionErrorMs": 2.1,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.5,
+          "median": 1,
+          "p95": 1.6,
+          "max": 1.6
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 224,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "stall",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.3,
+        "median": 1.95,
+        "p95": 452.8,
+        "max": 452.8
+      },
+      "lastTransitionErrorMs": 2,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 16,
+        "sameSequence": false,
+        "omitted": 1,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 16,
+          "min": 0.4,
+          "median": 0.8,
+          "p95": 1.2,
+          "max": 1.2
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 228,
+      "exceptions": 0
+    }
+  ],
+  "after": [
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "hidden",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.6,
+        "median": 2.1,
+        "p95": 2.3,
+        "max": 2.3
+      },
+      "lastTransitionErrorMs": 2.3,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.4,
+          "median": 0.8,
+          "p95": 1.2,
+          "max": 1.2
+        }
+      },
+      "visibility": [
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "commits": 173,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "load",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.7,
+        "median": 2.1,
+        "p95": 2.5,
+        "max": 2.5
+      },
+      "lastTransitionErrorMs": 2,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.2,
+          "median": 0.7,
+          "p95": 1.3,
+          "max": 1.3
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 233,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "long",
+      "repeat": 1,
+      "plan": {
+        "series": 8,
+        "work": 180,
+        "rest": 60
+      },
+      "totalMs": 1865000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 16,
+      "transitionMs": {
+        "n": 16,
+        "min": 1.4,
+        "median": 2.35,
+        "p95": 3.5,
+        "max": 3.5
+      },
+      "lastTransitionErrorMs": 3.5,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 1865000,
+      "audio": {
+        "expected": 64,
+        "submitted": 64,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 64,
+          "min": 0.2,
+          "median": 0.9,
+          "p95": 1.3,
+          "max": 2.3
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 18725,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 2,
+        "median": 2.45,
+        "p95": 3.8,
+        "max": 3.8
+      },
+      "lastTransitionErrorMs": 3.8,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.3,
+          "median": 0.9,
+          "p95": 1.6,
+          "max": 1.6
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 231,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 2,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.7,
+        "median": 2.2,
+        "p95": 3.2,
+        "max": 3.2
+      },
+      "lastTransitionErrorMs": 1.9,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.3,
+          "median": 0.8,
+          "p95": 1.3,
+          "max": 1.3
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 224,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "short",
+      "repeat": 3,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.5,
+        "median": 1.8,
+        "p95": 2.2,
+        "max": 2.2
+      },
+      "lastTransitionErrorMs": 2.2,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 17,
+        "sameSequence": true,
+        "omitted": 0,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 17,
+          "min": 0.4,
+          "median": 0.9,
+          "p95": 1.6,
+          "max": 1.6
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 224,
+      "exceptions": 0
+    },
+    {
+      "browser": "159.0.8154.6",
+      "scenario": "stall",
+      "repeat": 1,
+      "plan": {
+        "series": 3,
+        "work": 3,
+        "rest": 2
+      },
+      "totalMs": 18000,
+      "offline": true,
+      "observation": "React commit consuming the authority snapshot and Web Audio source.start returns",
+      "transitions": 6,
+      "transitionMs": {
+        "n": 6,
+        "min": 1.3,
+        "median": 1.85,
+        "p95": 452.1,
+        "max": 452.1
+      },
+      "lastTransitionErrorMs": 1.9,
+      "deadlineDriftMs": 0,
+      "modelElapsedMs": 18000,
+      "audio": {
+        "expected": 17,
+        "submitted": 16,
+        "sameSequence": false,
+        "omitted": 1,
+        "duplicate": 0,
+        "unmatched": 0,
+        "lagMs": {
+          "n": 16,
+          "min": 0.3,
+          "median": 0.9,
+          "p95": 1.3,
+          "max": 1.3
+        }
+      },
+      "visibility": [
+        "visible"
+      ],
+      "commits": 227,
+      "exceptions": 0
+    }
+  ]
+}

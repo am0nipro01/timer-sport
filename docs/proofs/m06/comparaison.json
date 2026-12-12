@@ -1,0 +1,864 @@
+{
+  "browser": "159.0.8154.6",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "images": {
+    "1440-configuration-claire": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-configuration-sombre": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-derniere-serie": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-duration-picker": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-effort-5-sur-8": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-fin": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-parametres": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-pause": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-preparation": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-programmes": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "1440-repos": {
+      "size": [
+        1440,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-chronometre-long": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-configuration-claire": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-configuration-sombre": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-derniere-serie": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-duration-picker": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-effort-5-sur-8": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 7,
+      "bounds": [
+        191,
+        50,
+        192,
+        57
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-fin": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-parametres": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-pause": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 7,
+      "bounds": [
+        191,
+        50,
+        192,
+        57
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-preparation": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-programmes": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "320-repos": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 162,
+      "bounds": [
+        0,
+        727,
+        320,
+        749
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": false,
+      "horizontalOverflow": false
+    },
+    "320-texte-200-pourcent": {
+      "size": [
+        320,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-configuration-claire": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-configuration-sombre": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-derniere-serie": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-duration-picker": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-effort-5-sur-8": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 2,
+      "bounds": [
+        213,
+        51,
+        214,
+        53
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-fin": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-parametres": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-pause": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 2,
+      "bounds": [
+        213,
+        51,
+        214,
+        53
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-preparation": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-programmes": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "360-repos": {
+      "size": [
+        360,
+        844
+      ],
+      "changedPixels": 3,
+      "bounds": [
+        340,
+        737,
+        343,
+        738
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-configuration-claire": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-configuration-sombre": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-derniere-serie": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-duration-picker": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-effort-5-sur-8": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-fin": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-parametres": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-pause": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-preparation": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-programmes": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "390-repos": {
+      "size": [
+        390,
+        844
+      ],
+      "changedPixels": 182,
+      "bounds": [
+        0,
+        727,
+        390,
+        747
+      ],
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": false,
+      "horizontalOverflow": false
+    },
+    "430-configuration-claire": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-configuration-sombre": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-derniere-serie": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-duration-picker": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-effort-5-sur-8": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-fin": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-parametres": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-pause": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-preparation": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-programmes": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "430-repos": {
+      "size": [
+        430,
+        844
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-configuration-claire": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-configuration-sombre": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-derniere-serie": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-duration-picker": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-effort-5-sur-8": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-fin": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-parametres": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-pause": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-preparation": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-programmes": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    },
+    "768-repos": {
+      "size": [
+        768,
+        900
+      ],
+      "changedPixels": 0,
+      "bounds": null,
+      "geometryEqual": true,
+      "paletteEqual": true,
+      "svgPathsEqual": true,
+      "horizontalOverflow": false
+    }
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "avd": {
+    "before": {
+      "target": "emulator",
+      "android": "16",
+      "api": 36,
+      "webView": "133.0.6943.137",
+      "widthHeight": "1080x2400",
+      "dpi": 420,
+      "css": {
+        "viewport": [
+          412,
+          842
+        ],
+        "dpr": 2.625
+      },
+      "lowPower": "0",
+      "airplane": "enabled",
+      "batteryPct": 100,
+      "batteryTempC": 25,
+      "thermalStatus": 0,
+      "starts": [
+        {
+          "label": "configuration existante 1",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 78,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "configuration existante 2",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 90,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "séance contrôlée",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 83,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "label": "préparation",
+          "intervals": 104,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "p99Ms": 33.4,
+          "maxMs": 33.4,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "effort 1/2",
+          "intervals": 68,
+          "medianMs": 33.2,
+          "p95Ms": 49.9,
+          "p99Ms": 50.1,
+          "maxMs": 50.1,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "repos",
+          "intervals": 61,
+          "medianMs": 33.3,
+          "p95Ms": 50,
+          "p99Ms": 66.7,
+          "maxMs": 66.7,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "dernier effort stabilisé",
+          "intervals": 101,
+          "medianMs": 16.7,
+          "p95Ms": 33.3,
+          "p99Ms": 33.4,
+          "maxMs": 33.4,
+          "displayModesHz": [
+            60.000004
+          ]
+        }
+      ],
+      "background": {
+        "hidden": "hidden",
+        "sameSession": true
+      },
+      "nativeAuthority": true,
+      "controlFlow": {
+        "pause": true,
+        "skipWhilePaused": true,
+        "resume": true,
+        "canceledStop": true,
+        "naturalFinish": true,
+        "confirmedStop": true
+      },
+      "isolation": {
+        "workers": 0,
+        "wakeRequests": 0,
+        "webAudio": 0,
+        "webModulesAndWav": 0
+      },
+      "settingsAndProgramCountPreserved": true
+    },
+    "after": {
+      "target": "emulator",
+      "android": "16",
+      "api": 36,
+      "webView": "133.0.6943.137",
+      "widthHeight": "1080x2400",
+      "dpi": 420,
+      "css": {
+        "viewport": [
+          412,
+          842
+        ],
+        "dpr": 2.625
+      },
+      "lowPower": "0",
+      "airplane": "enabled",
+      "batteryPct": 100,
+      "batteryTempC": 25,
+      "thermalStatus": 0,
+      "starts": [
+        {
+          "label": "configuration existante 1",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 71,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "configuration existante 2",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 78,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "séance contrôlée",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 90,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "label": "préparation",
+          "intervals": 104,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "p99Ms": 33.4,
+          "maxMs": 50.1,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "effort 1/2",
+          "intervals": 75,
+          "medianMs": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 50,
+          "maxMs": 50,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "repos",
+          "intervals": 71,
+          "medianMs": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 50.1,
+          "maxMs": 50.1,
+          "displayModesHz": [
+            60.000004
+          ]
+        },
+        {
+          "label": "dernier effort stabilisé",
+          "intervals": 98,
+          "medianMs": 16.7,
+          "p95Ms": 33.4,
+          "p99Ms": 33.4,
+          "maxMs": 33.4,
+          "displayModesHz": [
+            60.000004
+          ]
+        }
+      ],
+      "background": {
+        "hidden": "hidden",
+        "sameSession": true
+      },
+      "nativeAuthority": true,
+      "controlFlow": {
+        "pause": true,
+        "skipWhilePaused": true,
+        "resume": true,
+        "canceledStop": true,
+        "naturalFinish": true,
+        "confirmedStop": true
+      },
+      "isolation": {
+        "workers": 0,
+        "wakeRequests": 0,
+        "webAudio": 0,
+        "webModulesAndWav": 0
+      },
+      "settingsAndProgramCountPreserved": true
+    }
+  },
+  "xiaomi": {
+    "before": {
+      "target": "device",
+      "android": "17",
+      "api": 37,
+      "hyperOS": "OS3.0.335.0.XPCEUXM",
+      "webView": "158.0.8127.92",
+      "widthHeight": "1220x2656",
+      "dpi": 520,
+      "css": {
+        "viewport": [
+          375,
+          817
+        ],
+        "dpr": 3.25
+      },
+      "lowPower": "0",
+      "airplane": "disabled",
+      "batteryPct": 86,
+      "batteryTempC": 29.1,
+      "thermalStatus": 0,
+      "starts": [
+        {
+          "label": "configuration existante 1",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 71,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "configuration existante 2",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 69,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "séance contrôlée",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 70,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "label": "préparation",
+          "intervals": 190,
+          "medianMs": 8.3,
+          "p95Ms": 16.7,
+          "p99Ms": 16.7,
+          "maxMs": 16.7,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "effort 1/2",
+          "intervals": 109,
+          "medianMs": 16.6,
+          "p95Ms": 16.7,
+          "p99Ms": 16.7,
+          "maxMs": 16.7,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "repos",
+          "intervals": 217,
+          "medianMs": 8.3,
+          "p95Ms": 8.4,
+          "p99Ms": 8.4,
+          "maxMs": 8.4,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "dernier effort stabilisé",
+          "intervals": 173,
+          "medianMs": 8.3,
+          "p95Ms": 16.7,
+          "p99Ms": 16.7,
+          "maxMs": 16.7,
+          "displayModesHz": [
+            120.00001
+          ]
+        }
+      ],
+      "background": {
+        "hidden": "hidden",
+        "sameSession": true
+      },
+      "nativeAuthority": true,
+      "controlFlow": {
+        "pause": true,
+        "skipWhilePaused": true,
+        "resume": true,
+        "canceledStop": true,
+        "naturalFinish": true,
+        "confirmedStop": true
+      },
+      "isolation": {
+        "workers": 0,
+        "wakeRequests": 0,
+        "webAudio": 0,
+        "webModulesAndWav": 0
+      },
+      "settingsAndProgramCountPreserved": true
+    },
+    "after": {
+      "target": "device",
+      "android": "17",
+      "api": 37,
+      "hyperOS": "OS3.0.335.0.XPCEUXM",
+      "webView": "158.0.8127.92",
+      "widthHeight": "1220x2656",
+      "dpi": 520,
+      "css": {
+        "viewport": [
+          375,
+          817
+        ],
+        "dpr": 3.25
+      },
+      "lowPower": "0",
+      "airplane": "disabled",
+      "batteryPct": 85,
+      "batteryTempC": 30.1,
+      "thermalStatus": 0,
+      "starts": [
+        {
+          "label": "configuration existante 1",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 69,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "configuration existante 2",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 69,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        },
+        {
+          "label": "séance contrôlée",
+          "matched": true,
+          "hasFocus": true,
+          "enabled": true,
+          "injectionMs": 71,
+          "accepted": true,
+          "newNativeSession": true,
+          "delivered": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer": "touch",
+              "onStart": true
+            }
+          ]
+        }
+      ],
+      "cadence": [
+        {
+          "label": "préparation",
+          "intervals": 190,
+          "medianMs": 8.3,
+          "p95Ms": 16.7,
+          "p99Ms": 16.7,
+          "maxMs": 16.8,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "effort 1/2",
+          "intervals": 109,
+          "medianMs": 16.6,
+          "p95Ms": 16.7,
+          "p99Ms": 16.7,
+          "maxMs": 16.8,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "repos",
+          "intervals": 217,
+          "medianMs": 8.3,
+          "p95Ms": 8.4,
+          "p99Ms": 8.4,
+          "maxMs": 8.5,
+          "displayModesHz": [
+            120.00001
+          ]
+        },
+        {
+          "label": "dernier effort stabilisé",
+          "intervals": 173,
+          "medianMs": 8.3,
+          "p95Ms": 16.7,
+          "p99Ms": 16.8,
+          "maxMs": 16.8,
+          "displayModesHz": [
+            120.00001
+          ]
+        }
+      ],
+      "background": {
+        "hidden": "hidden",
+        "sameSession": true
+      },
+      "nativeAuthority": true,
+      "controlFlow": {
+        "pause": true,
+        "skipWhilePaused": true,
+        "resume": true,
+        "canceledStop": true,
+        "naturalFinish": true,
+        "confirmedStop": true
+      },
+      "isolation": {
+        "workers": 0,
+        "wakeRequests": 0,
+        "webAudio": 0,
+        "webModulesAndWav": 0
+      },
+      "settingsAndProgramCountPreserved": true
+    }
+  },
+  "nativeTimingXiaomiInOrder": [
+    {
+      "captureIncludesStart": false,
+      "deadlineOffsetsMs": [
+        0,
+        12119
+      ],
+      "states": [
+        "rest",
+        "finished"
+      ],
+      "deadlineToCallbackMs": {
+        "n": 2,
+        "min": 0,
+        "median": 0.5,
+        "p95": 1,
+        "max": 1
+      },
+      "deadlineToPublishMs": {
+        "n": 2,
+        "min": 0,
+        "median": 0.5,
+        "p95": 1,
+        "max": 1
+      },
+      "cuesDelivered": 10,
+      "soundPoolAccepted": 10,
+      "missingAtReader": 0,
+      "duplicateAccepted": 0,
+      "allInOrder": true,
+      "fromRest": {
+        "cuesDelivered": 7,
+        "soundPoolAccepted": 7,
+        "allInOrder": true,
+        "finalDeadlineErrorMs": 0
+      },
+      "lateOrInvalidDiscarded": 0
+    },
+    {
+      "captureIncludesStart": true,
+      "deadlineOffsetsMs": [
+        0,
+        9000,
+        21126
+      ],
+      "states": [
+        "work",
+        "rest",
+        "finished"
+      ],
+      "deadlineToCallbackMs": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "p95": 2,
+        "max": 2
+      },
+      "deadlineToPublishMs": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "p95": 2,
+        "max": 2
+      },
+      "cuesDelivered": 14,
+      "soundPoolAccepted": 14,
+      "missingAtReader": 0,
+      "duplicateAccepted": 0,
+      "allInOrder": true,
+      "fromRest": {
+        "cuesDelivered": 7,
+        "soundPoolAccepted": 7,
+        "allInOrder": true,
+        "finalDeadlineErrorMs": 0
+      },
+      "lateOrInvalidDiscarded": 0
+    }
+  ]
+}

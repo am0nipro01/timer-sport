@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — M06, arrêt de l’animation de la vague stabilisée
+
+- Au palier final, Motion désabonne le rappel d’animation une fois le niveau et la couleur stabilisés. Le profil de production Chromium passe de 132 à zéro rappel par fenêtre de 2,2 s, avec un temps médian du thread principal de 77,7 puis 24,5 ms. L’optimisation conserve la géométrie, les couleurs et les échéances. [Mesures](docs/m06-performance.md) · [Captures comparées](docs/proofs/m06/captures/)
+- Verdict **PASS WITH RESERVATIONS**. 90 tests Node, 26 parcours Chromium locaux, 21 hébergés M05 et 59 tests JVM. Régression PWA A → B → A qualifiée avec les deux builds réels, plus les recettes AVD et Xiaomi 17. Cadence adaptative du Xiaomi observée, toucher manuel et énergie sur batterie ouverts. Le Worker public sert le SHA M05 `6a4c9101321238e72d61d53d79dc65aad05493bd`. [Qualification](docs/m06-qualification.md) · [Preuves](docs/proofs/m06/)
+- Retour du code par `git revert 7a1dccdc5821df99b6393cd92f69215a851802ef`, puis reconstruction et vérification du précache. Référence Git `ef0449ead609d3649c84b25b20a5d52e2c672ac0`. [Procédure Web](docs/m05-deploiement.md#retour-arrière)
+
 ## 2026-12-12 — M05, PWA et Cloudflare Workers
 
 - La PWA JHL ajoute un précache de production vérifié par empreinte, l’installation compatible, le statut hors ligne et la mise à jour sans interruption de séance. Le Wake Lock Web suit les états du moteur et la visibilité. Le porteur a approuvé le design M04-BIS et autorisé la publication Web sur Workers Free.

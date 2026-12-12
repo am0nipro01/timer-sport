@@ -62,3 +62,4 @@ L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk
 
 - [État courant](docs/current-state.md), [jalons](docs/roadmap.md), [mission M04-BIS](missions/M04-BIS.md) et [journal](CHANGELOG.md).
 - [Contrat temporel v1](docs/m01-contrat-temporel.md), [contrat du bridge](docs/m03-contrat-bridge.md) et [direction artistique](docs/design-direction.md).
+- [Qualification M06](docs/m06-qualification.md), [mesures de performance](docs/m06-performance.md) et [comparaisons visuelles](docs/proofs/m06/).

@@ -1,0 +1,1776 @@
+{
+  "before": {
+    "browser": "159.0.8154.6",
+    "cycles": 12,
+    "heap": [
+      {
+        "label": "première ouverture",
+        "usedSize": 4063532,
+        "totalSize": 5292032,
+        "documents": 1,
+        "nodes": 131,
+        "jsEventListeners": 192,
+        "resources": {
+          "audioOpened": 0,
+          "audioClosed": 0,
+          "resizeObserved": 0,
+          "resizeDisconnected": 0,
+          "portsOpened": 0,
+          "portsClosed": 0,
+          "wakeAcquired": 0,
+          "wakeReleased": 0,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 1",
+        "usedSize": 6722512,
+        "totalSize": 7196672,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 1,
+          "audioClosed": 1,
+          "resizeObserved": 1,
+          "resizeDisconnected": 1,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 1,
+          "wakeReleased": 1,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 2",
+        "usedSize": 6999672,
+        "totalSize": 7720960,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 3,
+          "audioClosed": 3,
+          "resizeObserved": 2,
+          "resizeDisconnected": 2,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 3,
+          "wakeReleased": 3,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 3",
+        "usedSize": 7262168,
+        "totalSize": 7720960,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 4,
+          "audioClosed": 4,
+          "resizeObserved": 3,
+          "resizeDisconnected": 3,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 4,
+          "wakeReleased": 4,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 4",
+        "usedSize": 7384392,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 6,
+          "audioClosed": 6,
+          "resizeObserved": 4,
+          "resizeDisconnected": 4,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 6,
+          "wakeReleased": 6,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 5",
+        "usedSize": 7527460,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 7,
+          "audioClosed": 7,
+          "resizeObserved": 5,
+          "resizeDisconnected": 5,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 7,
+          "wakeReleased": 7,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 6",
+        "usedSize": 7586632,
+        "totalSize": 7983104,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 9,
+          "audioClosed": 9,
+          "resizeObserved": 6,
+          "resizeDisconnected": 6,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 9,
+          "wakeReleased": 9,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 7",
+        "usedSize": 7695160,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 10,
+          "audioClosed": 10,
+          "resizeObserved": 7,
+          "resizeDisconnected": 7,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 10,
+          "wakeReleased": 10,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 8",
+        "usedSize": 7722056,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 12,
+          "audioClosed": 12,
+          "resizeObserved": 8,
+          "resizeDisconnected": 8,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 12,
+          "wakeReleased": 12,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 9",
+        "usedSize": 7811948,
+        "totalSize": 8507392,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 13,
+          "audioClosed": 13,
+          "resizeObserved": 9,
+          "resizeDisconnected": 9,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 13,
+          "wakeReleased": 13,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 10",
+        "usedSize": 7814520,
+        "totalSize": 8507392,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 15,
+          "audioClosed": 15,
+          "resizeObserved": 10,
+          "resizeDisconnected": 10,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 15,
+          "wakeReleased": 15,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 11",
+        "usedSize": 7905568,
+        "totalSize": 8769536,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 16,
+          "audioClosed": 16,
+          "resizeObserved": 11,
+          "resizeDisconnected": 11,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 16,
+          "wakeReleased": 16,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 12",
+        "usedSize": 7902244,
+        "totalSize": 8769536,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 18,
+          "audioClosed": 18,
+          "resizeObserved": 12,
+          "resizeDisconnected": 12,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 18,
+          "wakeReleased": 18,
+          "wakeRejected": 0
+        }
+      }
+    ],
+    "clicks": {
+      "programmes": {
+        "n": 12,
+        "min": 14.3,
+        "median": 14.9,
+        "p95": 17.8,
+        "max": 17.8
+      },
+      "paramètres": {
+        "n": 12,
+        "min": 13.2,
+        "median": 14.1,
+        "p95": 15.1,
+        "max": 15.1
+      },
+      "minuteur": {
+        "n": 12,
+        "min": 13.1,
+        "median": 13.95,
+        "p95": 15.6,
+        "max": 15.6
+      },
+      "ouvrir durée": {
+        "n": 12,
+        "min": 11.5,
+        "median": 13.75,
+        "p95": 14.8,
+        "max": 14.8
+      },
+      "valider durée": {
+        "n": 12,
+        "min": 13.5,
+        "median": 14.2,
+        "p95": 14.6,
+        "max": 14.6
+      },
+      "ajouter une série": {
+        "n": 12,
+        "min": 13,
+        "median": 14.5,
+        "p95": 14.9,
+        "max": 14.9
+      },
+      "retirer une série": {
+        "n": 12,
+        "min": 13.3,
+        "median": 14.4,
+        "p95": 15.1,
+        "max": 15.1
+      },
+      "démarrer": {
+        "n": 12,
+        "min": 12.8,
+        "median": 13.7,
+        "p95": 63.9,
+        "max": 63.9
+      },
+      "premier effort": {
+        "n": 12,
+        "min": 13.7,
+        "median": 14.25,
+        "p95": 15.5,
+        "max": 15.5
+      },
+      "arrêter": {
+        "n": 6,
+        "min": 12.9,
+        "median": 13.5,
+        "p95": 14.4,
+        "max": 14.4
+      },
+      "annuler arrêt": {
+        "n": 6,
+        "min": 12.6,
+        "median": 13.7,
+        "p95": 14.2,
+        "max": 14.2
+      },
+      "confirmer arrêt": {
+        "n": 6,
+        "min": 12.4,
+        "median": 13.7,
+        "p95": 14.1,
+        "max": 14.1
+      },
+      "pause": {
+        "n": 6,
+        "min": 12.3,
+        "median": 13.25,
+        "p95": 13.8,
+        "max": 13.8
+      },
+      "reprendre": {
+        "n": 6,
+        "min": 12.4,
+        "median": 13.3,
+        "p95": 14.3,
+        "max": 14.3
+      },
+      "passage manuel": {
+        "n": 6,
+        "min": 13.8,
+        "median": 14.75,
+        "p95": 15.4,
+        "max": 15.4
+      }
+    },
+    "extendedRun": {
+      "cycles": 24,
+      "heap": [
+        {
+          "label": "première ouverture",
+          "usedSize": 4068804,
+          "totalSize": 4767744,
+          "documents": 1,
+          "nodes": 131,
+          "jsEventListeners": 192,
+          "resources": {
+            "audioOpened": 0,
+            "audioClosed": 0,
+            "resizeObserved": 0,
+            "resizeDisconnected": 0,
+            "portsOpened": 0,
+            "portsClosed": 0,
+            "wakeAcquired": 0,
+            "wakeReleased": 0,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 1",
+          "usedSize": 6728484,
+          "totalSize": 7458816,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 1,
+            "audioClosed": 1,
+            "resizeObserved": 1,
+            "resizeDisconnected": 1,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 1,
+            "wakeReleased": 1,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 2",
+          "usedSize": 6995336,
+          "totalSize": 7720960,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 3,
+            "audioClosed": 3,
+            "resizeObserved": 2,
+            "resizeDisconnected": 2,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 3,
+            "wakeReleased": 3,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 3",
+          "usedSize": 7251264,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 4,
+            "audioClosed": 4,
+            "resizeObserved": 3,
+            "resizeDisconnected": 3,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 4,
+            "wakeReleased": 4,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 4",
+          "usedSize": 7393260,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 6,
+            "audioClosed": 6,
+            "resizeObserved": 4,
+            "resizeDisconnected": 4,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 6,
+            "wakeReleased": 6,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 5",
+          "usedSize": 7521432,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 7,
+            "audioClosed": 7,
+            "resizeObserved": 5,
+            "resizeDisconnected": 5,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 7,
+            "wakeReleased": 7,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 6",
+          "usedSize": 7580416,
+          "totalSize": 8245248,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 9,
+            "audioClosed": 9,
+            "resizeObserved": 6,
+            "resizeDisconnected": 6,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 9,
+            "wakeReleased": 9,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 7",
+          "usedSize": 7688216,
+          "totalSize": 8245248,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 10,
+            "audioClosed": 10,
+            "resizeObserved": 7,
+            "resizeDisconnected": 7,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 10,
+            "wakeReleased": 10,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 8",
+          "usedSize": 7715064,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 12,
+            "audioClosed": 12,
+            "resizeObserved": 8,
+            "resizeDisconnected": 8,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 12,
+            "wakeReleased": 12,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 9",
+          "usedSize": 7804488,
+          "totalSize": 8245248,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 13,
+            "audioClosed": 13,
+            "resizeObserved": 9,
+            "resizeDisconnected": 9,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 13,
+            "wakeReleased": 13,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 10",
+          "usedSize": 7808296,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 15,
+            "audioClosed": 15,
+            "resizeObserved": 10,
+            "resizeDisconnected": 10,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 15,
+            "wakeReleased": 15,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 11",
+          "usedSize": 7895148,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 16,
+            "audioClosed": 16,
+            "resizeObserved": 11,
+            "resizeDisconnected": 11,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 16,
+            "wakeReleased": 16,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 12",
+          "usedSize": 7892444,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 18,
+            "audioClosed": 18,
+            "resizeObserved": 12,
+            "resizeDisconnected": 12,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 18,
+            "wakeReleased": 18,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 13",
+          "usedSize": 7971276,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 19,
+            "audioClosed": 19,
+            "resizeObserved": 13,
+            "resizeDisconnected": 13,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 19,
+            "wakeReleased": 19,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 14",
+          "usedSize": 7950796,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 21,
+            "audioClosed": 21,
+            "resizeObserved": 14,
+            "resizeDisconnected": 14,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 21,
+            "wakeReleased": 21,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 15",
+          "usedSize": 8000396,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 22,
+            "audioClosed": 22,
+            "resizeObserved": 15,
+            "resizeDisconnected": 15,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 22,
+            "wakeReleased": 22,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 16",
+          "usedSize": 7979732,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 24,
+            "audioClosed": 24,
+            "resizeObserved": 16,
+            "resizeDisconnected": 16,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 24,
+            "wakeReleased": 24,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 17",
+          "usedSize": 8039768,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 25,
+            "audioClosed": 25,
+            "resizeObserved": 17,
+            "resizeDisconnected": 17,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 25,
+            "wakeReleased": 25,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 18",
+          "usedSize": 8017228,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 27,
+            "audioClosed": 27,
+            "resizeObserved": 18,
+            "resizeDisconnected": 18,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 27,
+            "wakeReleased": 27,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 19",
+          "usedSize": 8072984,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 28,
+            "audioClosed": 28,
+            "resizeObserved": 19,
+            "resizeDisconnected": 19,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 28,
+            "wakeReleased": 28,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 20",
+          "usedSize": 8042900,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 30,
+            "audioClosed": 30,
+            "resizeObserved": 20,
+            "resizeDisconnected": 20,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 30,
+            "wakeReleased": 30,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 21",
+          "usedSize": 8085012,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 31,
+            "audioClosed": 31,
+            "resizeObserved": 21,
+            "resizeDisconnected": 21,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 31,
+            "wakeReleased": 31,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 22",
+          "usedSize": 8077100,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 33,
+            "audioClosed": 33,
+            "resizeObserved": 22,
+            "resizeDisconnected": 22,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 33,
+            "wakeReleased": 33,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 23",
+          "usedSize": 8137376,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 34,
+            "audioClosed": 34,
+            "resizeObserved": 23,
+            "resizeDisconnected": 23,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 34,
+            "wakeReleased": 34,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 24",
+          "usedSize": 8118716,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 36,
+            "audioClosed": 36,
+            "resizeObserved": 24,
+            "resizeDisconnected": 24,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 36,
+            "wakeReleased": 36,
+            "wakeRejected": 0
+          }
+        }
+      ],
+      "snapshots": {
+        "1": {
+          "synthetic": 0,
+          "native": 3012481,
+          "string": 944248,
+          "object shape": 464052,
+          "code": 3735820,
+          "array": 382796,
+          "number": 2628,
+          "symbol": 1024,
+          "closure": 273792,
+          "object": 174856,
+          "concatenated string": 17200,
+          "sliced string": 600,
+          "regexp": 648
+        },
+        "12": {
+          "synthetic": 0,
+          "native": 3325657,
+          "string": 942328,
+          "object shape": 482088,
+          "code": 4873956,
+          "array": 380284,
+          "number": 2268,
+          "symbol": 1024,
+          "closure": 271424,
+          "object": 151984,
+          "concatenated string": 17140,
+          "regexp": 648,
+          "sliced string": 620
+        },
+        "24": {
+          "synthetic": 0,
+          "native": 3342369,
+          "string": 942328,
+          "object shape": 481564,
+          "code": 5081448,
+          "array": 380380,
+          "number": 2268,
+          "symbol": 1024,
+          "closure": 271424,
+          "object": 151984,
+          "concatenated string": 17140,
+          "sliced string": 620,
+          "regexp": 648
+        }
+      }
+    }
+  },
+  "after": {
+    "browser": "159.0.8154.6",
+    "cycles": 12,
+    "heap": [
+      {
+        "label": "première ouverture",
+        "usedSize": 4068948,
+        "totalSize": 5029888,
+        "documents": 1,
+        "nodes": 131,
+        "jsEventListeners": 192,
+        "resources": {
+          "audioOpened": 0,
+          "audioClosed": 0,
+          "resizeObserved": 0,
+          "resizeDisconnected": 0,
+          "portsOpened": 0,
+          "portsClosed": 0,
+          "wakeAcquired": 0,
+          "wakeReleased": 0,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 1",
+        "usedSize": 6679344,
+        "totalSize": 7458816,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 1,
+          "audioClosed": 1,
+          "resizeObserved": 1,
+          "resizeDisconnected": 1,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 1,
+          "wakeReleased": 1,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 2",
+        "usedSize": 6946688,
+        "totalSize": 7720960,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 3,
+          "audioClosed": 3,
+          "resizeObserved": 2,
+          "resizeDisconnected": 2,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 3,
+          "wakeReleased": 3,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 3",
+        "usedSize": 7208984,
+        "totalSize": 7720960,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 4,
+          "audioClosed": 4,
+          "resizeObserved": 3,
+          "resizeDisconnected": 3,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 4,
+          "wakeReleased": 4,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 4",
+        "usedSize": 7352300,
+        "totalSize": 7983104,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 6,
+          "audioClosed": 6,
+          "resizeObserved": 4,
+          "resizeDisconnected": 4,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 6,
+          "wakeReleased": 6,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 5",
+        "usedSize": 7479380,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 7,
+          "audioClosed": 7,
+          "resizeObserved": 5,
+          "resizeDisconnected": 5,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 7,
+          "wakeReleased": 7,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 6",
+        "usedSize": 7546144,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 9,
+          "audioClosed": 9,
+          "resizeObserved": 6,
+          "resizeDisconnected": 6,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 9,
+          "wakeReleased": 9,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 7",
+        "usedSize": 7647052,
+        "totalSize": 7983104,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 10,
+          "audioClosed": 10,
+          "resizeObserved": 7,
+          "resizeDisconnected": 7,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 10,
+          "wakeReleased": 10,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 8",
+        "usedSize": 7674324,
+        "totalSize": 8245248,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 12,
+          "audioClosed": 12,
+          "resizeObserved": 8,
+          "resizeDisconnected": 8,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 12,
+          "wakeReleased": 12,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 9",
+        "usedSize": 7766548,
+        "totalSize": 8507392,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 13,
+          "audioClosed": 13,
+          "resizeObserved": 9,
+          "resizeDisconnected": 9,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 13,
+          "wakeReleased": 13,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 10",
+        "usedSize": 7770416,
+        "totalSize": 8769536,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 15,
+          "audioClosed": 15,
+          "resizeObserved": 10,
+          "resizeDisconnected": 10,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 15,
+          "wakeReleased": 15,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 11",
+        "usedSize": 7858396,
+        "totalSize": 8507392,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 16,
+          "audioClosed": 16,
+          "resizeObserved": 11,
+          "resizeDisconnected": 11,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 16,
+          "wakeReleased": 16,
+          "wakeRejected": 0
+        }
+      },
+      {
+        "label": "cycle 12",
+        "usedSize": 7856100,
+        "totalSize": 8507392,
+        "documents": 1,
+        "nodes": 125,
+        "jsEventListeners": 346,
+        "resources": {
+          "audioOpened": 18,
+          "audioClosed": 18,
+          "resizeObserved": 12,
+          "resizeDisconnected": 12,
+          "portsOpened": 2,
+          "portsClosed": 2,
+          "wakeAcquired": 18,
+          "wakeReleased": 18,
+          "wakeRejected": 0
+        }
+      }
+    ],
+    "clicks": {
+      "programmes": {
+        "n": 12,
+        "min": 13.5,
+        "median": 14.45,
+        "p95": 18.4,
+        "max": 18.4
+      },
+      "paramètres": {
+        "n": 12,
+        "min": 13.2,
+        "median": 14.15,
+        "p95": 14.8,
+        "max": 14.8
+      },
+      "minuteur": {
+        "n": 12,
+        "min": 12.6,
+        "median": 13.75,
+        "p95": 14.8,
+        "max": 14.8
+      },
+      "ouvrir durée": {
+        "n": 12,
+        "min": 13.5,
+        "median": 14.2,
+        "p95": 15.2,
+        "max": 15.2
+      },
+      "valider durée": {
+        "n": 12,
+        "min": 13.4,
+        "median": 14.4,
+        "p95": 14.8,
+        "max": 14.8
+      },
+      "ajouter une série": {
+        "n": 12,
+        "min": 13.6,
+        "median": 14.25,
+        "p95": 14.8,
+        "max": 14.8
+      },
+      "retirer une série": {
+        "n": 12,
+        "min": 13.2,
+        "median": 14.4,
+        "p95": 15,
+        "max": 15
+      },
+      "démarrer": {
+        "n": 12,
+        "min": 13.4,
+        "median": 14.3,
+        "p95": 55.2,
+        "max": 55.2
+      },
+      "premier effort": {
+        "n": 12,
+        "min": 13,
+        "median": 13.85,
+        "p95": 15.4,
+        "max": 15.4
+      },
+      "arrêter": {
+        "n": 6,
+        "min": 12.7,
+        "median": 13.2,
+        "p95": 14.6,
+        "max": 14.6
+      },
+      "annuler arrêt": {
+        "n": 6,
+        "min": 13.6,
+        "median": 13.7,
+        "p95": 14.7,
+        "max": 14.7
+      },
+      "confirmer arrêt": {
+        "n": 6,
+        "min": 12.7,
+        "median": 13.5,
+        "p95": 14.1,
+        "max": 14.1
+      },
+      "pause": {
+        "n": 6,
+        "min": 12.6,
+        "median": 13.0,
+        "p95": 13.8,
+        "max": 13.8
+      },
+      "reprendre": {
+        "n": 6,
+        "min": 12.7,
+        "median": 13.1,
+        "p95": 14,
+        "max": 14
+      },
+      "passage manuel": {
+        "n": 6,
+        "min": 13.6,
+        "median": 14.15,
+        "p95": 14.7,
+        "max": 14.7
+      }
+    },
+    "extendedRun": {
+      "cycles": 24,
+      "heap": [
+        {
+          "label": "première ouverture",
+          "usedSize": 4068684,
+          "totalSize": 4767744,
+          "documents": 1,
+          "nodes": 131,
+          "jsEventListeners": 192,
+          "resources": {
+            "audioOpened": 0,
+            "audioClosed": 0,
+            "resizeObserved": 0,
+            "resizeDisconnected": 0,
+            "portsOpened": 0,
+            "portsClosed": 0,
+            "wakeAcquired": 0,
+            "wakeReleased": 0,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 1",
+          "usedSize": 6718488,
+          "totalSize": 7458816,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 1,
+            "audioClosed": 1,
+            "resizeObserved": 1,
+            "resizeDisconnected": 1,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 1,
+            "wakeReleased": 1,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 2",
+          "usedSize": 6987824,
+          "totalSize": 7720960,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 3,
+            "audioClosed": 3,
+            "resizeObserved": 2,
+            "resizeDisconnected": 2,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 3,
+            "wakeReleased": 3,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 3",
+          "usedSize": 7251904,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 4,
+            "audioClosed": 4,
+            "resizeObserved": 3,
+            "resizeDisconnected": 3,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 4,
+            "wakeReleased": 4,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 4",
+          "usedSize": 7389124,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 6,
+            "audioClosed": 6,
+            "resizeObserved": 4,
+            "resizeDisconnected": 4,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 6,
+            "wakeReleased": 6,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 5",
+          "usedSize": 7515188,
+          "totalSize": 7983104,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 7,
+            "audioClosed": 7,
+            "resizeObserved": 5,
+            "resizeDisconnected": 5,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 7,
+            "wakeReleased": 7,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 6",
+          "usedSize": 7577404,
+          "totalSize": 8245248,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 9,
+            "audioClosed": 9,
+            "resizeObserved": 6,
+            "resizeDisconnected": 6,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 9,
+            "wakeReleased": 9,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 7",
+          "usedSize": 7681872,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 10,
+            "audioClosed": 10,
+            "resizeObserved": 7,
+            "resizeDisconnected": 7,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 10,
+            "wakeReleased": 10,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 8",
+          "usedSize": 7706020,
+          "totalSize": 8245248,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 12,
+            "audioClosed": 12,
+            "resizeObserved": 8,
+            "resizeDisconnected": 8,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 12,
+            "wakeReleased": 12,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 9",
+          "usedSize": 7799084,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 13,
+            "audioClosed": 13,
+            "resizeObserved": 9,
+            "resizeDisconnected": 9,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 13,
+            "wakeReleased": 13,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 10",
+          "usedSize": 7804024,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 15,
+            "audioClosed": 15,
+            "resizeObserved": 10,
+            "resizeDisconnected": 10,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 15,
+            "wakeReleased": 15,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 11",
+          "usedSize": 7890940,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 16,
+            "audioClosed": 16,
+            "resizeObserved": 11,
+            "resizeDisconnected": 11,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 16,
+            "wakeReleased": 16,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 12",
+          "usedSize": 7888580,
+          "totalSize": 8507392,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 18,
+            "audioClosed": 18,
+            "resizeObserved": 12,
+            "resizeDisconnected": 12,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 18,
+            "wakeReleased": 18,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 13",
+          "usedSize": 7967760,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 19,
+            "audioClosed": 19,
+            "resizeObserved": 13,
+            "resizeDisconnected": 13,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 19,
+            "wakeReleased": 19,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 14",
+          "usedSize": 7947640,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 21,
+            "audioClosed": 21,
+            "resizeObserved": 14,
+            "resizeDisconnected": 14,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 21,
+            "wakeReleased": 21,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 15",
+          "usedSize": 7996840,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 22,
+            "audioClosed": 22,
+            "resizeObserved": 15,
+            "resizeDisconnected": 15,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 22,
+            "wakeReleased": 22,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 16",
+          "usedSize": 7972452,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 24,
+            "audioClosed": 24,
+            "resizeObserved": 16,
+            "resizeDisconnected": 16,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 24,
+            "wakeReleased": 24,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 17",
+          "usedSize": 8032088,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 25,
+            "audioClosed": 25,
+            "resizeObserved": 17,
+            "resizeDisconnected": 17,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 25,
+            "wakeReleased": 25,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 18",
+          "usedSize": 8005592,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 27,
+            "audioClosed": 27,
+            "resizeObserved": 18,
+            "resizeDisconnected": 18,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 27,
+            "wakeReleased": 27,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 19",
+          "usedSize": 8064608,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 28,
+            "audioClosed": 28,
+            "resizeObserved": 19,
+            "resizeDisconnected": 19,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 28,
+            "wakeReleased": 28,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 20",
+          "usedSize": 8035592,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 30,
+            "audioClosed": 30,
+            "resizeObserved": 20,
+            "resizeDisconnected": 20,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 30,
+            "wakeReleased": 30,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 21",
+          "usedSize": 8076424,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 31,
+            "audioClosed": 31,
+            "resizeObserved": 21,
+            "resizeDisconnected": 21,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 31,
+            "wakeReleased": 31,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 22",
+          "usedSize": 8061188,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 33,
+            "audioClosed": 33,
+            "resizeObserved": 22,
+            "resizeDisconnected": 22,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 33,
+            "wakeReleased": 33,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 23",
+          "usedSize": 8130192,
+          "totalSize": 9031680,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 34,
+            "audioClosed": 34,
+            "resizeObserved": 23,
+            "resizeDisconnected": 23,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 34,
+            "wakeReleased": 34,
+            "wakeRejected": 0
+          }
+        },
+        {
+          "label": "cycle 24",
+          "usedSize": 8112556,
+          "totalSize": 8769536,
+          "documents": 1,
+          "nodes": 125,
+          "jsEventListeners": 346,
+          "resources": {
+            "audioOpened": 36,
+            "audioClosed": 36,
+            "resizeObserved": 24,
+            "resizeDisconnected": 24,
+            "portsOpened": 2,
+            "portsClosed": 2,
+            "wakeAcquired": 36,
+            "wakeReleased": 36,
+            "wakeRejected": 0
+          }
+        }
+      ],
+      "snapshots": {
+        "1": {
+          "synthetic": 0,
+          "native": 3012236,
+          "string": 944244,
+          "object shape": 463804,
+          "code": 3726552,
+          "array": 383020,
+          "number": 2616,
+          "symbol": 1024,
+          "closure": 273760,
+          "object": 174856,
+          "concatenated string": 17360,
+          "regexp": 648,
+          "sliced string": 600
+        },
+        "12": {
+          "synthetic": 0,
+          "native": 3324676,
+          "string": 942292,
+          "object shape": 481880,
+          "code": 4870284,
+          "array": 380528,
+          "number": 2244,
+          "symbol": 1024,
+          "closure": 271392,
+          "object": 151984,
+          "concatenated string": 17300,
+          "regexp": 648,
+          "sliced string": 620
+        },
+        "24": {
+          "synthetic": 0,
+          "native": 3341684,
+          "string": 942324,
+          "object shape": 481356,
+          "code": 5075992,
+          "array": 380624,
+          "number": 2244,
+          "symbol": 1024,
+          "closure": 271392,
+          "object": 151984,
+          "concatenated string": 17300,
+          "sliced string": 620,
+          "regexp": 648
+        }
+      }
+    }
+  }
+}

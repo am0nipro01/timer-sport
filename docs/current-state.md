@@ -20,6 +20,8 @@
 
 - **M05 PASS — PWA publiée et qualifiée.** Sur l’origine HTTPS, Chromium installe et rouvre JHL hors ligne, conserve programmes et préférences et fournit les sept WAV depuis le cache. Une mise à jour A/B et un retour A ont préservé les séances et IndexedDB sur une origine de test. L’APK debug a démarré en mode avion sur l’émulateur API 36 avec autorité Kotlin. Workers Free, 0 € engagé. [JHL](https://jhl.amoni-pro01.workers.dev) · [GitHub Actions sur main](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml?query=branch%3Amain) [Mission](../missions/M05.md) · [Qualification](m05-qualification.md) · [Déploiement](m05-deploiement.md)
 
+- **M06 PASS WITH RESERVATIONS — performances graphiques.** Le palier à 100 % supprime les 132 rappels d’animation par fenêtre de 2,2 s et ramène le temps médian du thread principal de 77,7 à 24,5 ms dans le profil Chromium. Les 68 comparaisons conservent les géométries et palettes. 90 tests Node, 26 parcours Chromium locaux, 21 hébergés M05 et 59 tests JVM réussissent. La transition entre les vrais builds M05 et M06 préserve la séance et IndexedDB. Le Xiaomi 17 physique a reçu six démarrages ADB acceptés sur les deux APK et a exposé des cadences WebView proches de 60 et 120 Hz selon la phase. La mesure énergétique sur batterie, le toucher manuel, les annonces TalkBack et la recette physique prolongée restent ouverts. Le SHA public demeure `6a4c9101321238e72d61d53d79dc65aad05493bd`. [Mission](../missions/M06.md) · [Qualification](m06-qualification.md) · [Mesures](m06-performance.md) · [Preuves](proofs/m06/)
+
 ## Choix techniques
 
 | Choix | Statut et justification |
@@ -34,4 +36,4 @@
 
 ## Prochaine action
 
-La recette physique iPhone demeure programmée en M08. Elle vérifiera l’ouverture depuis l’icône, le démarrage hors ligne, les sons et l’écran au-delà du délai de veille. Le geste manuel sur Démarrer reste à observer sur le Xiaomi 17. [Réserves](m05-qualification.md)
+La recette M07 doit établir la stabilité Android sur une séance physique d’au moins 60 minutes, avec vérification des échéances, de la continuité et de la libération des ressources. La recette iPhone physique demeure programmée en M08. [Réserves M06](m06-qualification.md#réserves-transférées)

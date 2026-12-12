@@ -1,0 +1,194 @@
+{
+  "before": {
+    "browser": "159.0.8154.6",
+    "synthetic": true,
+    "results": {
+      "hz60": {
+        "elapsedMs": 1016.6666666666657,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "hz120": {
+        "elapsedMs": 1016.6666666666684,
+        "colorSettledMs": 266.66666666666674,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "hz60to120": {
+        "elapsedMs": 1016.6666666666689,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "late33ms": {
+        "elapsedMs": 1016.6666666666657,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "late80ms": {
+        "elapsedMs": 1013.3333333333323,
+        "colorSettledMs": 313.3333333333333,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "last": {
+          "level": 0.12253258293838865,
+          "angle": 0.748746844870496,
+          "paletteReady": true
+        }
+      }
+    }
+  },
+  "after": {
+    "browser": "159.0.8154.6",
+    "synthetic": true,
+    "results": {
+      "hz60": {
+        "elapsedMs": 1016.6666666666657,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "hz120": {
+        "elapsedMs": 1016.6666666666684,
+        "colorSettledMs": 266.66666666666674,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "hz60to120": {
+        "elapsedMs": 1016.6666666666689,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "late33ms": {
+        "elapsedMs": 1016.6666666666657,
+        "colorSettledMs": 266.66666666666663,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "sample400ms": {
+          "level": 0.10170838270142157,
+          "angle": 0.3201335956908601,
+          "paletteReady": true
+        },
+        "last": {
+          "level": 0.1229280213270143,
+          "angle": 0.782183257257633,
+          "paletteReady": true
+        }
+      },
+      "late80ms": {
+        "elapsedMs": 1013.3333333333323,
+        "colorSettledMs": 313.3333333333333,
+        "seed": {
+          "level": 0.008124629739336475,
+          "angle": 0.008010974567763259,
+          "paletteReady": false
+        },
+        "last": {
+          "level": 0.12253258293838865,
+          "angle": 0.748746844870496,
+          "paletteReady": true
+        }
+      }
+    }
+  }
+}

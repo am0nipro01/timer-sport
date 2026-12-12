@@ -1,0 +1,519 @@
+{
+  "reference": {
+    "release": "4d0a553e8fb2afe456a32f8abf529c1a0c04717b3bc3defba4f905e2e79c3920",
+    "sha256": "9dc5a2ab69a2eee95f2011160582091188f9e0a4002c7afd27ccd8dc44166fcc",
+    "files": 33,
+    "bytes": 797295,
+    "precache": {
+      "files": 25,
+      "bytes": 780547,
+      "urls": [
+        "/",
+        "/assets/drag-measure-JoGUEB-L.js",
+        "/assets/index-BFiu33cz.css",
+        "/assets/index-Dy0hLhe4.js",
+        "/assets/layout-fetched-B-CaAZwU.js",
+        "/assets/measure-Do7PVzQf.js",
+        "/assets/rolldown-runtime-Dl_DZoUm.js",
+        "/assets/web-client-Ca-EeFuu.js",
+        "/fonts/inter-latin.woff2",
+        "/identity/favicon.svg",
+        "/identity/flag-en.svg",
+        "/identity/flag-es.svg",
+        "/identity/flag-fr.svg",
+        "/identity/jhl-192.png",
+        "/identity/jhl-512.png",
+        "/identity/jhl-maskable-512.png",
+        "/identity/jhl.svg",
+        "/manifest.webmanifest",
+        "/sounds/final_work_countdown.wav",
+        "/sounds/finished.wav",
+        "/sounds/prep_countdown.wav",
+        "/sounds/rest_countdown.wav",
+        "/sounds/rest_started.wav",
+        "/sounds/work_countdown.wav",
+        "/sounds/work_started.wav"
+      ]
+    }
+  },
+  "candidate": {
+    "release": "d2c5f661bf0f72c920bc0e7df8fe58a0952120e7a40571f02a4f57e04cc68a20",
+    "sha256": "e36275fe80e7402a80a0ea0c38311765fdf8ce6500a7fe12cf87c07f5dff3da0",
+    "files": 33,
+    "bytes": 797247,
+    "precache": {
+      "files": 25,
+      "bytes": 780499,
+      "urls": [
+        "/",
+        "/assets/drag-measure-DojnOhCT.js",
+        "/assets/index-BFiu33cz.css",
+        "/assets/index-CTCA5zDF.js",
+        "/assets/layout-fetched-CfqNGabO.js",
+        "/assets/measure-COaIemYX.js",
+        "/assets/rolldown-runtime-Dl_DZoUm.js",
+        "/assets/web-client-CvG1fIqt.js",
+        "/fonts/inter-latin.woff2",
+        "/identity/favicon.svg",
+        "/identity/flag-en.svg",
+        "/identity/flag-es.svg",
+        "/identity/flag-fr.svg",
+        "/identity/jhl-192.png",
+        "/identity/jhl-512.png",
+        "/identity/jhl-maskable-512.png",
+        "/identity/jhl.svg",
+        "/manifest.webmanifest",
+        "/sounds/final_work_countdown.wav",
+        "/sounds/finished.wav",
+        "/sounds/prep_countdown.wav",
+        "/sounds/rest_countdown.wav",
+        "/sounds/rest_started.wav",
+        "/sounds/work_countdown.wav",
+        "/sounds/work_started.wav"
+      ]
+    }
+  },
+  "rolldown": {
+    "reference": {
+      "chunks": {
+        "assets/index-B6q6kX47.js": {
+          "bytes": 514271,
+          "gzipBytes": 171436,
+          "imports": [
+            "assets/rolldown-runtime-Dl_DZoUm.js"
+          ],
+          "dynamicImports": [
+            "assets/layout-fetched-D-x75raD.js",
+            "assets/drag-measure-BoCJHQW0.js",
+            "assets/web-client-B9-fg_dH.js"
+          ],
+          "groups": {
+            "Runtime et virtuel": {
+              "modules": 2,
+              "renderedLength": 4747,
+              "originalLength": null
+            },
+            "@capacitor/core": {
+              "modules": 1,
+              "renderedLength": 15502,
+              "originalLength": null
+            },
+            "React": {
+              "modules": 10,
+              "renderedLength": 562961,
+              "originalLength": null
+            },
+            "JHL": {
+              "modules": 32,
+              "renderedLength": 93504,
+              "originalLength": null
+            },
+            "Lucide": {
+              "modules": 22,
+              "renderedLength": 9618,
+              "originalLength": null
+            },
+            "Motion": {
+              "modules": 231,
+              "renderedLength": 232995,
+              "originalLength": null
+            },
+            "Radix et Floating UI": {
+              "modules": 34,
+              "renderedLength": 198085,
+              "originalLength": null
+            },
+            "cn": {
+              "modules": 3,
+              "renderedLength": 43927,
+              "originalLength": null
+            },
+            "tslib": {
+              "modules": 1,
+              "renderedLength": 1047,
+              "originalLength": null
+            },
+            "react-remove-scroll-bar": {
+              "modules": 3,
+              "renderedLength": 3864,
+              "originalLength": null
+            },
+            "use-callback-ref": {
+              "modules": 3,
+              "renderedLength": 1632,
+              "originalLength": null
+            },
+            "use-sidecar": {
+              "modules": 2,
+              "renderedLength": 2295,
+              "originalLength": null
+            },
+            "react-remove-scroll": {
+              "modules": 7,
+              "renderedLength": 12374,
+              "originalLength": null
+            },
+            "get-nonce": {
+              "modules": 1,
+              "renderedLength": 218,
+              "originalLength": null
+            },
+            "react-style-singleton": {
+              "modules": 3,
+              "renderedLength": 1565,
+              "originalLength": null
+            },
+            "SmoothUI": {
+              "modules": 1,
+              "renderedLength": 11962,
+              "originalLength": null
+            },
+            "PWA": {
+              "modules": 1,
+              "renderedLength": 3456,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/drag-measure-BoCJHQW0.js": {
+          "bytes": 14740,
+          "gzipBytes": 5181,
+          "imports": [
+            "assets/index-B6q6kX47.js",
+            "assets/measure-BJNBvxYh.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 13,
+              "renderedLength": 28182,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/layout-fetched-D-x75raD.js": {
+          "bytes": 36616,
+          "gzipBytes": 11589,
+          "imports": [
+            "assets/rolldown-runtime-Dl_DZoUm.js",
+            "assets/index-B6q6kX47.js",
+            "assets/measure-BJNBvxYh.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 26,
+              "renderedLength": 67327,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/measure-BJNBvxYh.js": {
+          "bytes": 2843,
+          "gzipBytes": 1275,
+          "imports": [
+            "assets/index-B6q6kX47.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 6,
+              "renderedLength": 6719,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/rolldown-runtime-Dl_DZoUm.js": {
+          "bytes": 590,
+          "gzipBytes": 356,
+          "imports": [],
+          "dynamicImports": [],
+          "groups": {
+            "Runtime et virtuel": {
+              "modules": 1,
+              "renderedLength": 1139,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/web-client-B9-fg_dH.js": {
+          "bytes": 12471,
+          "gzipBytes": 4524,
+          "imports": [
+            "assets/index-B6q6kX47.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "JHL": {
+              "modules": 6,
+              "renderedLength": 21503,
+              "originalLength": null
+            },
+            "PWA": {
+              "modules": 1,
+              "renderedLength": 1891,
+              "originalLength": null
+            }
+          }
+        }
+      },
+      "modulesInMultipleChunks": 0
+    },
+    "candidate": {
+      "chunks": {
+        "assets/index-CTCA5zDF.js": {
+          "bytes": 514223,
+          "gzipBytes": 171444,
+          "imports": [
+            "assets/rolldown-runtime-Dl_DZoUm.js"
+          ],
+          "dynamicImports": [
+            "assets/layout-fetched-CfqNGabO.js",
+            "assets/drag-measure-DojnOhCT.js",
+            "assets/web-client-CvG1fIqt.js"
+          ],
+          "groups": {
+            "Runtime et virtuel": {
+              "modules": 2,
+              "renderedLength": 4747,
+              "originalLength": null
+            },
+            "@capacitor/core": {
+              "modules": 1,
+              "renderedLength": 15493,
+              "originalLength": null
+            },
+            "React": {
+              "modules": 10,
+              "renderedLength": 562871,
+              "originalLength": null
+            },
+            "JHL": {
+              "modules": 32,
+              "renderedLength": 93965,
+              "originalLength": null
+            },
+            "Lucide": {
+              "modules": 22,
+              "renderedLength": 9420,
+              "originalLength": null
+            },
+            "Motion": {
+              "modules": 230,
+              "renderedLength": 230310,
+              "originalLength": null
+            },
+            "Radix et Floating UI": {
+              "modules": 34,
+              "renderedLength": 197779,
+              "originalLength": null
+            },
+            "cn": {
+              "modules": 3,
+              "renderedLength": 43900,
+              "originalLength": null
+            },
+            "tslib": {
+              "modules": 1,
+              "renderedLength": 1038,
+              "originalLength": null
+            },
+            "react-remove-scroll-bar": {
+              "modules": 3,
+              "renderedLength": 3837,
+              "originalLength": null
+            },
+            "use-callback-ref": {
+              "modules": 3,
+              "renderedLength": 1605,
+              "originalLength": null
+            },
+            "use-sidecar": {
+              "modules": 2,
+              "renderedLength": 2277,
+              "originalLength": null
+            },
+            "react-remove-scroll": {
+              "modules": 7,
+              "renderedLength": 12311,
+              "originalLength": null
+            },
+            "get-nonce": {
+              "modules": 1,
+              "renderedLength": 209,
+              "originalLength": null
+            },
+            "react-style-singleton": {
+              "modules": 3,
+              "renderedLength": 1538,
+              "originalLength": null
+            },
+            "SmoothUI": {
+              "modules": 1,
+              "renderedLength": 11962,
+              "originalLength": null
+            },
+            "PWA": {
+              "modules": 1,
+              "renderedLength": 3456,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/drag-measure-DojnOhCT.js": {
+          "bytes": 14740,
+          "gzipBytes": 5180,
+          "imports": [
+            "assets/index-CTCA5zDF.js",
+            "assets/measure-COaIemYX.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 13,
+              "renderedLength": 28065,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/layout-fetched-CfqNGabO.js": {
+          "bytes": 36616,
+          "gzipBytes": 11586,
+          "imports": [
+            "assets/rolldown-runtime-Dl_DZoUm.js",
+            "assets/index-CTCA5zDF.js",
+            "assets/measure-COaIemYX.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 26,
+              "renderedLength": 67093,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/measure-COaIemYX.js": {
+          "bytes": 2843,
+          "gzipBytes": 1273,
+          "imports": [
+            "assets/index-CTCA5zDF.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "Motion": {
+              "modules": 6,
+              "renderedLength": 6665,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/rolldown-runtime-Dl_DZoUm.js": {
+          "bytes": 590,
+          "gzipBytes": 356,
+          "imports": [],
+          "dynamicImports": [],
+          "groups": {
+            "Runtime et virtuel": {
+              "modules": 1,
+              "renderedLength": 1139,
+              "originalLength": null
+            }
+          }
+        },
+        "assets/web-client-CvG1fIqt.js": {
+          "bytes": 12471,
+          "gzipBytes": 4523,
+          "imports": [
+            "assets/index-CTCA5zDF.js"
+          ],
+          "dynamicImports": [],
+          "groups": {
+            "JHL": {
+              "modules": 6,
+              "renderedLength": 21503,
+              "originalLength": null
+            },
+            "PWA": {
+              "modules": 1,
+              "renderedLength": 1891,
+              "originalLength": null
+            }
+          }
+        }
+      },
+      "modulesInMultipleChunks": 0
+    }
+  },
+  "update": {
+    "realBuilds": true,
+    "variantA": "4d0a553e8fb2afe456a32f8abf529c1a0c04717b3bc3defba4f905e2e79c3920",
+    "variantB": "d2c5f661bf0f72c920bc0e7df8fe58a0952120e7a40571f02a4f57e04cc68a20",
+    "incompleteRejected": true,
+    "activeAndPausedSessionPreserved": true,
+    "oldCacheRetainedWhileWaiting": true,
+    "cleanupAfterClosingTabs": true,
+    "variantBOpenedOffline": true,
+    "indexedDBPreserved": true,
+    "rollbackAWithOriginStopped": true,
+    "workoutStartedWithOriginStopped": true
+  },
+  "install": {
+    "engine": "159.0.8154.6",
+    "origin": "http://127.0.0.1:8791",
+    "manifestId": "http://127.0.0.1:8791/",
+    "name": "JHL",
+    "icons": [
+      "identity/jhl-192.png",
+      "identity/jhl-512.png",
+      "identity/jhl-maskable-512.png"
+    ],
+    "installabilityErrors": [],
+    "installed": true,
+    "standalone": true,
+    "reopenedOffline": true,
+    "workoutStartedOffline": true,
+    "indexedDBSharedWithTabInSameProfile": true
+  },
+  "plain": {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "emulation": null,
+    "capabilities": {
+      "workers": true,
+      "audio": true,
+      "audioOffline": true,
+      "wakeLock": true,
+      "resources": 25
+    },
+    "plain": true,
+    "completed": true,
+    "offlineSettingsRestored": true,
+    "offlineReopened": true,
+    "smartphone": false
+  },
+  "webkit": {
+    "engine": "webkit",
+    "version": "27.2",
+    "emulation": "iPhone 15",
+    "capabilities": {
+      "workers": true,
+      "audio": false,
+      "audioOffline": false,
+      "wakeLock": true,
+      "resources": 25
+    },
+    "plain": true,
+    "completed": null,
+    "offlineSettingsRestored": true,
+    "offlineReopened": true,
+    "smartphone": false
+  },
+  "devSmoke": {
+    "browser": "159.0.8154.6",
+    "viteDev": true,
+    "serviceWorkers": 0,
+    "workObserved": true,
+    "performanceComparison": false
+  }
+}

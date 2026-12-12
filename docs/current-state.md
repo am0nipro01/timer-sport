@@ -24,18 +24,20 @@
 
 - **M07 PASS WITH RESERVATIONS — JHL 1.0.0.** APK `com.l0rdtek.jhl` signé, vérifié et installé sur Xiaomi 17 physique avec concordance du SHA-256. La recette vérifie 70 s jusqu’à la fin sous verrouillage, 24/24 soumissions SoundPool, notification et commandes, retour à l’écran de fin, départ hors ligne et persistance. Le Web sert le même commit applicatif `5cdee2bcdac8c051ec1f1c426eb21195c813eff8` sur `jhl`, déploiement `fff4c566-616d-45b7-a063-a03f3e8d4689`, Workers Free, 0 €. La mise à jour préserve la séance, le cache et IndexedDB. 90 tests Node, 26 Chromium locaux, 22 Chromium hébergés et 59 tests JVM passent. Contraste historique et confirmation manuelle de Démarrer restent en réserve. La décision humaine M07 rend non exigées les campagnes physiques retirées de la [mission](../missions/M07.md#3-décisions-humaines-impératives). [Qualification](m07-qualification.md) · [Signature](m07-android-release.md) · [Publication](m07-deploiement.md)
 
+- **M07-BIS PARTIAL — JHL 1.0.1.** Monogramme officiel intégré au commit `889adaf6aa2ff085500e82d94939e57864649610`. APK signé avec le certificat M07, mis à jour sur Xiaomi 17 sans perte des données observées. Séance de 70 s terminée à 3/3. Le Web est installable et fonctionne hors ligne avec le nouveau logo en Chromium local. Transition M07 → M07-BIS, 90 tests Node, 26 Chromium locaux, 49 JVM, 10 JVM historiques et les deux jobs de CI de la PR réussis. L’API Cloudflare a refusé la republication du Worker `jhl`. L’origine publique sert encore M07. Coût engagé de 0 €. [Qualification](m07-bis-qualification.md) · [Planche](proofs/m07-bis/declinaisons.png) · [Mission](../missions/M07-BIS.md)
+
 ## Choix techniques
 
 | Choix | Statut et justification |
 | --- | --- |
 | Node 24.24.0 LTS, npm 11.21.3 et stack Web à versions exactes | Retenu pour M00. TypeScript 6.0.3 pour la compatibilité ESLint, Tailwind borné à `src/` après écart entre les deux builds. |
-| Capacitor 9.1.1, Gradle 9.9.4, AGP 9.4.1, KGP intégré 2.2.10, JDK 21 et SDK 37 | Retenu en M00 et conservé en M07. `com.l0rdtek.jhl` est l’identifiant release choisi par le porteur, SDK 26 minimum et 37 cible. Le logo JHL et les icônes de M04 figurent dans le build release. |
+| Capacitor 9.1.1, Gradle 9.9.4, AGP 9.4.1, KGP intégré 2.2.10, JDK 21 et SDK 37 | Retenu en M00 et conservé en M07-BIS. `com.l0rdtek.jhl` est l’identifiant release validé, SDK 26 minimum et 37 cible. Le monogramme M07-BIS figure dans le build release 1.0.1. |
 | Autorité Web TypeScript et fixtures JSON v1 | Implémentées et qualifiées par horloge injectée. La fenêtre de fraîcheur de 250 ms (incluse) est provisoire. Autorité Kotlin et parité des fixtures établies en M03. |
 | Prototype Android avec `specialUse`, `elapsedRealtime()`, SoundPool et focus transitoire | Candidats validés pour les conditions observées sur un Xiaomi 17. Lancement par geste en activité visible et cible SDK 37. Comparaison sur batterie non exigée en M07. |
 | Service Android M03 et verrou partiel borné | Service natif, notification, bridge et audio vérifiés sur Xiaomi avec le build M03. Le verrou couvre les phases actives, avec libération en pause et à l’état terminal. |
 | IndexedDB v1, dictionnaire typé et Inter locale | La persistance et la synchronisation de la langue native proviennent de M04. Inter remplace Manrope en M04-BIS. Le texte temporel reste dérivé des snapshots. |
-| Précache Web par version et Workers Static Assets | Le cache s’installe par lot vérifié par SHA-256. Les versions attendent la fermeture des fenêtres actives. IndexedDB conserve les données. Le porteur a autorisé Workers Free pour les publications M05 et M07. |
+| Précache Web par version et Workers Static Assets | Le cache s’installe par lot vérifié par SHA-256. Les versions attendent la fermeture des fenêtres actives. IndexedDB conserve les données. Le porteur a autorisé Workers Free pour M05, M07 et M07-BIS. |
 
 ## Prochaine action
 
-M08 porte sur la recette physique de JHL dans Safari et depuis l’icône PWA sur iPhone. Son bilan doit relever les résultats et les limites observées pour l’installation, le hors-ligne, le Wake Lock et l’audio. [Périmètre M08](roadmap.md#jalons-proposés)
+Clore M07-BIS après rétablissement de l’accès Wrangler. Vérifier les octets et les en-têtes servis par le Worker `jhl` et rejouer les parcours Chromium hébergés, l’installation et la réouverture hors ligne sur HTTPS. [Qualification Web](m07-bis-qualification.md#publication-cloudflare)

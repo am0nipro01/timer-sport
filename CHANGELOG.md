@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — M07-BIS, monogramme officiel JHL 1.0.1
+
+- Tracé fidèle à l’image approuvée, icônes Android et PWA, favicon SVG, Apple Touch 180 px et PNG transparent. Les URLs versionnées facilitent le rafraîchissement des icônes d’une installation existante. Commit applicatif `889adaf6aa2ff085500e82d94939e57864649610`. [Mission](missions/M07-BIS.md) · [Planche](docs/proofs/m07-bis/declinaisons.png)
+- APK 1.0.1 signé avec la clé M07, `com.l0rdtek.jhl`, `versionCode` 3. Mise à jour Xiaomi, état local et séance de 70 s vérifiés. 90 tests Node, 26 Chromium locaux, transition M07 → M07-BIS, 49 JVM, 10 JVM historiques et les deux jobs CI passent. [Qualification](docs/m07-bis-qualification.md) · [Preuves](docs/proofs/m07-bis/)
+- Verdict **PARTIAL**. Cloudflare refuse la republication depuis la session Wrangler M07. L’origine publique sert la version M07 et le coût engagé est de 0 €. La procédure de retour Web restaure la version M07. Sur Android, un éventuel retour demande le même certificat et un code de version supérieur à 3. [Publication et retour](docs/m07-bis-qualification.md#publication-cloudflare)
+
 ## 2026-12-12 — M07, JHL 1.0.0 pour Android et Web
 
 - JHL adopte `com.l0rdtek.jhl` en release, `versionCode` 2. Configuration de signature locale avec keystore dédié, APK release signé v2, 1 270 744 octets. Vérification avec les outils Android et livraison locale avec empreinte. Commit applicatif `5cdee2bcdac8c051ec1f1c426eb21195c813eff8`. [APK et signature](docs/m07-android-release.md)

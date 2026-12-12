@@ -1,6 +1,6 @@
 # Spécification V1 — référence métier
 
-Les décisions humaines du 11 décembre 2026 et leurs précisions en M04, M04-BIS, M05 et M07 constituent la référence de JHL. Les jalons et les propositions de recette figurent dans [la feuille de route](roadmap.md). [Mission M04](../missions/M04.md) · [Mission M04-BIS](../missions/M04-BIS.md) · [Mission M05](../missions/M05.md) · [Mission M07](../missions/M07.md)
+Les décisions humaines du 11 décembre 2026 et leurs précisions en M04, M04-BIS, M05, M07 et M07-BIS constituent la référence de JHL. Les jalons et les propositions de recette figurent dans [la feuille de route](roadmap.md). [Mission M04](../missions/M04.md) · [Mission M04-BIS](../missions/M04-BIS.md) · [Mission M05](../missions/M05.md) · [Mission M07](../missions/M07.md) · [Mission M07-BIS](../missions/M07-BIS.md)
 
 ## 1. Produit et plateformes
 Minuteur spécialisé pour musculation, boxe, Muay Thai, HIIT, cardio et entraînement fractionné ; minimaliste, intuitif, moderne, fiable, premium. Android : APK installable directement, fonctionnalités natives, arrière-plan et écran verrouillé, notification persistante, écran maintenu allumé. Web responsive/PWA HTTPS : installation sur écran d'accueil depuis Safari iPhone, expérience proche du natif, hors ligne après installation/cache initial, maintien écran si compatible. Aucune app iOS native V1. Mutualisation maximale dans un projet principal.
@@ -46,7 +46,7 @@ IndexedDB conserve les programmes, la dernière configuration valide, la langue 
 
 ## 6. Identité, langues et animations
 
-Le nom commercial est **JHL**. Le logo typographique centré utilise trois lettres noires sur fond blanc dans les deux thèmes. Le titre Web, le nom Android, les notifications et les métadonnées PWA portent le même nom. L’interface JHL propose le français par défaut, l’anglais et l’espagnol même lorsque le téléphone utilise une autre langue. Paramètres présente les drapeaux locaux de France, du Royaume-Uni et d’Espagne. Les noms de programmes restent ceux saisis par l’utilisateur.
+Le nom commercial est **JHL**. Le monogramme officiel M07-BIS fusionne J, H et L, en noir sur fond blanc pour les icônes d’application. Le titre Web, le nom Android, les notifications et les métadonnées PWA portent le même nom. L’interface JHL propose le français par défaut, l’anglais et l’espagnol même lorsque le téléphone utilise une autre langue. Paramètres présente les drapeaux locaux de France, du Royaume-Uni et d’Espagne. Les noms de programmes restent ceux saisis par l’utilisateur. [Identité M07-BIS](../missions/M07-BIS.md#3-respect-du-logo-fourni)
 
 La maquette jointe à M04-BIS guide l’interface. Les composants shadcn/ui adaptés avec Tailwind sont prioritaires. SmoothUI est autorisé pour un besoin identifié et sous réserve de licence et de compatibilité. Inter est embarquée localement. Les cibles tactiles larges et les zones sûres mobiles sont conservées. Les phases associent un libellé et une palette, bleue en préparation, verte en effort et orange en repos. Les verts validés sont `#4C953F` et `#63C050`. Le thème initial suit la préférence du système, puis le choix explicite prime. [Inventaire](m04-bis-component-inventory.md)
 

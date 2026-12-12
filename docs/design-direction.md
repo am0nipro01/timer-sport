@@ -1,10 +1,16 @@
 # Direction artistique de JHL
 
+## Identité M07-BIS
+
+Le monogramme fusionnant J, H et L, fourni par le porteur, est la référence officielle de JHL à partir de la version 1.0.1. Le tracé vectoriel suit l’image de 1 254 × 1 254 px. Le noir et le blanc sont des aplats. Les icônes réutilisent ce tracé avec centrage et marges adaptées au support. La petite icône de notification utilise la silhouette blanche sur fond transparent et Android applique sa teinte système. [Mission](../missions/M07-BIS.md) · [SVG maître](../public/identity/jhl.svg) · [PNG transparent](../public/identity/jhl-transparent.png) · [Planche](proofs/m07-bis/declinaisons.png)
+
+Le script `node scripts/generate-jhl-identity.mjs` produit le favicon, les PNG et la ressource de tracé commune aux VectorDrawable, avec Chromium installé pour Playwright. La planche montre les marges du favicon, des icônes Apple et PWA, et des ressources Android. La mesure utilise un cercle sûr de rayon 40 % pour l’icône maskable et une zone de 66 dp pour la couche adaptative Android. [Mesures](proofs/m07-bis/identite.json) · [Masques du manifeste](https://www.w3.org/TR/appmanifest/#icon-masks) · [Icônes adaptatives Android](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)
+
 ## Référence M04-BIS
 
 Le porteur a validé la référence visuelle jointe à M04-BIS après avoir rejeté le rendu M04. Le téléphone de gauche guide Configuration et celui de droite guide Entraînement. La copie de travail et les comparaisons côte à côte sont conservées dans `.reports/m04-bis/reference/`. Les captures JHL sont publiables. L’illustration d’origine reste locale, ses droits de redistribution n’ayant pas été établis. La planche M04 reste disponible dans le rapport historique. [Mission M04-BIS](../missions/M04-BIS.md) · [Qualification M04](m04-qualification.md)
 
-Le logo JHL, noir sur blanc, reste présent dans le lanceur et dans les icônes de l’application. La configuration reprend le fond `#F2F1F6`, les surfaces `#FFFFFF`, le titre noir et le démarrage bas avec la durée à droite. Les séries occupent une surface blanche et les durées deux rangées contiguës. Les libellés de phase restent vert et orange. Minuteur, Programmes et Paramètres utilisent la barre inférieure. L’entraînement occupe toute la fenêtre et la barre disparaît. [Logo JHL](../public/identity/jhl.svg) · [Captures Configuration et Entraînement](proofs/m04-bis/screenshots/)
+La configuration reprend le fond `#F2F1F6`, les surfaces `#FFFFFF`, le titre noir et le démarrage bas avec la durée à droite. Les séries occupent une surface blanche et les durées deux rangées contiguës. Les libellés de phase restent vert et orange. Minuteur, Programmes et Paramètres utilisent la barre inférieure. L’entraînement occupe toute la fenêtre et la barre disparaît. [Captures Configuration et Entraînement](proofs/m04-bis/screenshots/)
 
 | Mesure dans la référence | Observation |
 | --- | --- |

@@ -1,0 +1,15 @@
+{
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "worker": "jhl",
+  "sameM07Account": true,
+  "plan": "Workers Free",
+  "costCommittedEur": 0,
+  "dashboardVersionAt100Percent": "252dca46-d6f4-458c-adc0-b94c79a6fd76",
+  "previousDeploymentId": "fff4c566-616d-45b7-a063-a03f3e8d4689",
+  "publicationSuccessful": false,
+  "statusDenied": true,
+  "deployDenied": true,
+  "publicM07BytesVerifiedAfterDeployRefusal": true,
+  "publicBuildInventorySha256": "e36275fe80e7402a80a0ea0c38311765fdf8ce6500a7fe12cf87c07f5dff3da0",
+  "publicServiceWorkerRelease": "d2c5f661bf0f72c920bc0e7df8fe58a0952120e7a40571f02a4f57e04cc68a20"
+}

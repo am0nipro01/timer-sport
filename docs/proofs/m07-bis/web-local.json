@@ -1,0 +1,39 @@
+{
+  "release": "88580e4f2f2ca5a99a63ee6d5ad66caadbf1e87c84165f24c228ada235ca168a",
+  "sha256": "09436084d19edc4e5170ef7f978ec0f4742cfce3689398c9b34b81e7f7880059",
+  "files": 35,
+  "bytes": 822308,
+  "precache": {
+    "files": 27,
+    "bytes": 805356,
+    "urls": [
+      "/",
+      "/assets/drag-measure-DojnOhCT.js",
+      "/assets/index-BFiu33cz.css",
+      "/assets/index-CTCA5zDF.js",
+      "/assets/layout-fetched-CfqNGabO.js",
+      "/assets/measure-COaIemYX.js",
+      "/assets/rolldown-runtime-Dl_DZoUm.js",
+      "/assets/web-client-CvG1fIqt.js",
+      "/fonts/inter-latin.woff2",
+      "/identity/favicon.svg",
+      "/identity/flag-en.svg",
+      "/identity/flag-es.svg",
+      "/identity/flag-fr.svg",
+      "/identity/jhl-transparent.png",
+      "/identity/jhl-v1-0-1-192.png",
+      "/identity/jhl-v1-0-1-512.png",
+      "/identity/jhl-v1-0-1-apple-touch-180.png",
+      "/identity/jhl-v1-0-1-maskable-512.png",
+      "/identity/jhl.svg",
+      "/manifest.webmanifest",
+      "/sounds/final_work_countdown.wav",
+      "/sounds/finished.wav",
+      "/sounds/prep_countdown.wav",
+      "/sounds/rest_countdown.wav",
+      "/sounds/rest_started.wav",
+      "/sounds/work_countdown.wav",
+      "/sounds/work_started.wav"
+    ]
+  }
+}

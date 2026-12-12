@@ -6,7 +6,9 @@ JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programme
 
 Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication M07](docs/m07-deploiement.md)
 
-Sur Android, JHL 1.0.0 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le fichier `JHL-1.0.0.apk`, son SHA-256 et la notice sont remis dans le dossier local de livraison. [Signature, installation et mises à jour](docs/m07-android-release.md) · [État de la recette](docs/m07-qualification.md)
+Sur Android, JHL 1.0.1 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le dossier `%LOCALAPPDATA%\JHL\Livraison\1.0.1` contient l’APK, son SHA-256 et la notice. Mettre à jour la version 1.0.0 avec `adb install -r JHL-1.0.1.apk` pour conserver les données locales. [Signature et mises à jour](docs/m07-android-release.md#installer-ou-mettre-à-jour) · [Recette M07-BIS](docs/m07-bis-qualification.md)
+
+Le monogramme officiel est disponible en [SVG maître](public/identity/jhl.svg) et en [PNG transparent](public/identity/jhl-transparent.png). La planche montre les déclinaisons Web et Android. [Planche](docs/proofs/m07-bis/declinaisons.png)
 
 ## Web local
 
@@ -66,3 +68,4 @@ L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk
 - [Contrat temporel v1](docs/m01-contrat-temporel.md), [contrat du bridge](docs/m03-contrat-bridge.md) et [direction artistique](docs/design-direction.md).
 - [Qualification M06](docs/m06-qualification.md), [mesures de performance](docs/m06-performance.md) et [comparaisons visuelles](docs/proofs/m06/).
 - [Mission M07](missions/M07.md), [qualification](docs/m07-qualification.md) et [preuves](docs/proofs/m07/).
+- [Mission M07-BIS](missions/M07-BIS.md), [qualification](docs/m07-bis-qualification.md) et [preuves](docs/proofs/m07-bis/).

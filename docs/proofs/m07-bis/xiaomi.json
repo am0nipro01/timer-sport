@@ -1,0 +1,68 @@
+{
+  "device": "Xiaomi 17 physique",
+  "android": "17",
+  "hyperOS": "3.0.335.0",
+  "package": "com.l0rdtek.jhl",
+  "apkSha256": "5c24cb2dc638941644a4b8bddb0b4a0039de7e92fdaa4346a8a887395e069067",
+  "install": "adb -d install -r · Success",
+  "versionBefore": "1.0.0 (2)",
+  "versionAfter": "1.0.1 (3)",
+  "firstInstallTimePreserved": true,
+  "configurationPreserved": {
+    "series": 3,
+    "workSeconds": 15,
+    "restSeconds": 10,
+    "observedCropPixelIdentical": true
+  },
+  "settingsPreserved": {
+    "language": "fr",
+    "theme": "dark"
+  },
+  "programCreatedOnVersion100AndObservedOnVersion101": "M07BIS-Recette",
+  "coldLaunchTotalMs": 142,
+  "shortWorkout": {
+    "setupSeconds": 70,
+    "naturalFinishObserved": true,
+    "startMethod": "clavier injecté par ADB",
+    "transitions": [
+      {
+        "phase": "work",
+        "tMs": 5000,
+        "publicationLateMs": 2
+      },
+      {
+        "phase": "rest",
+        "tMs": 20000,
+        "publicationLateMs": 1
+      },
+      {
+        "phase": "work",
+        "tMs": 30000,
+        "publicationLateMs": 5
+      },
+      {
+        "phase": "rest",
+        "tMs": 45000,
+        "publicationLateMs": 1
+      },
+      {
+        "phase": "work",
+        "tMs": 55000,
+        "publicationLateMs": 1
+      },
+      {
+        "phase": "finished",
+        "tMs": 70000,
+        "publicationLateMs": 0
+      }
+    ],
+    "publicationLateMaximumMs": 5
+  },
+  "launcherAndSystemViews": [
+    "xiaomi-accueil.png",
+    "xiaomi-fiche.png",
+    "xiaomi-lancement.png",
+    "xiaomi-recents.png"
+  ],
+  "testProgramRemovedAfterVerification": true
+}

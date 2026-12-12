@@ -1,0 +1,79 @@
+{
+  "source": {
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "9b6dc01a087bc5019536cbaf05b1c292f76459411f86d37e9845c4a5edbcfc20",
+    "luminanceThreshold": 138,
+    "boundsInclusive": [
+      155,
+      301,
+      1118,
+      949
+    ]
+  },
+  "master": {
+    "size": [
+      1254,
+      1254
+    ],
+    "svgSha256": "373600d85821437e9a571bb3e94d1ea74c0e55afcb5677e3d645d1e8ade4aed2",
+    "transparentPngSha256": "a942c6143a5aa53f4de0bf0784a6f95be163fd1e5fa4cdc722aafa811942d439",
+    "boundsInclusive": [
+      155,
+      301,
+      1118,
+      949
+    ]
+  },
+  "silhouette": {
+    "intersectionOverUnion": 0.99913499,
+    "differentPixels": 190,
+    "edgeDistanceP95Px": 0.0,
+    "edgeDistanceMaximumPx": 1.0,
+    "method": "Distance euclidienne bidirectionnelle des bords de masques binaires, alpha SVG >= 128."
+  },
+  "faviconSha256": "8143fd5f2fadc6a9b656b05897010b38694d31ae5835b0609b575f17e3e7ec54",
+  "sharedOutline": true,
+  "icons": {
+    "jhl-v1-0-1-apple-touch-180.png": {
+      "size": 180,
+      "maximumInkRadiusFraction": 0.423918,
+      "sha256": "2747ad5f230e04902a455cb1d2cebe9c8aa5fa796722080994a945443fdb549c"
+    },
+    "jhl-v1-0-1-192.png": {
+      "size": 192,
+      "maximumInkRadiusFraction": 0.422887,
+      "sha256": "7f58028b7d2946a1c20486a061ec5681fb959dd69a1314b94733d3f868bd8189"
+    },
+    "jhl-v1-0-1-512.png": {
+      "size": 512,
+      "maximumInkRadiusFraction": 0.422537,
+      "sha256": "bedf09cbcc2f5ebb7fa45c9254db605d49ebbcc38938786bf47af55a2955119e"
+    },
+    "jhl-v1-0-1-maskable-512.png": {
+      "size": 512,
+      "maximumInkRadiusFraction": 0.380667,
+      "sha256": "428ccfc8a578e069516abce7256c935b8e6e1f2676614cea31e308070a966d6f"
+    }
+  },
+  "android": {
+    "drawable/ic_jhl_wordmark.xml": {
+      "maximumInkRadiusOn108DpCanvas": 31.972,
+      "allowedRadiusOn108DpCanvas": 33
+    },
+    "drawable/ic_jhl_notification.xml": {
+      "maximumInkRadiusOn108DpCanvas": 45.674,
+      "allowedRadiusOn108DpCanvas": 54
+    },
+    "mipmap-anydpi/ic_launcher.xml": {
+      "maximumInkRadiusOn108DpCanvas": 45.674,
+      "allowedRadiusOn108DpCanvas": 54
+    },
+    "mipmap-anydpi/ic_launcher_round.xml": {
+      "maximumInkRadiusOn108DpCanvas": 45.674,
+      "allowedRadiusOn108DpCanvas": 54
+    }
+  }
+}

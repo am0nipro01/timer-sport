@@ -1,0 +1,21 @@
+{
+  "run": 48932516758,
+  "url": "https://github.com/am0nipro01/timer-sport/actions/runs/48932516758",
+  "gitSha": "889adaf6aa2ff085500e82d94939e57864649610",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "web",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/am0nipro01/timer-sport/actions/runs/48932516758/job/150497976560"
+    },
+    {
+      "name": "android",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/am0nipro01/timer-sport/actions/runs/48932516758/job/150497976882"
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — M07, JHL 1.0.0 pour Android et Web
+
+- JHL adopte `com.l0rdtek.jhl` en release, `versionCode` 2. Configuration de signature locale avec keystore dédié, APK release signé v2, 1 270 744 octets. Vérification avec les outils Android et livraison locale avec empreinte. Commit applicatif `5cdee2bcdac8c051ec1f1c426eb21195c813eff8`. [APK et signature](docs/m07-android-release.md)
+- Republication de `jhl` sur Workers Free le 12/12/2026 à 02:46:27 (Paris), 0 € engagé. Déploiement `fff4c566-616d-45b7-a063-a03f3e8d4689`. L’inventaire M06 est inchangé. Le passage depuis M05 conserve la séance et les données locales. La version M05 est disponible pour retour arrière. [Publication et retour arrière](docs/m07-deploiement.md) · [Preuves](docs/proofs/m07/)
+- Verdict **PARTIAL**. 90 tests Node, 26 parcours Chromium locaux, 22 hébergés et 59 tests JVM réussis. HyperOS a refusé la première installation de la release. La recette physique du binaire reste à compléter. Le porteur a retiré les campagnes physiques longues, audio et énergie du périmètre M07. [Qualification](docs/m07-qualification.md) · [Mission](missions/M07.md)
+
 ## 2026-12-12 — M06, arrêt de l’animation de la vague stabilisée
 
 - Au palier final, Motion désabonne le rappel d’animation une fois le niveau et la couleur stabilisés. Le profil de production Chromium passe de 132 à zéro rappel par fenêtre de 2,2 s, avec un temps médian du thread principal de 77,7 puis 24,5 ms. L’optimisation conserve la géométrie, les couleurs et les échéances. [Mesures](docs/m06-performance.md) · [Captures comparées](docs/proofs/m06/captures/)

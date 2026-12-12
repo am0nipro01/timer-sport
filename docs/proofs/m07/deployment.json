@@ -1,0 +1,24 @@
+{
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "worker": "jhl",
+  "plan": "Workers Free",
+  "costCommittedEur": 0,
+  "dashboardAndWranglerAccountMatch": true,
+  "previousDeployment": "9a542051-5160-4209-874c-2f2bf54dd4b8",
+  "previousVersion": "4adac5d4-081d-4761-a0c2-d3592a669c93",
+  "deploymentId": "fff4c566-616d-45b7-a063-a03f3e8d4689",
+  "versionId": "252dca46-d6f4-458c-adc0-b94c79a6fd76",
+  "trafficPercent": 100,
+  "deployedAt": "2026-12-12T02:46:27.544059+01:00",
+  "gitSha": "5cdee2bcdac8c051ec1f1c426eb21195c813eff8",
+  "buildInventorySha256": "e36275fe80e7402a80a0ea0c38311765fdf8ce6500a7fe12cf87c07f5dff3da0",
+  "newOrUpdatedAssetUploadCount": 7,
+  "publicFilesIdenticalToBuild": 32,
+  "https": {
+    "protocol": "TLS 1.3",
+    "hostnameCertificateVerified": true,
+    "httpVersion": "2",
+    "status": 200
+  },
+  "chromiumJourneysPassed": 22
+}

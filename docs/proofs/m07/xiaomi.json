@@ -1,0 +1,19 @@
+{
+  "device": "Xiaomi 17 physique",
+  "android": "17",
+  "api": 37,
+  "adb": "Windows 37.0.1",
+  "applicationId": "com.l0rdtek.jhl",
+  "apkSha256": "d547c0dffa5c214ec377c5bb5d2660d4579a5645349f44e8acefe71c2e0cd7aa",
+  "releasePackagePresentBeforeInstall": false,
+  "debugPackagePresentBeforeInstall": true,
+  "installAttempts": [
+    {
+      "method": "ADB Windows, installation initiale",
+      "result": "INSTALL_FAILED_USER_RESTRICTED",
+      "message": "Install canceled by user",
+      "origin": "PackageInstaller / HyperOS"
+    }
+  ],
+  "deviceRecipe": "non testée après le refus d’installation"
+}

@@ -1,0 +1,13 @@
+{
+  "realBuilds": true,
+  "variantA": "4d0a553e8fb2afe456a32f8abf529c1a0c04717b3bc3defba4f905e2e79c3920",
+  "variantB": "d2c5f661bf0f72c920bc0e7df8fe58a0952120e7a40571f02a4f57e04cc68a20",
+  "incompleteRejected": true,
+  "activeAndPausedSessionPreserved": true,
+  "oldCacheRetainedWhileWaiting": true,
+  "cleanupAfterClosingTabs": true,
+  "variantBOpenedOffline": true,
+  "indexedDBPreserved": true,
+  "rollbackAWithOriginStopped": true,
+  "workoutStartedWithOriginStopped": true
+}

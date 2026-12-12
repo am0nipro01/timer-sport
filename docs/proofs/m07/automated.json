@@ -1,0 +1,32 @@
+{
+  "gitSha": "5cdee2bcdac8c051ec1f1c426eb21195c813eff8",
+  "baselineGitSha": "0826ddce211c09ce2f1a064727083656ebd877d0",
+  "environment": {
+    "host": "Ubuntu WSL2",
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "jdk": "Temurin 21.0.13.1+2",
+    "gradle": "9.9.4",
+    "sdk": "37.0",
+    "buildTools": "36.0.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "wrangler": "4.173.1"
+  },
+  "passed": {
+    "nodeTest": 90,
+    "chromiumLocal": 26,
+    "chromiumHosted": 22,
+    "androidDebugJvm": 49,
+    "m02Jvm": 10,
+    "workerdProductionUpdate": 1,
+    "nativeChromiumWakeLock": 1,
+    "standaloneInstall": 1
+  },
+  "temporalFixtureCount": 19,
+  "temporalFixtureSha256": "fbba7d14bcf8d9739d0226d6a51ebc41514e237228faf9fe4855ba3b3813f911",
+  "buildBytes": 797247,
+  "precacheFiles": 25,
+  "precacheBytes": 780499,
+  "wavFiles": 7
+}

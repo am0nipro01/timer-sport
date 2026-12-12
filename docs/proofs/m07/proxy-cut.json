@@ -1,0 +1,12 @@
+{
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "browser": "159.0.8154.6",
+  "networkCut": "stopped the isolated Chromium HTTP CONNECT proxy and closed all existing TLS tunnels",
+  "playwrightOfflineEmulation": false,
+  "uncachedRequestFailed": true,
+  "workoutCompleted": true,
+  "expectedSignals": 15,
+  "submittedSignals": 15,
+  "reopenedFromServiceWorker": true,
+  "configurationPreserved": true
+}

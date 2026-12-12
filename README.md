@@ -4,7 +4,9 @@ JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programme
 
 ## Installer JHL
 
-Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication](docs/m05-deploiement.md)
+Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication M07](docs/m07-deploiement.md)
+
+Sur Android, JHL 1.0.0 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le fichier `JHL-1.0.0.apk`, son SHA-256 et la notice sont remis dans le dossier local de livraison. [Signature, installation et mises à jour](docs/m07-android-release.md) · [État de la recette](docs/m07-qualification.md)
 
 ## Web local
 
@@ -23,7 +25,7 @@ npm run cf:check
 npm run test:e2e
 ```
 
-Playwright démarre Wrangler et workerd sur le port 4173. Pour explorer le build avec les en-têtes de production, lancer `npm run cf:preview`. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. L’adaptateur Web charge le moteur TypeScript et les sept WAV locaux. Le déploiement est manuel et utilise le build qualifié. [Maintenance et retour arrière](docs/m05-deploiement.md)
+Playwright démarre Wrangler et workerd sur le port 4173. Pour explorer le build avec les en-têtes de production, lancer `npm run cf:preview`. Pour développer, utiliser `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. L’adaptateur Web charge le moteur TypeScript et les sept WAV locaux. Le déploiement est manuel et utilise le build qualifié. [Maintenance et retour arrière](docs/m07-deploiement.md)
 
 ## Android debug sous WSL2
 
@@ -63,3 +65,4 @@ L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk
 - [État courant](docs/current-state.md), [jalons](docs/roadmap.md), [mission M04-BIS](missions/M04-BIS.md) et [journal](CHANGELOG.md).
 - [Contrat temporel v1](docs/m01-contrat-temporel.md), [contrat du bridge](docs/m03-contrat-bridge.md) et [direction artistique](docs/design-direction.md).
 - [Qualification M06](docs/m06-qualification.md), [mesures de performance](docs/m06-performance.md) et [comparaisons visuelles](docs/proofs/m06/).
+- [Mission M07](missions/M07.md), [qualification](docs/m07-qualification.md) et [preuves](docs/proofs/m07/).

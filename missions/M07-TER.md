@@ -261,3 +261,9 @@ Fournir :
 Arrêter après M07-TER.
 
 Ne pas commencer M08.
+
+## Décision de publication du 12 décembre 2026
+
+Le porteur autorise explicitement la publication de JHL 1.0.2 avec les confettis et le son Grunt Birthday Party de Halo Reach, en connaissance de la réserve relative aux droits de redistribution. JHL est une application gratuite, non commerciale et sans publicité.
+
+La décision couvre le déploiement du lot local déjà qualifié sur le Worker `jhl` en offre Free à son URL actuelle, et la création du tag `v1.0.2` avec l’inventaire précis de la variante publiée. L’APK signé 1.0.2 déjà livré est conservé. La provenance du son et le statut des droits figurent dans la recette. [Qualification et publication](../docs/m07-ter-qualification.md)

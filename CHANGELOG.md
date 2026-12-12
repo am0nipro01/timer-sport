@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — M07-TER, publication PWA de JHL 1.0.2
+
+- Publication du lot qualifié avec le cri Grunt Birthday Party sur le Worker `jhl`, version `0c4e5fc6` à 100 %, Workers Free, 0 €. La décision du porteur et la réserve relative aux droits de redistribution sont annexées à la mission. Le tag annoté `v1.0.2` référence l’inventaire de cette variante. [Décision](missions/M07-TER.md#décision-de-publication-du-12-décembre-2026) · [Inventaire](docs/proofs/m07-ter/publication.json)
+- Verdict **PASS WITH RESERVATIONS**. 26 parcours Chromium sur HTTPS, installation autonome, lecture hors ligne et retour des données vérifiés. Trois essais sur l’origine publiée mesurent de 6,0 à 7,5 ms entre la soumission sonore et le premier dessin. La sonde de bascule en direct a expiré et le rejeu des deux lots exacts passe. L’APK signé 1.0.2 est conservé avec sa signature et son empreinte d’origine. Retour Web documenté vers `2ea22720-874d-4ddb-8dba-395a53b27f47`. [Qualification](docs/m07-ter-qualification.md)
+
 ## 2026-12-12 — M07-TER, célébration de fin JHL 1.0.2
 
 - La fin fraîche du moteur lance la gerbe de confettis Motion au premier plan. L’arrêt, le mouvement réduit et le retour sur une fin déjà traitée ont été vérifiés. Commit applicatif `6274766f0bd432c6f9558f7cadc3fc6b5a64503a`. [Mission](missions/M07-TER.md) · [Direction artistique](docs/design-direction.md#célébration-de-fin-m07-ter)

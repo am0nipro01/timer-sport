@@ -4,13 +4,13 @@ JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programme
 
 ## Installer JHL
 
-Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication 1.0.1](docs/m07-bis-qualification.md#publication-cloudflare)
+Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication 1.0.2](docs/m07-ter-qualification.md#publication-et-reprise)
 
-Sur Android, JHL 1.0.1 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le dossier `%LOCALAPPDATA%\JHL\Livraison\1.0.1` contient l’APK, son SHA-256 et la notice. Mettre à jour la version 1.0.0 avec `adb install -r JHL-1.0.1.apk` pour conserver les données locales. [Signature et mises à jour](docs/m07-android-release.md#installer-ou-mettre-à-jour) · [Recette M07-BIS](docs/m07-bis-qualification.md)
+Sur Android, JHL 1.0.2 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le dossier `%LOCALAPPDATA%\JHL\Livraison\1.0.2-essai-local` contient l’APK signé et son SHA-256. La mise à jour avec `adb install -r JHL-1.0.2.apk` a conservé la configuration sur le Xiaomi 17. [Signature et mises à jour](docs/m07-android-release.md#installer-ou-mettre-à-jour) · [Recette M07-TER](docs/m07-ter-qualification.md#android-et-vidéo-locale)
 
 Le monogramme officiel est disponible en [SVG maître](public/identity/jhl.svg) et en [PNG transparent](public/identity/jhl-transparent.png). La planche montre les déclinaisons Web et Android. [Planche](docs/proofs/m07-bis/declinaisons.png)
 
-Le code de la version candidate 1.0.2 ajoute les confettis à la fin naturelle d’une séance au premier plan. La préférence de mouvement réduit est respectée. L’essai du cri Grunt Birthday Party utilise une variante locale. La version publique reste 1.0.1 pendant la vérification des droits. [Mission M07-TER](missions/M07-TER.md) · [Recette et artefacts locaux](docs/m07-ter-qualification.md)
+JHL 1.0.2 ajoute les confettis à la fin naturelle d’une séance au premier plan et respecte la préférence de mouvement réduit. La PWA publiée joue le cri Grunt Birthday Party. Le tag `v1.0.2` documente cette variante et la réserve sur les droits de redistribution. [Mission M07-TER](missions/M07-TER.md) · [Recette et inventaire](docs/m07-ter-qualification.md)
 
 ## Web local
 

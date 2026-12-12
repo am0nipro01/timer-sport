@@ -1,0 +1,15 @@
+JHL — provenance des signaux
+
+Les six fichiers prep_countdown.wav, work_started.wav, work_countdown.wav,
+rest_started.wav, rest_countdown.wav et final_work_countdown.wav sont des
+synthèses du projet JHL sous CC0 1.0 Universel.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+finished.wav reprend le cri « Grunt Birthday Party » associé à Halo: Reach,
+fourni par Myinstants et converti en WAV pour JHL 1.0.2.
+https://www.myinstants.com/en/instant/grunt-birthday-party/
+
+JHL est gratuit, sans publicité et distribué à titre non commercial.
+L’autorisation des ayants droit pour la redistribution de finished.wav reste
+à établir.
+https://www.xbox.com/en-US/developers/rules

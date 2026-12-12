@@ -2,8 +2,6 @@
 <resources>
     <string name="app_name" translatable="false">JHL</string>
     <string name="title_activity_main" translatable="false">JHL</string>
-    <string name="package_name" translatable="false">org.example.intervaltimer.dev</string>
-    <string name="custom_url_scheme" translatable="false">org.example.intervaltimer.dev</string>
     <string name="timer_channel">Séance JHL</string>
     <string name="timer_audio">Chargement des sons</string>
     <string name="timer_prep">Préparation</string>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-12 — M07-TER, célébration de fin JHL 1.0.2
+
+- La fin fraîche du moteur lance la gerbe de confettis Motion au premier plan. L’arrêt, le mouvement réduit et le retour sur une fin déjà traitée ont été vérifiés. Commit applicatif `6274766f0bd432c6f9558f7cadc3fc6b5a64503a`. [Mission](missions/M07-TER.md) · [Direction artistique](docs/design-direction.md#célébration-de-fin-m07-ter)
+- Essai local du WAV Grunt Birthday Party de 2,64 s. Maximum mesuré entre la soumission sonore et le premier dessin de 9,1 ms dans Chromium et 19,8 ms sur le Xiaomi instrumenté. L’APK d’essai signé avec le certificat M07 a été installé sans désinstallation. La capture Xiaomi confirme la lecture intégrale. [Preuves et qualification](docs/m07-ter-qualification.md)
+- Verdict **PARTIAL**. Tests locaux réussis et 22 parcours hébergés sur JHL 1.0.1. Les droits du cri conditionnent la publication et le tag 1.0.2. Le Worker `jhl` continue de servir 1.0.1. Un retour du code passe par le revert du commit applicatif. Une mise à jour Android de retour emploie le même certificat et un code supérieur à 4. [Publication et reprise](docs/m07-ter-qualification.md#publication-et-reprise)
+
 ## 2026-12-12 — M07-BIS, monogramme officiel JHL 1.0.1
 
 - Tracé fidèle à l’image approuvée, icônes Android et PWA, favicon SVG, Apple Touch 180 px et PNG transparent. Les URLs versionnées facilitent le rafraîchissement des icônes d’une installation existante. Commit applicatif `889adaf6aa2ff085500e82d94939e57864649610`. [Mission](missions/M07-BIS.md) · [Planche](docs/proofs/m07-bis/declinaisons.png)

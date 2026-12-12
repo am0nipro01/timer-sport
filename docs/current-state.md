@@ -26,6 +26,8 @@
 
 - **M07-BIS PASS WITH RESERVATIONS — JHL 1.0.1.** Le tag `v1.0.1` pointe sur le commit applicatif `889adaf6aa2ff085500e82d94939e57864649610`. APK signé avec le certificat M07. Mise à jour Xiaomi 17, conservation des données et séance de 70 s à 3/3 vérifiées. La PWA publiée sur `jhl` par import du dossier s’installe et se rouvre hors ligne sur HTTPS. Version Cloudflare `2ea22720-874d-4ddb-8dba-395a53b27f47`, 100 % du trafic, Workers Free, 0 €. Transition M07 → M07-BIS, 90 tests Node, 26 Chromium locaux, 22 hébergés, 49 JVM, 10 JVM historiques et les deux jobs CI sur `main` réussis. L’identifiant de déploiement est indisponible via Wrangler. [Qualification](m07-bis-qualification.md) · [Planche](proofs/m07-bis/declinaisons.png) · [Mission](../missions/M07-BIS.md)
 
+- **M07-TER PARTIAL — JHL 1.0.2, essai local.** Gerbe inspirée de l’aperçu Confetti et signal final alignés sur une seule publication fraîche du moteur. Commit applicatif `6274766f0bd432c6f9558f7cadc3fc6b5a64503a` intégré à `main` avec les deux jobs CI réussis. Écart logiciel maximal de 9,1 ms dans Chromium et 19,8 ms dans la WebView du Xiaomi instrumenté, trois séances chacun. Le Xiaomi a reçu la mise à jour signée avec le certificat M07. La capture confirme la lecture intégrale du WAV d’essai. 91 tests Node, 30 Chromium locaux, 22 hébergés sur la version 1.0.1, 50 JVM et 10 historiques réussis. La variation de volume par ADB reste non qualifiée. Les droits du cri restent à établir avant publication ou tag de la version complète. [Qualification](m07-ter-qualification.md) · [Mission](../missions/M07-TER.md) · [CI](https://github.com/am0nipro01/timer-sport/actions/runs/48940066671)
+
 ## Choix techniques
 
 | Choix | Statut et justification |
@@ -40,4 +42,4 @@
 
 ## Prochaine action
 
-M07-BIS est clos. Le prochain jalon est M08. Son critère de fin est une recette sur iPhone physique dans Safari et depuis l’icône installée, avec relevé du comportement hors ligne, du Wake Lock et de l’audio. [Périmètre M08](roadmap.md#jalons-proposés)
+Établir l’autorisation de redistribution du cri dans le Web, l’APK et les médias publics de JHL. Le critère de reprise est un accord qui couvre cet enregistrement et ces supports. [Qualification M07-TER](m07-ter-qualification.md#publication-et-reprise)

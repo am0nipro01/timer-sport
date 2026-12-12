@@ -10,6 +10,8 @@ Sur Android, JHL 1.0.1 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultér
 
 Le monogramme officiel est disponible en [SVG maître](public/identity/jhl.svg) et en [PNG transparent](public/identity/jhl-transparent.png). La planche montre les déclinaisons Web et Android. [Planche](docs/proofs/m07-bis/declinaisons.png)
 
+Le code de la version candidate 1.0.2 ajoute les confettis à la fin naturelle d’une séance au premier plan. La préférence de mouvement réduit est respectée. L’essai du cri Grunt Birthday Party utilise une variante locale. La version publique reste 1.0.1 pendant la vérification des droits. [Mission M07-TER](missions/M07-TER.md) · [Recette et artefacts locaux](docs/m07-ter-qualification.md)
+
 ## Web local
 
 Environnement de référence sous WSL2 avec Node.js 24.24.0 LTS et npm 11.21.3. Si le binaire du chantier M00 existe, l’activer avec `export PATH="$PWD/.m00-tools/node-v24.24.0-linux-x64/bin:$PATH"`.
@@ -69,3 +71,4 @@ L’APK historique se trouve dans `android/app/build/outputs/apk/m02/app-m02.apk
 - [Qualification M06](docs/m06-qualification.md), [mesures de performance](docs/m06-performance.md) et [comparaisons visuelles](docs/proofs/m06/).
 - [Mission M07](missions/M07.md), [qualification](docs/m07-qualification.md) et [preuves](docs/proofs/m07/).
 - [Mission M07-BIS](missions/M07-BIS.md), [qualification](docs/m07-bis-qualification.md) et [preuves](docs/proofs/m07-bis/).
+- [Mission M07-TER](missions/M07-TER.md) et [qualification de la célébration](docs/m07-ter-qualification.md).

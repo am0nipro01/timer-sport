@@ -4,7 +4,7 @@
 
 - JHL adopte `com.l0rdtek.jhl` en release, `versionCode` 2. Configuration de signature locale avec keystore dédié, APK release signé v2, 1 270 744 octets. Vérification avec les outils Android et livraison locale avec empreinte. Commit applicatif `5cdee2bcdac8c051ec1f1c426eb21195c813eff8`. [APK et signature](docs/m07-android-release.md)
 - Republication de `jhl` sur Workers Free le 12/12/2026 à 02:46:27 (Paris), 0 € engagé. Déploiement `fff4c566-616d-45b7-a063-a03f3e8d4689`. L’inventaire M06 est inchangé. Le passage depuis M05 conserve la séance et les données locales. La version M05 est disponible pour retour arrière. [Publication et retour arrière](docs/m07-deploiement.md) · [Preuves](docs/proofs/m07/)
-- Verdict **PARTIAL**. 90 tests Node, 26 parcours Chromium locaux, 22 hébergés et 59 tests JVM réussis. HyperOS a refusé la première installation de la release. La recette physique du binaire reste à compléter. Le porteur a retiré les campagnes physiques longues, audio et énergie du périmètre M07. [Qualification](docs/m07-qualification.md) · [Mission](missions/M07.md)
+- Verdict **PASS WITH RESERVATIONS**. 90 tests Node, 26 parcours Chromium locaux, 22 hébergés et 59 tests JVM réussis. Après le refus initial d’HyperOS, la seconde tentative installe la release sur le Xiaomi et son SHA-256 concorde. Séance de 70 s achevée sous verrouillage, notifications, commandes, départ hors ligne, langues, thèmes et persistance vérifiés. Contraste historique et confirmation manuelle de Démarrer restent en réserve. Le porteur a retiré les campagnes physiques longues, audio et énergie du périmètre M07. [Qualification](docs/m07-qualification.md) · [Mission](missions/M07.md)
 
 ## 2026-12-12 — M06, arrêt de l’animation de la vague stabilisée
 

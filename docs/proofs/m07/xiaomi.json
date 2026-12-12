@@ -2,6 +2,8 @@
   "device": "Xiaomi 17 physique",
   "android": "17",
   "api": 37,
+  "hyperOS": "3.0.335.0",
+  "webView": "158.0.8127.92",
   "adb": "Windows 37.0.1",
   "applicationId": "com.l0rdtek.jhl",
   "apkSha256": "d547c0dffa5c214ec377c5bb5d2660d4579a5645349f44e8acefe71c2e0cd7aa",
@@ -13,7 +15,44 @@
       "result": "INSTALL_FAILED_USER_RESTRICTED",
       "message": "Install canceled by user",
       "origin": "PackageInstaller / HyperOS"
+    },
+    {
+      "method": "ADB Windows, nouvelle tentative",
+      "result": "Success",
+      "installedSha256MatchesDeliveredApk": true
     }
   ],
-  "deviceRecipe": "non testée après le refus d’installation"
+  "installedVersion": {"name": "1.0.0", "code": 2, "debuggable": false},
+  "debugPackagePresentAfterInstall": true,
+  "coldLaunchTotalMs": 220,
+  "appInfo": {"name": "JHL", "version": "1.0.0", "iconObserved": true},
+  "observedCrashes": 0,
+  "notificationPermissionPromptObserved": true,
+  "nativeControlApplied": {"notificationResume": 1, "notificationPause": 1, "bridgeSkip": 2, "bridgeConfirmStop": 1},
+  "pausedSecondsBeforeResume": 12,
+  "pausedSecondsAfterPause": 10,
+  "visibleStateOnReturn": "Effort 1/3 en pause, 00:10",
+  "notificationAfterConfirmedStop": false,
+  "lockedRun": "android-locked.json",
+  "visibleStateAfterUnlock": "Séance terminée, 3/3",
+  "localizedNotification": {"fr": "Effort · Série 1 sur 3 · Pause", "en": "Set 1 of 3 · Pause", "es": "Preparación · Serie 1 de 3 · Pausa"},
+  "releaseInterface": {
+    "screens": ["Configuration", "Entraînement", "Programmes", "Paramètres"],
+    "themes": ["dark", "light"],
+    "languages": ["fr", "en", "es"],
+    "durationPickerChangedEffortAndRestBySwipe": true,
+    "configurationThemeLanguageAndProgramPersistedAfterColdLaunch": true,
+    "programLoadedRestoringThreeSetsAnd70Seconds": true,
+    "testProgramRemovedAfterVerification": true,
+    "manualStartConfirmation": false
+  },
+  "offlineAndPermissionDenied": {
+    "airplaneModeEnabled": true,
+    "wifiOff": true,
+    "activeDefaultNetwork": false,
+    "coldLaunchAndWorkoutStart": true,
+    "nativeNotificationPresent": false,
+    "bridgePauseAndConfirmedStopApplied": true,
+    "priorRadioSettingsAndPermissionRestored": true
+  }
 }

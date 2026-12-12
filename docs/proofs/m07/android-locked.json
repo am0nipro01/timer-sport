@@ -1,0 +1,186 @@
+{
+  "configuration": {
+    "preparationSeconds": 5,
+    "series": 3,
+    "workSeconds": 15,
+    "restSeconds": 10,
+    "durationSeconds": 70
+  },
+  "transitionDelaysMs": {
+    "medianDeadline": 0.0,
+    "maximumDeadline": 1,
+    "maximumLocked": 0,
+    "startPublication": 1
+  },
+  "transitions": [
+    {
+      "phase": "preparation",
+      "index": 0,
+      "theoreticalMs": 0,
+      "observedMs": 1,
+      "delayMs": 1,
+      "interactive": true,
+      "deviceLocked": false
+    },
+    {
+      "phase": "work",
+      "index": 1,
+      "theoreticalMs": 5000,
+      "observedMs": 5001,
+      "delayMs": 1,
+      "interactive": true,
+      "deviceLocked": false
+    },
+    {
+      "phase": "rest",
+      "index": 2,
+      "theoreticalMs": 20000,
+      "observedMs": 20000,
+      "delayMs": 0,
+      "interactive": false,
+      "deviceLocked": true
+    },
+    {
+      "phase": "work",
+      "index": 3,
+      "theoreticalMs": 30000,
+      "observedMs": 30000,
+      "delayMs": 0,
+      "interactive": false,
+      "deviceLocked": true
+    },
+    {
+      "phase": "rest",
+      "index": 4,
+      "theoreticalMs": 45000,
+      "observedMs": 45000,
+      "delayMs": 0,
+      "interactive": false,
+      "deviceLocked": true
+    },
+    {
+      "phase": "work",
+      "index": 5,
+      "theoreticalMs": 55000,
+      "observedMs": 55000,
+      "delayMs": 0,
+      "interactive": false,
+      "deviceLocked": true
+    },
+    {
+      "phase": "finished",
+      "index": null,
+      "theoreticalMs": 70000,
+      "observedMs": 70000,
+      "delayMs": 0,
+      "interactive": false,
+      "deviceLocked": true
+    }
+  ],
+  "soundPool": {
+    "expected": 24,
+    "submitted": 24,
+    "discarded": 0,
+    "maximumSubmissionDelayMs": 5
+  },
+  "notificationSamples": [
+    {
+      "label": "preparation",
+      "wakefulness": "Awake",
+      "keyguardShowing": false,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Préparation)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 1 sur 3)"
+      ]
+    },
+    {
+      "label": "background-first-work",
+      "wakefulness": "Awake",
+      "keyguardShowing": false,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Effort)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 1 sur 3)"
+      ]
+    },
+    {
+      "label": "locked-first-work",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Effort)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 1 sur 3)"
+      ]
+    },
+    {
+      "label": "locked-first-rest",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Repos)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 1 sur 3)"
+      ]
+    },
+    {
+      "label": "locked-second-work",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Effort)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 2 sur 3)"
+      ]
+    },
+    {
+      "label": "locked-second-rest",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Repos)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 2 sur 3)"
+      ]
+    },
+    {
+      "label": "locked-final-work",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": true,
+      "notification": [
+        "[0] \"Pause\" -> PendingIntent",
+        "android.title=String (Effort)",
+        "android.chronometerCountDown=Boolean (true)",
+        "android.showChronometer=Boolean (true)",
+        "android.text=String (Série 3 sur 3)"
+      ]
+    },
+    {
+      "label": "after-finish-without-waking",
+      "wakefulness": "Dozing",
+      "keyguardShowing": true,
+      "foregroundService": false,
+      "notification": []
+    }
+  ]
+}

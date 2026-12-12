@@ -1,0 +1,28 @@
+{
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "worker": "jhl",
+  "workersDevAccountSubdomain": "amoni-pro01.workers.dev",
+  "accountVerifiedWithWrangler": true,
+  "plan": "Workers Free",
+  "costCommittedEur": 0,
+  "deploymentId": "9a542051-5160-4209-874c-2f2bf54dd4b8",
+  "versionId": "4adac5d4-081d-4761-a0c2-d3592a669c93",
+  "trafficPercent": 100,
+  "deployedAt": "2026-12-12T00:55:45+01:00",
+  "gitSha": "6a4c9101321238e72d61d53d79dc65aad05493bd",
+  "sha256BuildInventory": "9dc5a2ab69a2eee95f2011160582091188f9e0a4002c7afd27ccd8dc44166fcc",
+  "staticFilesUploaded": 32,
+  "https": {
+    "protocol": "TLS 1.3",
+    "certificateHostnameValid": true,
+    "comparedResponses": 26,
+    "expectedMissingPaths": 7
+  },
+  "chromiumJourneysPassed": 21,
+  "deployedCommitCi": {
+    "run": 48902223291,
+    "attempt": 2,
+    "web": "success",
+    "android": "success"
+  }
+}

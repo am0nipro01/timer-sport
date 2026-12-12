@@ -1,0 +1,37 @@
+{
+  "release": "4d0a553e8fb2afe456a32f8abf529c1a0c04717b3bc3defba4f905e2e79c3920",
+  "sha256": "9dc5a2ab69a2eee95f2011160582091188f9e0a4002c7afd27ccd8dc44166fcc",
+  "files": 33,
+  "bytes": 797295,
+  "precache": {
+    "files": 25,
+    "bytes": 780547,
+    "urls": [
+      "/",
+      "/assets/drag-measure-JoGUEB-L.js",
+      "/assets/index-BFiu33cz.css",
+      "/assets/index-Dy0hLhe4.js",
+      "/assets/layout-fetched-B-CaAZwU.js",
+      "/assets/measure-Do7PVzQf.js",
+      "/assets/rolldown-runtime-Dl_DZoUm.js",
+      "/assets/web-client-Ca-EeFuu.js",
+      "/fonts/inter-latin.woff2",
+      "/identity/favicon.svg",
+      "/identity/flag-en.svg",
+      "/identity/flag-es.svg",
+      "/identity/flag-fr.svg",
+      "/identity/jhl-192.png",
+      "/identity/jhl-512.png",
+      "/identity/jhl-maskable-512.png",
+      "/identity/jhl.svg",
+      "/manifest.webmanifest",
+      "/sounds/final_work_countdown.wav",
+      "/sounds/finished.wav",
+      "/sounds/prep_countdown.wav",
+      "/sounds/rest_countdown.wav",
+      "/sounds/rest_started.wav",
+      "/sounds/work_countdown.wav",
+      "/sounds/work_started.wav"
+    ]
+  }
+}

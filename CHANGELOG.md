@@ -3,7 +3,7 @@
 ## 2026-12-12 — M05, PWA et Cloudflare Workers
 
 - La PWA JHL ajoute un précache de production vérifié par empreinte, l’installation compatible, le statut hors ligne et la mise à jour sans interruption de séance. Le Wake Lock Web suit les états du moteur et la visibilité. Le porteur a approuvé le design M04-BIS et autorisé la publication Web sur Workers Free.
-- 90 tests Node, 25 parcours Chromium, 49 tests JVM Android et 10 historiques réussis localement. Les captures comparées et le scénario A → B → A sont publiables. Le retour arrière suit la procédure Cloudflare et préserve IndexedDB à origine constante. [Qualification](docs/m05-qualification.md) · [Déploiement et retour arrière](docs/m05-deploiement.md)
+- Verdict **PASS**. Publication Workers Free le 12/12/2026 à 00:55:45 (Paris), coût engagé 0 €. La version `4adac5d4-081d-4761-a0c2-d3592a669c93` correspond au commit `6a4c9101321238e72d61d53d79dc65aad05493bd`. Les 90 tests Node, 25 parcours Chromium locaux, 21 hébergés, 49 tests JVM Android et 10 historiques réussissent. Le scénario A → B → A préserve IndexedDB. [JHL](https://jhl.amoni-pro01.workers.dev) [Qualification](docs/m05-qualification.md) · [Déploiement et retour arrière](docs/m05-deploiement.md)
 
 ## 2026-12-12 — M04-BIS-DEVICE, installation de JHL sur Xiaomi 17
 

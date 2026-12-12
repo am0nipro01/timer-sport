@@ -26,4 +26,42 @@ L’adaptateur Web demande le verrou d’écran pendant un snapshot avec échéa
 
 ## Résultats
 
-Les mesures et preuves synthétiques sont dans [le dossier M05](proofs/m05/). Les mesures de navigateur correspondent à un ordinateur de bureau et le banc audio observe les soumissions au lecteur Web Audio. Les valeurs d’écran et de latence audible physiques restent à mesurer sur les appareils prévus.
+| Contrôle | Résultat observé |
+| --- | --- |
+| Dépendances et build | `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` et `npm run cf:check` réussis. 90 tests Node dont quatre tests nouveaux du Wake Lock. Aucun paquet déjà verrouillé ne change de version. |
+| Chromium local | `npm run test:e2e`, 25/25 avec Wrangler/workerd sur boucle locale. Les 21 parcours de référence sont conservés. Une erreur audio injectée utilise un profil avec Service Worker bloqué pour atteindre la couche réseau testée. |
+| Chromium hébergé | 21/21 sur l’origine HTTPS, contextes neufs. Configuration, Duration Picker, préparation de cinq secondes, effort, repos, pause/reprise, saut, confirmation d’arrêt, fin, vague, programmes, préférences et langues FR/EN/ES. Aucune violation CSP observée pendant le parcours hors ligne instrumenté. [Recette HTTPS](proofs/m05/hosted/) |
+| Installation réelle | Chromium 159.0.8154.6 en mode fenêtré, profil neuf. Vérification du nom JHL et des icônes du manifeste, installation via DevTools et lancement en fenêtre autonome. Fermeture, relance hors ligne et nouveau départ réussis. Le thème du contexte navigateur est disponible dans la fenêtre autonome du même profil Chromium. [Installation](proofs/m05/hosted/install.json) |
+| Départ hors ligne | Cache Storage complet avant le premier départ. Les sept WAV sont lus depuis le Service Worker. La séance de 16 s virtuelles produit 15/15 soumissions à Web Audio. Rechargement, fermeture/réouverture, première ouverture de Programmes, création hors ligne, langues et thème vérifiés. [Mesures](proofs/m05/hosted/offline.json) |
+| Coupure de connexion | Fermeture du proxy CONNECT réservé au profil Chromium et de ses tunnels TLS, sans émulation réseau Playwright. Une requête hors Cache Storage échoue. La séance démarre et se termine, avec 15/15 soumissions, puis la fenêtre rouvre l’application depuis le Service Worker. L’ordinateur hôte reste connecté. [Coupure isolée](proofs/m05/hosted/proxy-cut.json) |
+| Passage A → B → A | Deux versions du build sur une origine de test, dont un chunk principal distinct. Un WAV altéré rejette B et A continue. B complet attend les clients A. Une séance active conserve son compte à rebours. La fermeture d’un onglet inactif préserve la pause, puis la reprise et la fin fonctionnent hors ligne. Après la fermeture du dernier onglet, B démarre hors ligne et garde le programme, la configuration et le thème. Le retour A conserve les données et accepte un départ avec l’origine arrêtée. [Scénario](proofs/m05/local/update.json) |
+| Wake Lock | Demande, refus, API absente, visibilité, libération système et acquisition obsolète couverts par tests. Chromium fenêtré hébergé a obtenu trois sentinelles natives et les a libérées à la pause, à la fin et après arrêt confirmé. En headless, Chromium refuse nativement la demande, le parcours CI utilise un gestionnaire simulé. Maintien physique au-delà du délai de veille non mesuré. [Verrous natifs](proofs/m05/hosted/wake-lock.json) |
+| Android debug | `npm run android:sync`, `./gradlew :app:testDebugUnitTest`, `./gradlew :app:assembleDebug` et `./gradlew :app:testM02UnitTest --tests '*PrototypeTimelineTest'` réussis. 49 tests JVM et 10 historiques, Gradle 9.9.4, Temurin 21.0.13.1, SDK 37.0. Sur l’émulateur Windows Android 16 API 36 en mode avion, un toucher ADB déclenche la préparation native. Aucune inscription Service Worker, demande de Wake Lock Web, instance audio Web ni requête de chunk du moteur TS ou de WAV depuis la WebView. [Preuve Android](proofs/m05/android.json) |
+| WebKit Windows | Playwright WebKit 27.2 avec profil iPhone 15 émulé. Précache complet, réouverture hors ligne, aide d’installation FR/EN/ES, restauration de la langue et du thème après écriture IndexedDB. L’API Wake Lock est exposée. Ce port ne fournit ni `AudioContext` ni `OfflineAudioContext`, et le démarrage avec audio échoue en ligne comme hors ligne. La recette Safari et PWA installée sur iPhone se poursuit dans M08. [Preuve](proofs/m05/hosted/webkit.json) · [Port WebKit Playwright](https://playwright.dev/docs/browsers#webkit) |
+| Ressources et fixtures | Les sept WAV CC0 et les 19 fixtures communes restent identiques à la référence. SHA-256 des fixtures `fbba7d14bcf8d9739d0226d6a51ebc41514e237228faf9fe4855ba3b3813f911`. [Ressources du build](proofs/m05/build.json) |
+
+### Mesures et comparaison
+
+Conditions Web. Ubuntu WSL2 26.04, Node 24.24.0, npm 11.21.3, Playwright 1.65.2, Chromium 159.0.8154.6, fenêtre 390 × 844, premier plan logiciel. Temps relevés entre le début de l’action Playwright et l’élément attendu. Une mesure par environnement, en millisecondes arrondies. Les lectures audio comptent les soumissions au lecteur Web Audio, avec le moteur et l’horloge Playwright pour les séquences de 16 s. L’écoute et l’énergie physiques restent non mesurées.
+
+| Mesure | Référence M04-BIS | M05 local | M05 HTTPS |
+| --- | ---: | ---: | ---: |
+| Build brut | 786 439 o, 31 fichiers | 797 295 o, 33 fichiers | 32 assets publiés et un fichier de règles Cloudflare |
+| Taille et nombre de ressources précachées | Sans objet | 780 547 o, 25 | 780 547 o, 25 |
+| Premier chargement, Démarrer utilisable | Non mesuré | 186 ms | 256 ms |
+| Première ouverture → état « Hors ligne prêt » | Sans objet | 362 ms | 547 ms |
+| Rechargement hors ligne | Non mesuré | 126 ms | 118 ms |
+| Réouverture d’une fenêtre hors ligne | Non mesuré | 155 ms | 131 ms |
+| Requêtes réseau initiées par le Service Worker pendant la séance hors ligne | Sans objet | 0 | 0 |
+| Signaux attendus et soumis | Scénario M04-BIS différent | 15/15 | 15/15 |
+
+Vingt des 26 captures comparées sont identiques pixel pour pixel, dont Configuration claire et sombre, le sélecteur, les trois phases et les écrans Programmes. Les variations relevées sont limitées à l’information ajoutée sous Paramètres, trois bords animés de la vague et la zone textuelle d’Annuler dans le dialogue d’arrêt. Les tests de couleurs, de niveaux de vague, de pause, de mouvement réduit, de typographie et de tailles de 320 à 1 440 px sont conservés. Le contraste historique du texte blanc sur les parties claires de la vague reste sous WCAG AA par endroits. Le toucher ADB a réussi sur l’émulateur. Le geste manuel dans la configuration signalée sur le Xiaomi 17 reste à observer. [Comparaison](proofs/m05/visual.json) · [Durée](proofs/m05/hosted/web-selecteur-duree.png) · [Entraînement](proofs/m05/hosted/pwa-effort.png)
+
+### Corrections vérifiées
+
+- L’essai réel d’installation Chromium a relevé un manifeste bloqué par la CSP initiale. La directive `manifest-src 'self'` a permis au même navigateur d’installer et de rouvrir JHL. L’empreinte du précache a suivi ce changement de politique. Le parcours et la vérification des en-têtes restent reproductibles.
+- Le premier parcours Wake Lock headless a reçu `NotAllowedError`. La comparaison avec Chromium fenêtré a établi que le même code obtient une sentinelle native. Le parcours déterministe de CI garde l’observation des états et le parcours fenêtré garde la qualification de l’API native.
+- Sous WebKit Windows, les constructeurs Web Audio étaient absents en ligne et hors ligne. La recette vérifie séparément le cache et le stockage. Le code audio éprouvé de JHL reste en place pour les navigateurs équipés de Web Audio. Les valeurs sont une observation du port testé.
+- Le build apporte 10 856 octets bruts, soit 1,38 % sur cette référence. Son plus grand chunk passe de 510 315 à environ 514 390 octets. L’avertissement Vite au seuil de 500 kB existait déjà. Le changement de seuil ou de découpage relève d’un travail dédié.
+
+Les jobs distants sont consultables sur le workflow de `main`. Sur le commit publié, Web a réussi au premier passage. La résolution des dépendances Android a reçu HTTP 429 de Maven Central. La relance à SHA identique a fait réussir les deux jobs, sans changement du workflow ni des dépôts de dépendances pour cet incident. [Exécution du commit déployé](https://github.com/am0nipro01/timer-sport/actions/runs/48902223291) · [CI de main](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml?query=branch%3Amain)

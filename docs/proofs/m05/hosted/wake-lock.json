@@ -1,0 +1,12 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "api": "native",
+  "acquisitions": 3,
+  "releases": [
+    "pause",
+    "natural finish",
+    "confirmed stop"
+  ],
+  "physicalScreen": "not measured"
+}

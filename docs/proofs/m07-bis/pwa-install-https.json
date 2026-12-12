@@ -1,0 +1,17 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "manifestId": "https://jhl.amoni-pro01.workers.dev/",
+  "name": "JHL",
+  "icons": [
+    "identity/jhl-v1-0-1-192.png",
+    "identity/jhl-v1-0-1-512.png",
+    "identity/jhl-v1-0-1-maskable-512.png"
+  ],
+  "installabilityErrors": [],
+  "installed": true,
+  "standalone": true,
+  "reopenedOffline": true,
+  "workoutStartedOffline": true,
+  "indexedDBSharedWithTabInSameProfile": true
+}

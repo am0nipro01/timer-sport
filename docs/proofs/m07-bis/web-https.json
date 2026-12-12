@@ -1,0 +1,185 @@
+{
+  "release": "88580e4f2f2ca5a99a63ee6d5ad66caadbf1e87c84165f24c228ada235ca168a",
+  "sha256": "84bff1fe08d93533c6388e2b31f5bf8876fb9dff75213625c7ec33e30c0e5424",
+  "files": 35,
+  "bytes": 822402,
+  "precache": {
+    "files": 27,
+    "bytes": 805356,
+    "urls": [
+      "/",
+      "/assets/drag-measure-DojnOhCT.js",
+      "/assets/index-BFiu33cz.css",
+      "/assets/index-CTCA5zDF.js",
+      "/assets/layout-fetched-CfqNGabO.js",
+      "/assets/measure-COaIemYX.js",
+      "/assets/rolldown-runtime-Dl_DZoUm.js",
+      "/assets/web-client-CvG1fIqt.js",
+      "/fonts/inter-latin.woff2",
+      "/identity/favicon.svg",
+      "/identity/flag-en.svg",
+      "/identity/flag-es.svg",
+      "/identity/flag-fr.svg",
+      "/identity/jhl-transparent.png",
+      "/identity/jhl-v1-0-1-192.png",
+      "/identity/jhl-v1-0-1-512.png",
+      "/identity/jhl-v1-0-1-apple-touch-180.png",
+      "/identity/jhl-v1-0-1-maskable-512.png",
+      "/identity/jhl.svg",
+      "/manifest.webmanifest",
+      "/sounds/final_work_countdown.wav",
+      "/sounds/finished.wav",
+      "/sounds/prep_countdown.wav",
+      "/sounds/rest_countdown.wav",
+      "/sounds/rest_started.wav",
+      "/sounds/work_countdown.wav",
+      "/sounds/work_started.wav"
+    ]
+  },
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "verifiedPublicAssetCount": 34,
+  "headers": {
+    "standardChecksPassed": true,
+    "contentTypeManifest": "application/manifest+json",
+    "contentTypeFont": "font/woff2",
+    "robots": "noindex, nofollow"
+  },
+  "assets": {
+    "/assets/drag-measure-DojnOhCT.js": {
+      "mimeType": "text/javascript",
+      "sha256": "89e1860d2bee3b7b319135a6f9c3b500f0e3cd808d8d19f622ea581a143f4a70"
+    },
+    "/assets/index-BFiu33cz.css": {
+      "mimeType": "text/css",
+      "sha256": "151dd60e8522898aadc2015f6f4c79b8b4e1ba48155bb30c7c5a37df0126c572"
+    },
+    "/assets/index-CTCA5zDF.js": {
+      "mimeType": "text/javascript",
+      "sha256": "5e1df5f57f5e1faa6c062f5afa9bb85a78e53e75fa6a380d387e1511e8c1379f"
+    },
+    "/assets/layout-fetched-CfqNGabO.js": {
+      "mimeType": "text/javascript",
+      "sha256": "c54371691cd433734dbf4e8ed9f503d54f087c105ae706a69179ea8002a27a60"
+    },
+    "/assets/measure-COaIemYX.js": {
+      "mimeType": "text/javascript",
+      "sha256": "e9b9abafabf6facbe155b50e82e551d29a2bd0323c225feac18cb03639886480"
+    },
+    "/assets/rolldown-runtime-Dl_DZoUm.js": {
+      "mimeType": "text/javascript",
+      "sha256": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89"
+    },
+    "/assets/web-client-CvG1fIqt.js": {
+      "mimeType": "text/javascript",
+      "sha256": "32f856100059a8d9fcda6d61c67eb5c195dfca974452cc6dad87a4ba8fafac6a"
+    },
+    "/fonts/OFL-Inter.txt": {
+      "mimeType": "text/plain",
+      "sha256": "5dd548d31a85f756e01d63e00d7faf1e324103ed3e9102fcbbabf2cc2db6dd39"
+    },
+    "/fonts/inter-latin.woff2": {
+      "mimeType": "font/woff2",
+      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+    },
+    "/identity/favicon.svg": {
+      "mimeType": "image/svg+xml",
+      "sha256": "8143fd5f2fadc6a9b656b05897010b38694d31ae5835b0609b575f17e3e7ec54"
+    },
+    "/identity/flag-en.svg": {
+      "mimeType": "image/svg+xml",
+      "sha256": "58816064488f48875d57ebe223be112dc644b1b542ec522cd8e852096bb3bbb7"
+    },
+    "/identity/flag-es.svg": {
+      "mimeType": "image/svg+xml",
+      "sha256": "b777e1e5a48bbe322f6ab48ce1e3e54b5f9095f694b917a58055a3cee28e17aa"
+    },
+    "/identity/flag-fr.svg": {
+      "mimeType": "image/svg+xml",
+      "sha256": "e81cc340d3728d8b9e8d3f47010900efa2d53d45a61918c4159f24d2635eb541"
+    },
+    "/identity/jhl-transparent.png": {
+      "mimeType": "image/png",
+      "sha256": "a942c6143a5aa53f4de0bf0784a6f95be163fd1e5fa4cdc722aafa811942d439"
+    },
+    "/identity/jhl-v1-0-1-192.png": {
+      "mimeType": "image/png",
+      "sha256": "7f58028b7d2946a1c20486a061ec5681fb959dd69a1314b94733d3f868bd8189"
+    },
+    "/identity/jhl-v1-0-1-512.png": {
+      "mimeType": "image/png",
+      "sha256": "bedf09cbcc2f5ebb7fa45c9254db605d49ebbcc38938786bf47af55a2955119e"
+    },
+    "/identity/jhl-v1-0-1-apple-touch-180.png": {
+      "mimeType": "image/png",
+      "sha256": "2747ad5f230e04902a455cb1d2cebe9c8aa5fa796722080994a945443fdb549c"
+    },
+    "/identity/jhl-v1-0-1-maskable-512.png": {
+      "mimeType": "image/png",
+      "sha256": "428ccfc8a578e069516abce7256c935b8e6e1f2676614cea31e308070a966d6f"
+    },
+    "/identity/jhl.svg": {
+      "mimeType": "image/svg+xml",
+      "sha256": "373600d85821437e9a571bb3e94d1ea74c0e55afcb5677e3d645d1e8ade4aed2"
+    },
+    "/": {
+      "mimeType": "text/html",
+      "sha256": "5e9e69104c367fc87add3717c6147cb7ce4ec7a94a91ded6317a95f55c4b43d6"
+    },
+    "/licenses/Lucide-ISC.txt": {
+      "mimeType": "text/plain",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    "/licenses/Radix-MIT.txt": {
+      "mimeType": "text/plain",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    "/licenses/SmoothUI-MIT.txt": {
+      "mimeType": "text/plain",
+      "sha256": "9877f4310c0549e5ce26affe52ba97c4e60325472bdcdd308a92fccd90f119cc"
+    },
+    "/licenses/shadcn-MIT.txt": {
+      "mimeType": "text/plain",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    "/manifest.webmanifest": {
+      "mimeType": "application/manifest+json",
+      "sha256": "723b84761564b30b7d32547d288e27d9a786854dc5e7dca467b16e02353b4a20"
+    },
+    "/sounds/LICENSE.txt": {
+      "mimeType": "text/plain",
+      "sha256": "7f48a5b53777a9224450c27dd9758f15aa2ea2a0e67efc489eeab606e07d75f7"
+    },
+    "/sounds/final_work_countdown.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "2e0ab8baa716c151d204260d60878f9cdc0a2b0c68715895fdd0ebab12aeadd6"
+    },
+    "/sounds/finished.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "c588adf6ce0fb17a58fe96b0d53a840f81e305d00e69b114732fe3168094851e"
+    },
+    "/sounds/prep_countdown.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "3df2d54a54171a81a77ae5a34de5d386e681b89666b63daf4e8d856fa1f060e8"
+    },
+    "/sounds/rest_countdown.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "896bd1ae8b26f3f5977064aa767417096977947780f765950d6a5e045e902d52"
+    },
+    "/sounds/rest_started.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "3b83aa02659d1e2a48e64ea39c1a1ae180bc18ae4855a7bbe01ce40909c2f790"
+    },
+    "/sounds/work_countdown.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "f8b5af1e1bf5760267558114d4841180157bbb98ec2d6a71411f7ce1b49a70dd"
+    },
+    "/sounds/work_started.wav": {
+      "mimeType": "audio/wav",
+      "sha256": "59e1c99bd0571dbd8d0790ccc1de096c975ef0a10e1f019d2bcd62e925749f37"
+    },
+    "/sw.js": {
+      "mimeType": "text/javascript",
+      "sha256": "57968bc5152bc83f44443af15373aa98d82b86c440dfc91d2f3fcdd7fc0712f9"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+--- _headers
++++ _headers
+@@ -12,6 +12,7 @@
+ /sw.js
+   Cache-Control: no-cache
+ /manifest.webmanifest
++  Content-Type: application/manifest+json
+   Cache-Control: no-cache
+ /assets/*
+   Cache-Control: public, max-age=31536000, immutable
+@@ -21,3 +22,5 @@
+   Cache-Control: no-cache
+ /sounds/*
+   Cache-Control: no-cache
++/fonts/inter-latin.woff2
++  Content-Type: font/woff2

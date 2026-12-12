@@ -4,7 +4,7 @@ JHL est un minuteur d’intervalles pour les entraînements. Minuteur, Programme
 
 ## Installer JHL
 
-Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication M07](docs/m07-deploiement.md)
+Ouvrir [JHL](https://jhl.amoni-pro01.workers.dev) dans Safari sur iPhone, puis choisir **Partager**, **Ajouter à l’écran d’accueil**, **Ouvrir comme app web** si l’option apparaît, et **Ajouter**. Ouvrir JHL depuis l’icône et attendre **Hors ligne prêt** dans Paramètres. Dans Chromium, utiliser la commande d’installation du navigateur ou le bouton dans Paramètres lorsqu’il apparaît. Une première visite connectée prépare les ressources. [Procédure et limites iPhone](docs/m05-qualification.md#installation-et-premier-plan-sur-iphone) · [Publication 1.0.1](docs/m07-bis-qualification.md#publication-cloudflare)
 
 Sur Android, JHL 1.0.1 utilise `com.l0rdtek.jhl` et requiert Android 8 ou ultérieur. Le dossier `%LOCALAPPDATA%\JHL\Livraison\1.0.1` contient l’APK, son SHA-256 et la notice. Mettre à jour la version 1.0.0 avec `adb install -r JHL-1.0.1.apk` pour conserver les données locales. [Signature et mises à jour](docs/m07-android-release.md#installer-ou-mettre-à-jour) · [Recette M07-BIS](docs/m07-bis-qualification.md)
 

@@ -4,12 +4,31 @@
   "sameM07Account": true,
   "plan": "Workers Free",
   "costCommittedEur": 0,
-  "dashboardVersionAt100Percent": "252dca46-d6f4-458c-adc0-b94c79a6fd76",
-  "previousDeploymentId": "fff4c566-616d-45b7-a063-a03f3e8d4689",
-  "publicationSuccessful": false,
-  "statusDenied": true,
-  "deployDenied": true,
-  "publicM07BytesVerifiedAfterDeployRefusal": true,
-  "publicBuildInventorySha256": "e36275fe80e7402a80a0ea0c38311765fdf8ce6500a7fe12cf87c07f5dff3da0",
-  "publicServiceWorkerRelease": "d2c5f661bf0f72c920bc0e7df8fe58a0952120e7a40571f02a4f57e04cc68a20"
+  "publicationSuccessful": true,
+  "source": "Cloudflare Dashboard, folder import performed by the owner",
+  "applicationCommit": "889adaf6aa2ff085500e82d94939e57864649610",
+  "activeVersionId": "2ea22720-874d-4ddb-8dba-395a53b27f47",
+  "activeDeploymentId": null,
+  "deploymentIdUnavailableReason": "The dashboard exposes Version ID. Wrangler reports No access to the specified resource for deployments status.",
+  "deployedAt": "2026-12-12T06:25:34+01:00",
+  "trafficPercent": 100,
+  "firstDashboardVersion": {
+    "versionId": "b03454bc-cdd0-4735-a7c3-50ed06adab1a",
+    "deployedAt": "2026-12-12T06:10:09+01:00",
+    "matchingPublicAssets": 34,
+    "mimeTypeBeforeCorrection": {
+      "manifest.webmanifest": "application/octet-stream",
+      "fonts/inter-latin.woff2": "application/octet-stream"
+    }
+  },
+  "m07RollbackVersionId": "252dca46-d6f4-458c-adc0-b94c79a6fd76",
+  "m07DeploymentId": "fff4c566-616d-45b7-a063-a03f3e8d4689",
+  "wranglerPublicationDenied": true,
+  "uploadedHeadersSha256": "7c2488372d361adb4acfbc858294c35c286658a44aac4e4b1ea610a7d362597a",
+  "stagingInventorySha256": "84bff1fe08d93533c6388e2b31f5bf8876fb9dff75213625c7ec33e30c0e5424",
+  "stagingInventoryBytes": 822402,
+  "localAppInventorySha256": "09436084d19edc4e5170ef7f978ec0f4742cfce3689398c9b34b81e7f7880059",
+  "activeServiceWorkerRelease": "88580e4f2f2ca5a99a63ee6d5ad66caadbf1e87c84165f24c228ada235ca168a",
+  "publicAssetsIdenticalToBuild": 34,
+  "hostedChromiumPassed": 22
 }

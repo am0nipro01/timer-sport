@@ -1,0 +1,19 @@
+{
+  "engine": "159.0.8154.6",
+  "origin": "https://jhl.amoni-pro01.workers.dev",
+  "network": "Playwright offline",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "cacheEntries": 27,
+  "setupMs": 231,
+  "preparedMs": 537,
+  "reloadMs": 162,
+  "reopenMs": 170,
+  "requestsToNetworkFromWorkerDuringWorkout": 0,
+  "wavServedByWorker": 7,
+  "expectedSignals": 15,
+  "submittedSignals": 15,
+  "cspViolations": 0
+}

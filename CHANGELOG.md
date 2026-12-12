@@ -4,7 +4,7 @@
 
 - Tracé fidèle à l’image approuvée, icônes Android et PWA, favicon SVG, Apple Touch 180 px et PNG transparent. Les URLs versionnées facilitent le rafraîchissement des icônes d’une installation existante. Commit applicatif `889adaf6aa2ff085500e82d94939e57864649610`. [Mission](missions/M07-BIS.md) · [Planche](docs/proofs/m07-bis/declinaisons.png)
 - APK 1.0.1 signé avec la clé M07, `com.l0rdtek.jhl`, `versionCode` 3. Mise à jour Xiaomi, état local et séance de 70 s vérifiés. 90 tests Node, 26 Chromium locaux, transition M07 → M07-BIS, 49 JVM, 10 JVM historiques et les deux jobs CI passent. [Qualification](docs/m07-bis-qualification.md) · [Preuves](docs/proofs/m07-bis/)
-- Verdict **PARTIAL**. Cloudflare refuse la republication depuis la session Wrangler M07. L’origine publique sert la version M07 et le coût engagé est de 0 €. La procédure de retour Web restaure la version M07. Sur Android, un éventuel retour demande le même certificat et un code de version supérieur à 3. [Publication et retour](docs/m07-bis-qualification.md#publication-cloudflare)
+- Verdict **PASS WITH RESERVATIONS**. PWA 1.0.1 publiée par import du dossier sur le Worker `jhl`, Workers Free, 0 €. Version active `2ea22720-874d-4ddb-8dba-395a53b27f47`. Les 34 fichiers publics, les en-têtes, les 22 parcours hébergés, l’installation et la réouverture hors ligne sont vérifiés. L’accès Wrangler reste refusé et l’identifiant de déploiement est indisponible. Le retour Web cible la version M07. Sur Android, un retour demande le même certificat et un code de version supérieur à 3. [Publication et retour](docs/m07-bis-qualification.md#publication-cloudflare)
 
 ## 2026-12-12 — M07, JHL 1.0.0 pour Android et Web
 

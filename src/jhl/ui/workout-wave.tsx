@@ -1,6 +1,6 @@
-import { memo, useLayoutEffect, useRef, useSyncExternalStore } from "react"
-import { mix } from "motion"
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform } from "motion/react"
+import { memo, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react"
+import { cancelFrame, frame, mix } from "motion"
+import { motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 import type { MotionValue } from "motion/react"
 
 export const workoutPalette = {
@@ -23,6 +23,7 @@ type ColorTransition = {
 const waveOpacity = [0.45, 0.88]
 const samples = 32
 const frameDuration = 1000 / 60
+const colorDuration = 260
 
 function pageVisible() { return document.visibilityState === "visible" }
 function subscribeToVisibility(change: () => void) {
@@ -55,23 +56,41 @@ function WaveAnimation({ values, target, palette }: { values: WaveValues; target
   const { level, waveTime, top, bottom } = values
   const transition = useRef<ColorTransition>(null)
 
-  useAnimationFrame((_, delta) => {
-    const current = level.get()
-    const weight = 1 - Math.pow(1 - 0.065, delta / frameDuration)
-    const next = current + (target - current) * weight
-    if (current !== target) level.set(Math.abs(next - target) < 0.0005 ? target : next)
-    if (level.get() > 0 && level.get() < 1) waveTime.set(waveTime.get() + delta)
-    let colors = transition.current
-    if (colors?.palette !== palette) {
-      colors = { palette, elapsed: 0, top: mix(top.get(), palette.top), bottom: mix(bottom.get(), palette.bottom) }
-      transition.current = colors
+  useEffect(() => {
+    const fromTop = top.get()
+    const fromBottom = bottom.get()
+    const previous = transition.current
+    const colors = previous?.palette === palette ? previous : {
+      palette,
+      elapsed: fromTop === palette.top && fromBottom === palette.bottom ? colorDuration : 0,
+      top: mix(fromTop, palette.top),
+      bottom: mix(fromBottom, palette.bottom),
     }
-    if (colors.elapsed >= 260) return
-    colors.elapsed = Math.min(260, colors.elapsed + delta)
-    const progress = colors.elapsed / 260
-    top.set(progress === 1 ? palette.top : colors.top(progress))
-    bottom.set(progress === 1 ? palette.bottom : colors.bottom(progress))
-  })
+    transition.current = colors
+
+    function update({ delta }: { delta: number }) {
+      const current = level.get()
+      if (current !== target) {
+        const weight = 1 - Math.pow(1 - 0.065, delta / frameDuration)
+        const next = current + (target - current) * weight
+        level.set(Math.abs(next - target) < 0.0005 ? target : next)
+      }
+      const displayed = level.get()
+      const ripples = displayed > 0 && displayed < 1
+      if (ripples) waveTime.set(waveTime.get() + delta)
+      if (colors.elapsed < colorDuration) {
+        colors.elapsed = Math.min(colorDuration, colors.elapsed + delta)
+        const progress = colors.elapsed / colorDuration
+        top.set(progress === 1 ? palette.top : colors.top(progress))
+        bottom.set(progress === 1 ? palette.bottom : colors.bottom(progress))
+      }
+      // A settled endpoint is flat. A new target or palette schedules this step again.
+      if (displayed === target && !ripples && colors.elapsed >= colorDuration) cancelFrame(update)
+    }
+
+    frame.update(update, true)
+    return () => cancelFrame(update)
+  }, [level, waveTime, top, bottom, target, palette])
 
   return null
 }

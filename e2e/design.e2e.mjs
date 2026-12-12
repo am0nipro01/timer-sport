@@ -70,6 +70,35 @@ test.describe("vague en mouvement", () => {
     await expect(page.getByRole("heading", { name: "Séance terminée" })).toBeVisible()
     await expect(page.getByRole("navigation")).toHaveCount(0)
   })
+
+  test("la vague libère la boucle d’animation à 100 %", async ({ page }) => {
+    await page.addInitScript(() => {
+      const request = window.requestAnimationFrame.bind(window)
+      window.waveFrameRequests = 0
+      window.requestAnimationFrame = callback => {
+        window.waveFrameRequests++
+        return request(callback)
+      }
+    })
+    await setup(page)
+    await configure(page, { series: 2 })
+    await start(page).click()
+    await page.getByRole("button", { name: "Passer au premier effort" }).click()
+    await expect(wave(page)).toHaveAttribute("data-series-level", "0.5")
+    await skip(page).click()
+    await expect(wave(page)).toHaveAttribute("data-series-level", "1")
+    await expect(trace(page)).toHaveAttribute("d", /^M0 0H[\d.]+V[\d.]+H0Z$/)
+    const requests = await page.evaluate(async () => {
+      // Allow the last scheduled frame to flush before measuring an otherwise idle interval.
+      await new Promise(resolve => window.setTimeout(resolve, 100))
+      const before = window.waveFrameRequests
+      await new Promise(resolve => window.setTimeout(resolve, 300))
+      return window.waveFrameRequests - before
+    })
+    expect(requests).toBeLessThanOrEqual(2)
+    await expect(phase(page)).toHaveAttribute("data-timer-status", "work")
+    await expect(skip(page)).toBeDisabled()
+  })
 })
 
 test("le mouvement réduit garde la progression et les couleurs avec une ligne stable", async ({ page }) => {

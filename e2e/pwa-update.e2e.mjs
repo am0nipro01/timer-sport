@@ -59,7 +59,7 @@ async function origin(releaseA, releaseB) {
 
 const proof = page => page.evaluate(async () => ({
   controlled: Boolean(window.navigator.serviceWorker.controller),
-  label: document.querySelector('meta[name="test-release"]').content,
+  label: document.querySelector('meta[name="test-release"]')?.content ?? null,
   version: document.querySelector('meta[name="jhl-release"]').content,
   caches: (await window.caches.keys()).filter(name => name.startsWith("jhl-precache-")).sort(),
   updateState: window.jhlUpdate?.state,
@@ -75,10 +75,19 @@ async function discoverUpdate(page) {
 }
 
 test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A", async ({ page, context }, info) => {
-  const buildA = info.outputPath("a")
-  const buildB = info.outputPath("b")
-  await makeVariant(buildA, "A")
-  await makeVariant(buildB, "B")
+  const previous = process.env.JHL_TEST_PREVIOUS_BUILD
+  const buildA = previous ?? info.outputPath("a")
+  const buildB = previous ? "dist" : info.outputPath("b")
+  if (!previous) {
+    await makeVariant(buildA, "A")
+    await makeVariant(buildB, "B")
+  }
+  const labelA = previous ? null : "A"
+  const labelB = previous ? null : "B"
+  const release = async directory => (await readFile(join(directory, "index.html"), "utf8"))
+    .match(/<meta name="jhl-release" content="([a-f0-9]{64})"/)[1]
+  const [versionA, versionB] = await Promise.all([release(buildA), release(buildB)])
+  expect(versionA).not.toBe(versionB)
   const site = await origin(buildA, buildB)
   const setting = page => page.getByRole("button", { name: "Paramètres", exact: true })
   const useTimer = page => page.getByRole("button", { name: "Minuteur", exact: true }).click()
@@ -103,7 +112,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     await useTimer(page)
 
     const old = await proof(page)
-    expect(old).toMatchObject({ label: "A", controlled: true, caches: ["jhl-precache-" + old.version] })
+    expect(old).toMatchObject({ label: labelA, version: versionA, controlled: true, caches: ["jhl-precache-" + versionA] })
     const other = await context.newPage()
     await other.goto(site.url)
     await expect(total(other)).toHaveText("00:16")
@@ -118,7 +127,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     await expect.poll(async () => (await proof(other)).updateState).toBe("redundant")
     expect(site.state.failures).toBeGreaterThan(0)
     expect((await proof(page)).caches).toEqual(old.caches)
-    expect((await proof(other)).label).toBe("A")
+    expect(await proof(other)).toMatchObject({ label: labelA, version: versionA })
     expect((await other.reload()).fromServiceWorker()).toBe(true)
     await expect(total(other)).toHaveText("00:16")
     await expect(clock(page)).toHaveText("00:03")
@@ -138,7 +147,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     await other.close()
     await expect(clock(page)).toHaveText("00:04")
     const pending = await proof(page)
-    expect(pending.label).toBe("A")
+    expect(pending).toMatchObject({ label: labelA, version: versionA })
     expect(pending.caches).toHaveLength(2)
     expect(pending.caches).toContain(old.caches[0])
     await context.setOffline(true)
@@ -152,7 +161,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     await revised.goto(site.url)
     await waitForCache(revised)
     const latest = await proof(revised)
-    expect(latest).toMatchObject({ label: "B", controlled: true, caches: ["jhl-precache-" + latest.version] })
+    expect(latest).toMatchObject({ label: labelB, version: versionB, controlled: true, caches: ["jhl-precache-" + versionB] })
     expect(latest.version).not.toBe(old.version)
     await expect(total(revised)).toHaveText("00:16")
     await expect(revised.locator("html")).toHaveAttribute("data-theme", "dark")
@@ -168,7 +177,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     const restored = await context.newPage()
     expect((await restored.goto(site.url)).fromServiceWorker()).toBe(true)
     await waitForCache(restored)
-    expect(await proof(restored)).toMatchObject({ label: "A", version: old.version, caches: old.caches })
+    expect(await proof(restored)).toMatchObject({ label: labelA, version: versionA, caches: old.caches })
     await expect(restored.locator("html")).toHaveAttribute("data-theme", "dark")
     await restored.getByRole("button", { name: "Programmes", exact: true }).click()
     await expect(restored.getByText("Programme A/B")).toBeVisible()
@@ -179,7 +188,7 @@ test("installation incomplète, mise à jour A/B multi-onglet, fin et rollback A
     if (directory) {
       await mkdir(directory, { recursive: true })
       await writeFile(join(directory, "update.json"), JSON.stringify({
-        variantA: old.version, variantB: latest.version, incompleteRejected: true,
+        realBuilds: Boolean(previous), variantA: old.version, variantB: latest.version, incompleteRejected: true,
         activeAndPausedSessionPreserved: true, oldCacheRetainedWhileWaiting: true,
         cleanupAfterClosingTabs: true, variantBOpenedOffline: true, indexedDBPreserved: true,
         rollbackAWithOriginStopped: true, workoutStartedWithOriginStopped: true,

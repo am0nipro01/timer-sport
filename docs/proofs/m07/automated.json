@@ -25,6 +25,13 @@
   },
   "temporalFixtureCount": 19,
   "temporalFixtureSha256": "fbba7d14bcf8d9739d0226d6a51ebc41514e237228faf9fe4855ba3b3813f911",
+  "webRebuildFromGitArchiveIdentical": true,
+  "integrationCi": {
+    "gitSha": "01ec98f2cbfb77a80f342bb0ea0a58a9894d166a",
+    "run": 48915946659,
+    "web": "success",
+    "android": "success"
+  },
   "buildBytes": 797247,
   "precacheFiles": 25,
   "precacheBytes": 780499,

@@ -12,13 +12,13 @@
 | Contrôle | Résultat observé |
 | --- | --- |
 | `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` | Réussis. 90 tests Node. |
-| `npm run build`, `npm run cf:check`, `npm run android:sync` | Réussis. Inventaire de production et 25 ressources de précache vérifiés par SHA-256. |
+| `npm run build`, `npm run cf:check`, `npm run android:sync` | Réussis. Inventaire de production et 25 ressources de précache vérifiés par SHA-256. Une reconstruction Web depuis l’archive du commit applicatif et `npm ci` donne les mêmes octets. |
 | `npm run test:e2e` | 26/26 sous Chromium en local. Configuration, calcul du total, transitions, commandes, persistance, interface, audio logiciel, PWA, Wake Lock et isolation du client Capacitor. |
 | `:app:testDebugUnitTest`, `:app:assembleDebug` | 49/49 tests JVM et APK debug construit. |
 | `:app:testM02UnitTest --tests '*PrototypeTimelineTest'` | 10/10 tests historiques. Aucun APK M02 assemblé. |
 | `:app:assembleRelease` | Compilation locale signée et signature v2 vérifiée indépendamment. `apkanalyzer`, `aapt2`, DEX et inventaire ZIP concordants. Certificat distinct du debug. [Preuve binaire](proofs/m07/android-binary.json) |
 | Contrat et ressources | 19 fixtures communes et sept WAV CC0 identiques à la référence. SHA-256 des fixtures `fbba7d14bcf8d9739d0226d6a51ebc41514e237228faf9fe4855ba3b3813f911`. |
-| CI GitHub | Deux jobs Web et Android conservés. [Exécutions de `main`](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml?query=branch%3Amain) |
+| CI GitHub | Jobs Web et Android réussis sur le commit d’intégration `01ec98f2cbfb77a80f342bb0ea0a58a9894d166a`. [Exécution d’intégration](https://github.com/am0nipro01/timer-sport/actions/runs/48915946659) · [Exécutions de `main`](https://github.com/am0nipro01/timer-sport/actions/workflows/ci.yml?query=branch%3Amain) |
 | Publication | `npm run cf:deploy`, version `252dca46-d6f4-458c-adc0-b94c79a6fd76` à 100 %, Worker `jhl`, Workers Free, 0 €. [Preuve active](proofs/m07/deployment.json) |
 | Origine HTTPS | 22/22 parcours hébergés, dont la non-régression M06 à vague stabilisée. 32 fichiers publics comparés au build local, conformité TLS, MIME et en-têtes, réponses 404 pour ressources absentes. [Inventaire](proofs/m07/http-build.json) |
 | PWA hors ligne | Profil Chromium neuf, installation autonome, réouverture et départ hors ligne. Le proxy isolé a aussi été coupé sans émulation Playwright et le test a réouvert JHL depuis son cache. [Installation](proofs/m07/install.json) · [Coupure](proofs/m07/proxy-cut.json) |

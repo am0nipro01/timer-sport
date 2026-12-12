@@ -44,7 +44,11 @@ export async function inspectPwaBuild(directory = "dist", origin) {
   assert.match(release.version, /^[a-f0-9]{64}$/)
   assert(shell.includes(`<meta name="jhl-release" content="${release.version}" />`))
   assert.match(shell, /<meta name="apple-mobile-web-app-capable" content="yes"/)
-  assert.match(shell, /<link rel="apple-touch-icon" href="\/identity\/jhl-192\.png"/)
+  assert.match(shell, /<link rel="icon" type="image\/svg\+xml" sizes="any" href="\/identity\/favicon\.svg"/)
+  const appleIcon = "/identity/jhl-v1-0-1-apple-touch-180.png"
+  assert(shell.includes(`<link rel="apple-touch-icon" sizes="180x180" href="${appleIcon}"`))
+  assertIcon(inventory.get(appleIcon.slice(1)), 180)
+  assertIcon(inventory.get("identity/jhl-transparent.png"), 1254)
   assert.match(shell, /<link rel="manifest" href="\/manifest\.webmanifest"/)
   assert.doesNotMatch(shell, /(?:src|href)="(?:https?:)?\/\//i)
 
@@ -54,8 +58,8 @@ export async function inspectPwaBuild(directory = "dist", origin) {
     theme_color: "#f2f1f6", background_color: "#f2f1f6",
   })) assert.equal(manifest[key], value, key)
   assert.equal(manifest.icons.length, 3)
-  for (const [name, size, purpose] of [["jhl-192", 192, "any"], ["jhl-512", 512, "any"], ["jhl-maskable-512", 512, "maskable"]]) {
-    const src = "identity/" + name + ".png"
+  for (const [name, size, purpose] of [["192", 192, "any"], ["512", 512, "any"], ["maskable-512", 512, "maskable"]]) {
+    const src = `identity/jhl-v1-0-1-${name}.png`
     assert.deepEqual(manifest.icons.find(icon => icon.src === src), { src, sizes: size + "x" + size, type: "image/png", purpose })
     assertIcon(inventory.get(src), size)
   }

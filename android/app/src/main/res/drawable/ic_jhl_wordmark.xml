@@ -1,6 +1,7 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.94" android:scaleY="0.94" android:translateX="-1.5">
-        <path android:fillColor="#000000" android:pathData="M27 40h16v18c0 6.4-3.65 10-9.75 10-4.9 0-8.6-2.6-9.9-6.75l4.15-1.6c.87 2.85 2.95 4.12 5.71 4.12 3.42 0 5.29-2.05 5.29-5.8V44.3H27z M48.5 40H53v11.6h10.8V40h4.5v28h-4.5V56H53v12h-4.5z M73.8 40h4.5v23.7h7.6V68H73.8z" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="1254" android:viewportHeight="1254">
+    <group android:pivotX="637" android:pivotY="625"
+        android:scaleX="0.70" android:scaleY="0.70" android:translateX="-10" android:translateY="2">
+        <path android:fillColor="#000000" android:pathData="@string/jhl_monogram_path" />
     </group>
 </vector>

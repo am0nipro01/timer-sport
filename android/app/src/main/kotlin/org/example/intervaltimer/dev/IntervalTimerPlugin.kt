@@ -1,5 +1,6 @@
 package org.example.intervaltimer.dev
 
+import android.os.SystemClock
 import androidx.lifecycle.Lifecycle
 import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
@@ -22,8 +23,17 @@ class IntervalTimerPlugin : Plugin() {
     private val host get() = TimerRuntime.host
     @Volatile private var destroyed = false
     private val listener: (TimerPublication) -> Unit = { publication ->
+        val finishUntilEpochMs = publication.finishUntilElapsedMs
+            ?.takeIf { activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) }
+            ?.let { it - SystemClock.elapsedRealtime() }
+            ?.takeIf { it >= 0 }
+            ?.let { System.currentTimeMillis() + it }
         bridge.execute {
-            if (!destroyed) notifyListeners("snapshot", JSObject.fromJSONObject(publication.toJson()))
+            if (!destroyed) {
+                val json = publication.toJson()
+                if (finishUntilEpochMs != null) json.put("finishUntilEpochMs", finishUntilEpochMs)
+                notifyListeners("snapshot", JSObject.fromJSONObject(json))
+            }
         }
     }
 

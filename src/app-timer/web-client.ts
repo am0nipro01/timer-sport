@@ -5,7 +5,7 @@ import type { SignalType } from "../timer/signals.ts"
 import type { TimerSnapshot } from "../timer/timer.ts"
 import { webNowMs } from "../timer/web-clock.ts"
 import { WebTimerScheduler } from "../timer/web-scheduler.ts"
-import type { TimerClient, TimerView } from "./timer-client.ts"
+import type { TimerClient, TimerListener, TimerView } from "./timer-client.ts"
 
 export const WEB_AUDIO_TIMEOUT_MS = 3_000
 
@@ -19,19 +19,25 @@ export function createWebClient(): TimerClient {
   const buffers = new Map<SignalType, AudioBuffer>()
   const audio = new WebCuePlayer({ buffers, nowMs: webNowMs })
   const screen = createScreenWakeLock(document, navigator.wakeLock)
-  const listeners = new Set<(state: TimerView) => void>()
+  const listeners = new Set<TimerListener>()
   let disposed = false
   let audioAttempt: AbortController | undefined
   let commandId = 0
 
-  const scheduler = new WebTimerScheduler({ audio, publish: update => publish(update.snapshot) })
+  const scheduler = new WebTimerScheduler({
+    audio,
+    publish(update) {
+      const finish = update.signals.find(signal => signal.type === "finished")
+      publish(update.snapshot, finish && finish.scheduledAtMs + finish.validForMs)
+    },
+  })
   let state: TimerView = { authority: "web", sequence: 0, snapshot: scheduler.getSnapshot(), failure: null }
 
-  function publish(snapshot: TimerSnapshot) {
+  function publish(snapshot: TimerSnapshot, finishByMs?: number) {
     if (state.snapshot === snapshot) return
     screen.setActive(snapshot.deadlineMs !== null)
     state = { ...state, sequence: state.sequence + 1, snapshot }
-    for (const listener of listeners) listener(state)
+    for (const listener of listeners) listener(state, finishByMs)
   }
 
   function cancelAudioPreparation() {

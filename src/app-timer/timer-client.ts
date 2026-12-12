@@ -19,9 +19,12 @@ export type TimerRequest = ObservedSession & (
 
 export type TimerReply = Readonly<{ commandId: number; result: CommandResult; state: TimerView }>
 
+// The optional deadline uses performance.now() and only accompanies a live finish.
+export type TimerListener = (state: TimerView, finishByMs?: number) => void
+
 export interface TimerClient {
   readonly platform: "web" | "android"
-  subscribe(listener: (state: TimerView) => void): () => void
+  subscribe(listener: TimerListener): () => void
   synchronize(): Promise<TimerView>
   dispatch(request: TimerRequest): Promise<TimerReply>
   setLanguage?(language: Language): Promise<void>

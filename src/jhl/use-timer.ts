@@ -4,7 +4,7 @@ import type { TimerClient, TimerRequest, TimerView } from "../app-timer/timer-cl
 import type { Language } from "./language.ts"
 import type { MessageKey } from "./translations.ts"
 
-export type ReceivedView = { state: TimerView; receivedAt: number }
+export type ReceivedView = { state: TimerView; receivedAt: number; finishByMs?: number }
 
 function errorKey(error: unknown): MessageKey | undefined {
   const code = error && typeof error === "object" && "code" in error ? error.code : undefined
@@ -46,8 +46,12 @@ export function useTimer(language: Language, languageReady: boolean) {
       }
       adapter = connected
       setClient(connected)
-      unsubscribe = connected.subscribe(current => {
-        setView({ state: current, receivedAt: performance.now() })
+      unsubscribe = connected.subscribe((current, finishByMs) => {
+        const receivedAt = performance.now()
+        const celebrate = current.snapshot.status === "finished" && current.snapshot.sessionId !== null
+          && finishByMs !== undefined && receivedAt <= finishByMs && document.visibilityState === "visible"
+          && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        setView({ state: current, receivedAt, finishByMs: celebrate ? finishByMs : undefined })
         if (current.failure) setError("nativeFailure")
       })
       return connected.synchronize()

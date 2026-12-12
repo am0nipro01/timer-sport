@@ -95,6 +95,47 @@ test("Recréation du client reprend la séance et rejette la génération rempla
   recreated.dispose()
 })
 
+test("La fin Android fraîche accompagne une seule publication et ne fait pas partie du snapshot", async ({ mock }) => {
+  const h = harness()
+  mock.method(Date, "now", () => 10_000)
+  const work = state(1, 1, "process:1", { sessionId: 3, status: "work" })
+  const finish = state(2, 2, "process:1", { sessionId: 3, status: "finished" })
+  h.plugin.getSnapshot = async () => work
+  const client = await createTimerClient("android", h.plugin)
+  await client.synchronize()
+
+  const observations = []
+  client.subscribe((state, finishByMs) => observations.push({ state, finishByMs }))
+  h.publish({ ...finish, finishUntilEpochMs: 10_200 })
+  h.publish({ ...finish, finishUntilEpochMs: 10_200 })
+  h.publish({ ...finish, sequence: 3, finishUntilEpochMs: 10_200 })
+  assert.equal(observations.length, 2)
+  assert.deepEqual(observations[1].state, finish)
+  assert.ok(Number.isFinite(observations[1].finishByMs))
+
+  h.publish({ ...state(3, 3, "process:1", { sessionId: 3, status: "finished" }), finishUntilEpochMs: 10_200 })
+  assert.equal(observations.length, 3)
+  assert.equal(observations[2].finishByMs, undefined)
+
+  client.subscribe((state, finishByMs) => {
+    assert.equal(state.snapshot.status, "finished")
+    assert.equal(finishByMs, undefined)
+  })
+  h.publish({ ...state(4, 1, "process:2", { sessionId: 4, status: "finished" }), finishUntilEpochMs: 9_999 })
+  assert.equal(observations.at(-1).state.snapshot.status, "finished")
+  assert.equal(observations.at(-1).finishByMs, undefined)
+  client.dispose()
+
+  h.plugin.getSnapshot = async () => ({ ...finish, finishUntilEpochMs: 10_200 })
+  const reconnected = await createTimerClient("android", h.plugin)
+  reconnected.subscribe((state, finishByMs) => {
+    assert.equal(state.snapshot.status, "finished")
+    assert.equal(finishByMs, undefined)
+  })
+  await reconnected.synchronize()
+  reconnected.dispose()
+})
+
 test("Une réponse de commande tardive conserve la publication courante", async () => {
   const h = harness()
   const client = await createTimerClient("android", h.plugin)

@@ -2,6 +2,7 @@ package org.example.intervaltimer.dev.runtime
 
 import org.example.intervaltimer.dev.timer.CommandKind
 import org.example.intervaltimer.dev.timer.CommandResult
+import org.example.intervaltimer.dev.timer.SignalType
 import org.example.intervaltimer.dev.timer.TimerCommand
 import org.example.intervaltimer.dev.timer.TimerStatus
 import org.example.intervaltimer.dev.timer.config
@@ -42,7 +43,8 @@ class TimerHostTest {
             val request = checkNotNull(host.claim(launches.last()))
             val port = object : TimerHost.ServicePort {
                 val run = TimerRun({ clock }, callbacks, { throw it }) { update, _ ->
-                    host.publish(this, update.snapshot)
+                    val finish = update.signals.find { it.type == SignalType.FINISHED }
+                    host.publish(this, update.snapshot, finish?.let { it.scheduledAtMs + it.validForMs })
                 }
                 override fun dispatch(command: TimerCommand, source: String): CommandResult =
                     checkNotNull(run.dispatch(command, source).commandResult)
@@ -187,6 +189,24 @@ class TimerHostTest {
         h.submit(CommandKind.START)
         h.activate()
         assertEquals(2, observed.size)
+    }
+
+    @Test
+    fun finishMarkerIsPublishedOnceAndNeverStoredInTheMirror() {
+        val h = Harness()
+        val observed = mutableListOf<TimerPublication>()
+        h.host.subscribe { observed += it }
+        h.submit(CommandKind.START)
+        val port = h.activate()
+        h.clock = 12_000
+        val finished = h.host.synchronize()
+        assertEquals(TimerStatus.FINISHED, finished.snapshot.status)
+        assertEquals(finished.sequence, observed.last().sequence)
+        assertEquals(12_250L, observed.last().finishUntilElapsedMs)
+        assertNull(finished.finishUntilElapsedMs)
+        assertEquals(1, observed.count { it.finishUntilElapsedMs != null })
+        h.host.detach(port)
+        assertSame(finished, h.host.synchronize())
     }
 
     @Test

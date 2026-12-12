@@ -18,6 +18,7 @@ internal data class TimerPublication(
     val sequence: Long,
     val snapshot: TimerSnapshot,
     val failure: String? = null,
+    val finishUntilElapsedMs: Long? = null,
 )
 
 internal data class TimerRequest(
@@ -145,10 +146,12 @@ internal class TimerHost(private val processId: String, private val scheduling: 
         return true
     }
 
-    fun publish(port: ServicePort, snapshot: TimerSnapshot) {
+    fun publish(port: ServicePort, snapshot: TimerSnapshot, finishUntilElapsedMs: Long? = null) {
         if (service !== port) return
         val authority = authority()
-        if (state.authority != authority || state.snapshot !== snapshot) publishState(authority, snapshot)
+        if (state.authority != authority || state.snapshot !== snapshot) {
+            publishState(authority, snapshot, finishUntilElapsedMs = finishUntilElapsedMs)
+        }
     }
 
     fun started(start: Start, result: CommandResult) {
@@ -181,10 +184,19 @@ internal class TimerHost(private val processId: String, private val scheduling: 
         else -> null
     }
 
-    private fun publishState(authority: String, snapshot: TimerSnapshot, failure: String? = null) {
+    private fun publishState(
+        authority: String,
+        snapshot: TimerSnapshot,
+        failure: String? = null,
+        finishUntilElapsedMs: Long? = null,
+    ) {
         val publication = TimerPublication(authority, state.sequence + 1, snapshot, failure)
         state = publication
-        observers.toList().forEach { it(publication) }
+        // Keep the finish marker out of the replayable state and command replies.
+        val live = if (finishUntilElapsedMs == null) publication else publication.copy(
+            finishUntilElapsedMs = finishUntilElapsedMs,
+        )
+        observers.toList().forEach { it(live) }
     }
 
     private fun authority() = "$processId:$authorityNumber"

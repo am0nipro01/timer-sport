@@ -10,6 +10,7 @@ import type { TimerSnapshot } from "../../timer/timer.ts"
 import { clockText } from "../configuration.ts"
 import type { Translate } from "../translations.ts"
 import type { ReceivedView } from "../use-timer.ts"
+import { WorkoutConfetti } from "./workout-confetti.tsx"
 import { useWorkoutVisible, WorkoutWave } from "./workout-wave.tsx"
 
 const MotionButton = motion.create(Button)
@@ -52,6 +53,7 @@ export function WorkoutScreen({ view, t, pending, onCommand, onBack }: {
     return (
       <section className="workout-stage success-stage">
         <WorkoutWave phase="work" target={1} paused={false} finished visible={visible} />
+        {view.finishByMs !== undefined && <WorkoutConfetti finishByMs={view.finishByMs} />}
         <h1 className="sr-only" tabIndex={-1}>{t("workout")}</h1>
         <motion.div className="success-content"
           initial={reduced || !visible ? false : { opacity: 0, scale: 0.95 }}

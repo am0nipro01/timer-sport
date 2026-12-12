@@ -1,6 +1,9 @@
 import type { Language } from "../jhl/language.ts"
 import type { PluginListenerHandle } from "@capacitor/core"
-import type { TimerClient, TimerReply, TimerRequest, TimerView } from "./timer-client.ts"
+import { SIGNAL_VALID_FOR_MS } from "../timer/signals.ts"
+import type { TimerClient, TimerListener, TimerReply, TimerRequest, TimerView } from "./timer-client.ts"
+
+type AndroidPublication = TimerView & Readonly<{ finishUntilEpochMs?: number }>
 
 export interface AndroidTimerPlugin {
   start(request: TimerRequest): Promise<TimerReply>
@@ -9,18 +12,18 @@ export interface AndroidTimerPlugin {
   skip(request: TimerRequest): Promise<TimerReply>
   confirmStop(request: TimerRequest): Promise<TimerReply>
   getSnapshot(): Promise<TimerView>
-  addListener(event: "snapshot", listener: (state: TimerView) => void): Promise<PluginListenerHandle>
+  addListener(event: "snapshot", listener: (state: AndroidPublication) => void): Promise<PluginListenerHandle>
   setTheme(options: { dark: boolean }): Promise<void>
   setLanguage(options: { language: Language }): Promise<void>
 }
 
 export function createAndroidClient(plugin: AndroidTimerPlugin): TimerClient {
-  const listeners = new Set<(state: TimerView) => void>()
+  const listeners = new Set<TimerListener>()
   let subscription: Promise<PluginListenerHandle> | undefined
   let latest: TimerView | undefined
   let disposed = false
 
-  function accept(state: TimerView): TimerView {
+  function accept(state: TimerView, finishByMs?: number): TimerView {
     if (disposed) return state
     if (!state?.snapshot || typeof state.authority !== "string"
       || !Number.isSafeInteger(state.sequence) || state.sequence < 0
@@ -31,14 +34,21 @@ export function createAndroidClient(plugin: AndroidTimerPlugin): TimerClient {
       || (state.authority === latest.authority && state.snapshot.revision <= latest.snapshot.revision))) {
       return latest
     }
+    const sameFinishedSession = latest?.snapshot.status === "finished" && latest.authority === state.authority
+      && latest.snapshot.sessionId === state.snapshot.sessionId
     latest = state
-    for (const listener of listeners) listener(state)
+    for (const listener of listeners) listener(state, sameFinishedSession ? undefined : finishByMs)
     return state
   }
 
   async function connect() {
     if (disposed) throw new Error("Bridge Android fermé")
-    subscription ??= plugin.addListener("snapshot", accept).catch((error: unknown) => {
+    subscription ??= plugin.addListener("snapshot", ({ finishUntilEpochMs, ...state }) => {
+      const remaining = (finishUntilEpochMs ?? 0) - Date.now()
+      // The WebView and service share wall time only for the bridge hop. Keep the remaining budget monotonic in JS.
+      const finishByMs = remaining >= 0 && remaining <= SIGNAL_VALID_FOR_MS ? performance.now() + remaining : undefined
+      accept(state, finishByMs)
+    }).catch((error: unknown) => {
       subscription = undefined
       throw error
     })

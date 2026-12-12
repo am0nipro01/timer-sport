@@ -15,8 +15,8 @@ android {
         applicationId = "org.example.intervaltimer.dev"
         minSdk = rootProject.ext.minSdkVersion
         targetSdk = rootProject.ext.targetSdkVersion
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = 4
+        versionName = "1.0.2"
         buildConfigField 'boolean', 'TIMER_CPU_LOCK', 'true'
     }
     buildFeatures {

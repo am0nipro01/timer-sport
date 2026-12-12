@@ -17,6 +17,7 @@ import android.util.Log
 import org.example.intervaltimer.dev.BuildConfig
 import org.example.intervaltimer.dev.timer.CommandKind
 import org.example.intervaltimer.dev.timer.CommandResult
+import org.example.intervaltimer.dev.timer.SignalType
 import org.example.intervaltimer.dev.timer.TimerCommand
 import org.example.intervaltimer.dev.timer.TimerStatus
 import org.example.intervaltimer.dev.timer.TimerUpdate
@@ -134,7 +135,8 @@ internal class TimerService : Service(), TimerHost.ServicePort {
     private fun process(update: TimerUpdate, wake: TimerWake) {
         val snapshot = update.snapshot
         sessionId = snapshot.sessionId
-        host.publish(this, snapshot)
+        val finish = update.signals.find { it.type == SignalType.FINISHED }
+        host.publish(this, snapshot, finish?.let { it.scheduledAtMs + it.validForMs })
         val published = now()
         if (wake.scheduledAtMs != null) {
             event("callback", "wake=${wake.scheduledAtMs} callback=${wake.wokeAtMs} " +
